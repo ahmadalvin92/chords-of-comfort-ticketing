@@ -157,7 +157,7 @@ export default function TicketsPage() {
   };
 
   const handleSelectCategory = (cat: string) => {
-    setHighlightCategory(cat);
+    setHighlightCategory(cat || null);
     handleScrollToSeats();
   };
 

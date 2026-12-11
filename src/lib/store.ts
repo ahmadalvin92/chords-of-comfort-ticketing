@@ -219,7 +219,7 @@ export async function getSeats(): Promise<Seat[]> {
 export async function holdSeats(
   rawSeatIds: string[],
   sessionId: string,
-  holdMinutes: number = 10
+  holdMinutes: number = 30
 ): Promise<{ success: boolean; error?: string; heldSeats?: Seat[] }> {
   const seatIds = Array.from(new Set(rawSeatIds));
   if (seatIds.length === 0 || seatIds.length > 6) {

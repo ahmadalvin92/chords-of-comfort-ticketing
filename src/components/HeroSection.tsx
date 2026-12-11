@@ -125,6 +125,10 @@ export default function HeroSection() {
                 </div>
               </div>
             </div>
+
+            <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-lg mx-auto lg:mx-0">
+              Please arrive early to allow sufficient time for ticket verification and wristband exchange before entering the theater.
+            </p>
           </div>
 
         </div>

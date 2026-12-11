@@ -17,7 +17,7 @@ const FAQ_DATA: FaqItem[] = [
   {
     question: 'How do I choose and secure my seats?',
     answer:
-      'Tap the "Select Seats" button in the Seat Plan section to open our dedicated ticketing page with the live 300-seat auditorium map (225 Main Floor seats and 75 Balcony seats). Pick up to 6 available seats and proceed to Checkout to lock your seats for 10 minutes.',
+      'Tap the "Select Seats" button in the Seat Plan section to open our dedicated ticketing page with the live 300-seat auditorium map (225 Main Floor seats and 75 Balcony seats). Pick up to 6 available seats and proceed to Checkout to lock your seats for 30 minutes.',
   },
   {
     question: 'How do I complete payment without automated payment gateways?',

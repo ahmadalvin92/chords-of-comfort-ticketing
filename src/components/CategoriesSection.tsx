@@ -15,57 +15,58 @@ export default function CategoriesSection({ onSelectCategory }: CategoriesSectio
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 bg-[#F4B32A] text-[#0F1C30] font-bebas text-sm px-3.5 py-1 rounded-md border-2 border-[#0F1C30] tracking-wider shadow-[0_2px_0_#0F1C30]">
-            TICKET TIERS & PRICING
+            TICKET TIERS &amp; PRICING
           </div>
           <h2 className="font-bebas text-4xl sm:text-5xl text-[#182B49] tracking-wider leading-tight">
-            SELECT YOUR SEATING TIER
+            CHOOSE YOUR SEAT
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 font-medium">
-            300 total capacity across Main Floor (225 seats) and Balcony (75 seats). All tickets include official collectible wristband admission stubs.
+            There are three seating categories for Chords of Comfort.
           </p>
         </div>
 
         {/* Pricing Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
 
-          {/* 1. VIP Reserved (Not for Sale) */}
+          {/* 1. VIP Main Floor (Not for Sale) */}
           <div className="relative bg-white rounded-3xl border-4 border-[#0F1C30] shadow-[0_8px_0_#0F1C30] p-6 space-y-6 flex flex-col justify-between opacity-95">
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bebas text-xs px-2.5 py-1 rounded bg-[#F4B32A] text-[#0F1C30] border border-[#0F1C30]">
-                  MAIN FLOOR • ROWS A & B
+                  MAIN FLOOR • ROWS A &amp; B
                 </span>
                 <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full uppercase tracking-wider">
-                  RESERVED (20 SEATS)
+                  RESERVED
                 </span>
               </div>
 
               <div>
                 <h3 className="font-bebas text-3xl text-[#182B49] leading-tight">
-                  VIP RESERVED
+                  VIP MAIN FLOOR
                 </h3>
                 <div className="flex items-center gap-2 mt-2">
-                  <span className="inline-block bg-amber-100 text-amber-900 font-bebas text-sm sm:text-base px-3 py-1 rounded-md border border-amber-400 tracking-wider">
-                    NOT FOR SALE • INVITATION ONLY
+                  <span className="inline-block bg-amber-100 text-amber-900 font-bebas text-xs sm:text-sm px-3 py-1 rounded-md border border-amber-400 tracking-wider">
+                    NOT FOR SALE – RESERVED · INVITATION ONLY
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 mt-2 font-medium">
-                  Reserved exclusively for guest stars, VIP dignitaries, and production committee (Seats A11–A20 &amp; B11–B20).
-                </p>
               </div>
 
               <ul className="space-y-2 text-xs text-slate-600 border-t-2 border-dashed border-slate-200 pt-4">
-                <li className="flex items-center gap-2 font-medium">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Front-row stage view (Center Rows A &amp; B)</span>
+                <li className="flex items-start gap-2 font-medium">
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>Located on the Main Floor, closest to the stage.</span>
                 </li>
-                <li className="flex items-center gap-2 font-medium">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Official commemorative wristband pass</span>
+                <li className="flex items-start gap-2 font-medium">
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>Exclusively reserved for invited guests.</span>
                 </li>
-                <li className="flex items-center gap-2 font-medium">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Priority fast-track venue gate entry</span>
+                <li className="flex items-start gap-2 font-medium">
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>Seats are pre-assigned by the event organizer.</span>
+                </li>
+                <li className="flex items-start gap-2 font-medium">
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>Not available for public purchase.</span>
                 </li>
               </ul>
             </div>
@@ -75,106 +76,102 @@ export default function CategoriesSection({ onSelectCategory }: CategoriesSectio
             </div>
           </div>
 
-          {/* 2. Regular Main Floor (Rp 50.000) */}
+          {/* 2. VIP Balcony – Rp50.000 */}
           <div className="relative bg-white rounded-3xl border-4 border-[#0F1C30] shadow-[0_8px_0_#0F1C30] p-6 space-y-6 flex flex-col justify-between hover:-translate-y-1 transition-transform">
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bebas text-xs px-2.5 py-1 rounded bg-[#C1272D] text-white border border-[#0F1C30]">
-                  MAIN FLOOR • ROWS A–H
+                  BALCONY
                 </span>
                 <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full uppercase tracking-wider">
-                  205 SEATS AVAILABLE
+                  AVAILABLE
                 </span>
               </div>
 
               <div>
                 <h3 className="font-bebas text-3xl text-[#182B49] leading-tight">
-                  REGULAR MAIN FLOOR
+                  VIP BALCONY
                 </h3>
                 <div className="flex items-baseline gap-1 mt-1">
                   <span className="text-xs font-bold text-slate-400">Rp</span>
                   <span className="font-bebas text-4xl text-[#C1272D]">50.000</span>
-                  <span className="text-xs font-medium text-slate-500">/ seat</span>
                 </div>
-                <p className="text-[11px] text-slate-500 mt-2 font-medium">
-                  Close-up auditorium seating across Main Floor Rows A–H (Left 1–10, Center C–G 11–20, Right 21–30).
-                </p>
               </div>
 
               <ul className="space-y-2 text-xs text-slate-600 border-t-2 border-dashed border-slate-200 pt-4">
-                <li className="flex items-center gap-2 font-medium">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Direct ground-level theatrical stage view</span>
+                <li className="flex items-start gap-2 font-medium">
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>Located in the Balcony area.</span>
                 </li>
-                <li className="flex items-center gap-2 font-medium">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Official commemorative wristband pass</span>
+                <li className="flex items-start gap-2 font-medium">
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>Offers an elevated and wider view of the stage.</span>
                 </li>
-                <li className="flex items-center gap-2 font-medium">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Full access to live stage musical performance</span>
+                <li className="flex items-start gap-2 font-medium">
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>Provides a great perspective to enjoy the entire performance.</span>
+                </li>
+                <li className="flex items-start gap-2 font-medium">
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>Available for public purchase.</span>
                 </li>
               </ul>
             </div>
 
             <button
               type="button"
-              onClick={() => onSelectCategory('REGULAR_MAIN_FLOOR')}
+              onClick={() => onSelectCategory('')}
               className="w-full cursor-pointer bg-[#C1272D] hover:bg-[#a61f25] text-white py-3 rounded-xl font-bebas text-lg tracking-wider border-2 border-[#0F1C30] shadow-[0_3px_0_#0F1C30] flex items-center justify-center gap-2 transition-all active:translate-y-0.5"
             >
-              <span>CHOOSE MAIN FLOOR</span>
+              <span>CHOOSE VIP BALCONY</span>
               <ArrowRight className="w-4 h-4 text-[#F4B32A]" />
             </button>
           </div>
 
-          {/* 3. Regular Balcony (Rp 35.000) */}
+          {/* 3. Regular – Rp35.000 */}
           <div className="relative bg-white rounded-3xl border-4 border-[#0F1C30] shadow-[0_8px_0_#0F1C30] p-6 space-y-6 flex flex-col justify-between hover:-translate-y-1 transition-transform">
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bebas text-xs px-2.5 py-1 rounded bg-[#1D63B8] text-white border border-[#0F1C30]">
-                  BALCONY • ROWS AA–AC
+                  MAIN FLOOR &amp; BALCONY
                 </span>
                 <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full uppercase tracking-wider">
-                  75 SEATS AVAILABLE
+                  AVAILABLE
                 </span>
               </div>
 
               <div>
                 <h3 className="font-bebas text-3xl text-[#182B49] leading-tight">
-                  REGULAR BALCONY
+                  REGULAR
                 </h3>
                 <div className="flex items-baseline gap-1 mt-1">
                   <span className="text-xs font-bold text-slate-400">Rp</span>
                   <span className="font-bebas text-4xl text-[#1D63B8]">35.000</span>
-                  <span className="text-xs font-medium text-slate-500">/ seat</span>
                 </div>
-                <p className="text-[11px] text-slate-500 mt-2 font-medium">
-                  Elevated panoramic upper-tier seating across Rows AA, AB, and AC (Seats 1–25).
-                </p>
               </div>
 
               <ul className="space-y-2 text-xs text-slate-600 border-t-2 border-dashed border-slate-200 pt-4">
-                <li className="flex items-center gap-2 font-medium">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Full elevated stage &amp; lighting perspective</span>
+                <li className="flex items-start gap-2 font-medium">
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>Available in designated Main Floor and Balcony areas outside VIP sections.</span>
                 </li>
-                <li className="flex items-center gap-2 font-medium">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Official commemorative wristband pass</span>
+                <li className="flex items-start gap-2 font-medium">
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>Offers comfortable seating to enjoy the performance.</span>
                 </li>
-                <li className="flex items-center gap-2 font-medium">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Full access to live stage musical performance</span>
+                <li className="flex items-start gap-2 font-medium">
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>Available for public purchase.</span>
                 </li>
               </ul>
             </div>
 
             <button
               type="button"
-              onClick={() => onSelectCategory('REGULAR_BALCONY')}
+              onClick={() => onSelectCategory('')}
               className="w-full cursor-pointer bg-[#1D63B8] hover:bg-[#165096] text-white py-3 rounded-xl font-bebas text-lg tracking-wider border-2 border-[#0F1C30] shadow-[0_3px_0_#0F1C30] flex items-center justify-center gap-2 transition-all active:translate-y-0.5"
             >
-              <span>CHOOSE BALCONY</span>
+              <span>CHOOSE REGULAR</span>
               <ArrowRight className="w-4 h-4 text-[#F4B32A]" />
             </button>
           </div>

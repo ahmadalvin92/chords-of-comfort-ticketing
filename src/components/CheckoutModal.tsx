@@ -45,7 +45,7 @@ export default function CheckoutModal({
   const [paymentMethod] = useState<string>('MANDIRI_TRANSFER');
   const [agreeTerms, setAgreeTerms] = useState(false);
   const [validationErrors, setValidationErrors] = useState<{ [key: string]: string }>({});
-  const [secondsRemaining, setSecondsRemaining] = useState(600); // 10 mins
+  const [secondsRemaining, setSecondsRemaining] = useState(1800); // 30 mins
 
   const onCloseRef = useRef(onClose);
   const onHoldExpiredRef = useRef(onHoldExpired);
@@ -57,7 +57,7 @@ export default function CheckoutModal({
   useEffect(() => {
     if (!isOpen) return;
 
-    setSecondsRemaining(600);
+    setSecondsRemaining(1800);
     setValidationErrors({});
 
     const handleKeyDown = (e: KeyboardEvent) => {

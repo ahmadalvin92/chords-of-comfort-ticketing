@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Ticket, ArrowRight, ChevronDown, ChevronUp, BookOpen, Info, Maximize2, X } from 'lucide-react';
+import { Ticket, ArrowRight, ChevronDown, ChevronUp, BookOpen, Info, Maximize2, X, MessageCircle, AlertTriangle } from 'lucide-react';
 
 export default function SeatPlanPreviewSection() {
   const [openGuide, setOpenGuide] = useState<'book' | 'rules' | null>('book');
@@ -63,9 +63,9 @@ export default function SeatPlanPreviewSection() {
           </Link>
         </div>
 
-        {/* Accordion 1 & 2: How to Book + Seat Selection Guidelines */}
+        {/* Accordion 1 & 2: HOW TO BOOK + Seat Selection Guidelines */}
         <div className="space-y-3">
-          {/* How to Book */}
+          {/* HOW TO BOOK */}
           <div className="bg-white rounded-2xl border-3 border-[#0F1C30] shadow-[0_4px_0_#0F1C30] overflow-hidden">
             <button
               type="button"
@@ -77,7 +77,7 @@ export default function SeatPlanPreviewSection() {
                   <BookOpen className="w-4 h-4" />
                 </div>
                 <span className="font-bebas text-xl sm:text-2xl text-[#182B49] tracking-wide">
-                  HOW TO BOOK YOUR TICKETS
+                  HOW TO BOOK
                 </span>
               </div>
               <div className="w-7 h-7 rounded-lg bg-[#FAF6ED] border border-[#0F1C30] flex items-center justify-center shrink-0">
@@ -90,21 +90,91 @@ export default function SeatPlanPreviewSection() {
             </button>
 
             {openGuide === 'book' && (
-              <div className="px-4 pb-5 sm:px-5 sm:pb-6 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-700 font-medium space-y-2 leading-relaxed">
-                <ol className="list-decimal pl-5 space-y-1.5">
-                  <li>
-                    Tap <strong>Select Seats</strong> above to open the live ticketing page and choose up to 6 available seats.
-                  </li>
-                  <li>
-                    Review your selected seats and proceed to Checkout to temporarily lock your seats for <strong>10 minutes</strong>.
-                  </li>
-                  <li>
-                    Transfer the exact total to <strong>Bank Mandiri 1330037267812 (a.n. Viona Oktaviana)</strong>.
-                  </li>
-                  <li>
-                    Send your transfer receipt via WhatsApp to <strong>0819-1534-8866</strong> to verify your order and receive your official QR E-Ticket.
-                  </li>
-                </ol>
+              <div className="px-4 pb-5 sm:px-6 sm:pb-6 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-700 font-medium space-y-4 leading-relaxed">
+                <p className="text-slate-600 font-semibold">
+                  Follow these steps to purchase your tickets.
+                </p>
+
+                <div className="space-y-4">
+                  <div className="space-y-1">
+                    <h4 className="font-bebas text-lg sm:text-xl text-[#182B49] tracking-wide">
+                      1. Select Your Seats
+                    </h4>
+                    <p>
+                      Choose your preferred seating category and available seat numbers through the interactive seating plan. Your selected seats will be held for 30 minutes.
+                    </p>
+                  </div>
+
+                  <div className="space-y-1">
+                    <h4 className="font-bebas text-lg sm:text-xl text-[#182B49] tracking-wide">
+                      2. Fill in Your Personal Details
+                    </h4>
+                    <p>
+                      Complete the booking form with your full name and active WhatsApp number. Please ensure all information is accurate.
+                    </p>
+                  </div>
+
+                  <div className="space-y-2">
+                    <h4 className="font-bebas text-lg sm:text-xl text-[#182B49] tracking-wide">
+                      3. Complete Your Payment
+                    </h4>
+                    <p>
+                      Transfer the total ticket payment to the following bank account within 30 minutes.
+                    </p>
+                    <div className="bg-[#FAF6ED] border-2 border-[#0F1C30] rounded-2xl p-3.5 space-y-0.5">
+                      <div className="font-bebas text-base text-[#C1272D] tracking-wider">BANK MANDIRI</div>
+                      <div className="font-bold text-[#182B49]">VIONA OKTAVIANA</div>
+                      <div className="font-mono font-black text-base sm:text-lg text-[#0F1C30] tracking-wider">
+                        1330037267812
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <h4 className="font-bebas text-lg sm:text-xl text-[#182B49] tracking-wide">
+                      4. Confirm Your Payment
+                    </h4>
+                    <p>
+                      Send your payment receipt to the official Chords of Comfort admin via WhatsApp.
+                    </p>
+                    <div>
+                      <a
+                        href="https://wa.me/6281915348866"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs px-3 py-1.5 rounded-xl border border-[#0F1C30] shadow-xs"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5" />
+                        <span>+62 819-1534-8866</span>
+                      </a>
+                    </div>
+                    <p>
+                      Please include your booking details when sending the payment receipt.
+                    </p>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <h4 className="font-bebas text-lg sm:text-xl text-[#182B49] tracking-wide">
+                      5. Receive Your E-Ticket
+                    </h4>
+                    <p>
+                      Once your payment has been verified, your e-ticket will be sent to your registered WhatsApp number.
+                    </p>
+                    <p>
+                      On the event day, present your e-ticket at the registration counter to exchange it for an official wristband.
+                    </p>
+                  </div>
+                </div>
+
+                {/* E-TICKET & WRISTBAND Callout */}
+                <div className="bg-[#182B49] text-white p-4 rounded-2xl border-2 border-[#0F1C30] space-y-1">
+                  <div className="font-bebas text-lg text-[#F4B32A] tracking-wider">
+                    E-TICKET &amp; WRISTBAND
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-medium">
+                    Your e-ticket is required for wristband exchange at the venue. No physical e-ticket printing is necessary. The official wristband must be worn to enter the theater.
+                  </p>
+                </div>
               </div>
             )}
           </div>
@@ -121,7 +191,7 @@ export default function SeatPlanPreviewSection() {
                   <Info className="w-4 h-4 text-[#F4B32A]" />
                 </div>
                 <span className="font-bebas text-xl sm:text-2xl text-[#182B49] tracking-wide">
-                  SEAT SELECTION GUIDELINES
+                  Seat Selection Guidelines
                 </span>
               </div>
               <div className="w-7 h-7 rounded-lg bg-[#FAF6ED] border border-[#0F1C30] flex items-center justify-center shrink-0">
@@ -134,24 +204,22 @@ export default function SeatPlanPreviewSection() {
             </button>
 
             {openGuide === 'rules' && (
-              <div className="px-4 pb-5 sm:px-5 sm:pb-6 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-700 font-medium space-y-2 leading-relaxed">
+              <div className="px-4 pb-5 sm:px-6 sm:pb-6 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-700 font-medium space-y-4 leading-relaxed">
                 <ul className="list-disc pl-5 space-y-1.5">
-                  <li>
-                    <strong>300 Total Auditorium Seats:</strong> 225 Main Floor seats + 75 Balcony seats.
-                  </li>
-                  <li>
-                    <strong>Regular Main Floor (Rp 50.000):</strong> 205 seats across Rows A–H (ground-level auditorium view).
-                  </li>
-                  <li>
-                    <strong>VIP Reserved (Not for Sale):</strong> 20 center seats in Main Floor Rows A &amp; B (seats 11–20) are reserved by invitation only.
-                  </li>
-                  <li>
-                    <strong>Regular Balcony (Rp 35.000):</strong> 75 seats across Rows AA, AB, and AC (seats 1–25).
-                  </li>
-                  <li>
-                    Maximum <strong>6 seats per transaction</strong>; all bookings follow assigned seat numbers and are non-refundable.
-                  </li>
+                  <li>Select your preferred available seat through the interactive seating plan.</li>
+                  <li>Each seat can only be booked once.</li>
+                  <li>Reserved or unavailable seats cannot be selected.</li>
+                  <li>Selected seats will be temporarily held for 30 minutes while awaiting payment.</li>
+                  <li>If payment is not completed within 30 minutes, the selected seats will automatically become available again.</li>
+                  <li>Please double-check your selected seat before proceeding with payment.</li>
                 </ul>
+
+                <div className="bg-amber-50 border-2 border-amber-400 text-amber-950 p-3.5 rounded-2xl flex items-start gap-2.5 text-xs sm:text-sm font-semibold">
+                  <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                  <span>
+                    Important: VIP Main Floor seats are reserved exclusively for invited guests and are not available for public sale.
+                  </span>
+                </div>
               </div>
             )}
           </div>

@@ -19,7 +19,7 @@ const TERMS_LIST: TermItem[] = [
   {
     title: 'Payment Verification via Bank Mandiri & WhatsApp',
     description:
-      'Seats are reserved temporarily during checkout (10 minutes) and must be settled via transfer to Bank Mandiri 1330037267812 (a.n. Viona Oktaviana). Send your transfer receipt via WhatsApp so our committee can verify and activate your QR E-Ticket.',
+      'Seats are reserved temporarily during checkout (30 minutes) and must be settled via transfer to Bank Mandiri 1330037267812 (a.n. Viona Oktaviana). Send your transfer receipt via WhatsApp so our committee can verify and activate your QR E-Ticket.',
     icon: 'bank',
   },
   {
