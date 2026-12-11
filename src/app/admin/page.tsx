@@ -463,24 +463,24 @@ Thank you for purchasing your ticket to CHORDS OF COMFORT – The 35th LSPR Thea
 
 Your ticket purchase has been successfully confirmed. We are so excited to welcome you to an unforgettable night filled with love, friendship, family, and beautiful melodies. 🎶
 
-OFFICIAL TICKET DETAILS:
+*OFFICIAL TICKET DETAILS:*
 •  Order ID: #${o.id}
 •  Name: ${o.customer.fullName}
 •  Seats: ${seatsStr} (${catStr})
 •  Total Paid: Rp ${o.totalAmount.toLocaleString('id-ID')}
 •  Status: PAID (VERIFIED)
 
-YOUR OFFICIAL E-TICKET & QR CODE:
+*YOUR OFFICIAL E-TICKET & QR CODE:*
 👉 https://chords-of-comfort-ticketing.vercel.app/ticket/${o.id}
 
-Here are a few important reminders for your visit:
+*Here are a few important reminders for your visit:*
 
 📅 Date: Monday, 18 January 2027
 🕖 Showtime: 19:00 WIB
 🚪 Gate Opens: 18:30 WIB
 📍 Venue: The Amani Palladium Theatre, LSPR Bekasi
 
-A Few Reminders:
+*A Few Reminders:*
 •  Please arrive early to allow sufficient time for ticket verification and wristband exchange.
 •  Your e-ticket must be presented to the ticketing team to receive your wristband.
 •  Please keep your wristband safe and wear it throughout the performance.
@@ -2101,7 +2101,7 @@ Support: WA 0819-1534-8866`;
                       <button
                         onClick={() =>
                           copyToClipboard(
-                            `Hello, [Attendee Name]! 💗\n\nThank you for purchasing your ticket to CHORDS OF COMFORT – The 35th LSPR Theater Festival!\n\nYour ticket purchase has been successfully confirmed. We are so excited to welcome you to an unforgettable night filled with love, friendship, family, and beautiful melodies. 🎶\n\nOFFICIAL TICKET DETAILS:\n• Order ID: #[Order ID]\n• Name: [Attendee Name]\n• Seats: [Seat Numbers] ([Category])\n• Total Paid: Rp [Total Amount]\n• Status: PAID (VERIFIED)\n\nYOUR OFFICIAL E-TICKET & QR CODE:\n👉 https://chords-of-comfort-ticketing.vercel.app/ticket/[Order ID]\n\nHere are a few important reminders for your visit:\n\n📅 Date: Monday, 18 January 2027\n🕖 Showtime: 19:00 WIB\n🚪 Gate Opens: 18:30 WIB\n📍 Venue: The Amani Palladium Theatre, LSPR Bekasi\n\nA Few Reminders:\n• Please arrive early to allow sufficient time for ticket verification and wristband exchange.\n• Your e-ticket must be presented to the ticketing team to receive your wristband.\n• Please keep your wristband safe and wear it throughout the performance.\n• Kindly check our Terms & Conditions before attending the show.\n\nWe can’t wait to share this special evening with you!\n\nThank you for being part of our story. See you at the theatre! 💌\n\nWith love,\nCHORDS OF COMFORT\nCOMM30-6SP | The 35th LSPR Theater Festival\n\nInstagram: @chordsofcomfort.theater\nSupport: WA 0819-1534-8866`,
+                            `Hello, [Attendee Name]! 💗\n\nThank you for purchasing your ticket to CHORDS OF COMFORT – The 35th LSPR Theater Festival!\n\nYour ticket purchase has been successfully confirmed. We are so excited to welcome you to an unforgettable night filled with love, friendship, family, and beautiful melodies. 🎶\n\n*OFFICIAL TICKET DETAILS:*\n• Order ID: #[Order ID]\n• Name: [Attendee Name]\n• Seats: [Seat Numbers] ([Category])\n• Total Paid: Rp [Total Amount]\n• Status: PAID (VERIFIED)\n\n*YOUR OFFICIAL E-TICKET & QR CODE:*\n👉 https://chords-of-comfort-ticketing.vercel.app/ticket/[Order ID]\n\n*Here are a few important reminders for your visit:*\n\n📅 Date: Monday, 18 January 2027\n🕖 Showtime: 19:00 WIB\n🚪 Gate Opens: 18:30 WIB\n📍 Venue: The Amani Palladium Theatre, LSPR Bekasi\n\n*A Few Reminders:*\n• Please arrive early to allow sufficient time for ticket verification and wristband exchange.\n• Your e-ticket must be presented to the ticketing team to receive your wristband.\n• Please keep your wristband safe and wear it throughout the performance.\n• Kindly check our Terms & Conditions before attending the show.\n\nWe can’t wait to share this special evening with you!\n\nThank you for being part of our story. See you at the theatre! 💌\n\nWith love,\nCHORDS OF COMFORT\nCOMM30-6SP | The 35th LSPR Theater Festival\n\nInstagram: @chordsofcomfort.theater\nSupport: WA 0819-1534-8866`,
                             'tmpl_1'
                           )
                         }
@@ -2133,24 +2133,24 @@ Thank you for purchasing your ticket to CHORDS OF COMFORT – The 35th LSPR Thea
 
 Your ticket purchase has been successfully confirmed. We are so excited to welcome you to an unforgettable night filled with love, friendship, family, and beautiful melodies. 🎶
 
-OFFICIAL TICKET DETAILS:
+*OFFICIAL TICKET DETAILS:*
 • Order ID: #[Order ID]
 • Name: [Attendee Name]
 • Seats: [Seat Numbers] ([Category])
 • Total Paid: Rp [Total Amount]
 • Status: PAID (VERIFIED)
 
-YOUR OFFICIAL E-TICKET & QR CODE:
+*YOUR OFFICIAL E-TICKET & QR CODE:*
 👉 https://chords-of-comfort-ticketing.vercel.app/ticket/[Order ID]
 
-Here are a few important reminders for your visit:
+*Here are a few important reminders for your visit:*
 
 📅 Date: Monday, 18 January 2027
 🕖 Showtime: 19:00 WIB
 🚪 Gate Opens: 18:30 WIB
 📍 Venue: The Amani Palladium Theatre, LSPR Bekasi
 
-A Few Reminders:
+*A Few Reminders:*
 • Please arrive early to allow sufficient time for ticket verification and wristband exchange.
 • Your e-ticket must be presented to the ticketing team to receive your wristband.
 • Please keep your wristband safe and wear it throughout the performance.

@@ -1,10 +1,42 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { Calendar, Clock, DoorOpen, Flame, Star, Sparkles } from 'lucide-react';
 
+const SHOWTIME_TARGET = new Date('2027-01-18T19:00:00+07:00').getTime();
+
+function calcTimeLeft() {
+  const diff = SHOWTIME_TARGET - Date.now();
+  if (diff <= 0) {
+    return { days: 0, hours: 0, minutes: 0, seconds: 0, isLive: true };
+  }
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+  return { days, hours, minutes, seconds, isLive: false };
+}
+
 export default function HeroSection() {
+  const [timeLeft, setTimeLeft] = useState<{
+    days: number;
+    hours: number;
+    minutes: number;
+    seconds: number;
+    isLive: boolean;
+  } | null>(null);
+
+  useEffect(() => {
+    setTimeLeft(calcTimeLeft());
+    const timer = setInterval(() => {
+      setTimeLeft(calcTimeLeft());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const formatUnit = (value: number, pad = 2) =>
+    timeLeft === null ? '--' : String(value).padStart(pad, '0');
   return (
     <section className="relative overflow-hidden pt-6 pb-12 sm:pt-10 sm:pb-16 lg:py-16 bg-[#FAF6ED] border-b-4 border-[#0F1C30]">
       {/* Decorative American High School Background Dots */}
@@ -126,9 +158,59 @@ export default function HeroSection() {
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-lg mx-auto lg:mx-0">
+            <p className="text-xs sm:text-sm text-[#182B49] font-bold leading-relaxed max-w-lg mx-auto lg:mx-0">
               Please arrive early to allow sufficient time for ticket verification and wristband exchange before entering the theater.
             </p>
+
+            {/* Showtime Countdown Widget */}
+            <div className="bg-[#182B49] rounded-3xl border-4 border-[#0F1C30] shadow-[0_6px_0_#0F1C30] p-4 max-w-lg mx-auto lg:mx-0 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-bebas text-sm sm:text-base text-[#F4B32A] tracking-widest uppercase">
+                  {timeLeft?.isLive ? 'CURTAIN CALL IS LIVE!' : 'COUNTDOWN TO CURTAIN CALL'}
+                </span>
+                <span className="bg-[#FAF6ED]/15 text-[#FAF6ED] border border-[#F4B32A]/40 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase">
+                  JAN 18, 2027 • 19:00 WIB
+                </span>
+              </div>
+
+              <div className="grid grid-cols-4 gap-2 sm:gap-3">
+                <div className="bg-[#FAF6ED] text-[#182B49] border-2 border-[#0F1C30] rounded-2xl py-2.5 px-1 text-center">
+                  <div className="text-2xl sm:text-4xl font-bebas tabular-nums leading-none">
+                    {timeLeft === null ? '--' : timeLeft.days >= 100 ? String(timeLeft.days) : formatUnit(timeLeft.days)}
+                  </div>
+                  <div className="text-[9px] sm:text-[10px] font-bold tracking-widest uppercase mt-1 text-slate-600">
+                    DAYS
+                  </div>
+                </div>
+
+                <div className="bg-[#FAF6ED] text-[#182B49] border-2 border-[#0F1C30] rounded-2xl py-2.5 px-1 text-center">
+                  <div className="text-2xl sm:text-4xl font-bebas tabular-nums leading-none">
+                    {formatUnit(timeLeft?.hours ?? 0)}
+                  </div>
+                  <div className="text-[9px] sm:text-[10px] font-bold tracking-widest uppercase mt-1 text-slate-600">
+                    HOURS
+                  </div>
+                </div>
+
+                <div className="bg-[#FAF6ED] text-[#182B49] border-2 border-[#0F1C30] rounded-2xl py-2.5 px-1 text-center">
+                  <div className="text-2xl sm:text-4xl font-bebas tabular-nums leading-none">
+                    {formatUnit(timeLeft?.minutes ?? 0)}
+                  </div>
+                  <div className="text-[9px] sm:text-[10px] font-bold tracking-widest uppercase mt-1 text-slate-600">
+                    MINS
+                  </div>
+                </div>
+
+                <div className="bg-[#C1272D] text-[#FAF6ED] border-2 border-[#0F1C30] rounded-2xl py-2.5 px-1 text-center">
+                  <div className="text-2xl sm:text-4xl font-bebas tabular-nums leading-none">
+                    {formatUnit(timeLeft?.seconds ?? 0)}
+                  </div>
+                  <div className="text-[9px] sm:text-[10px] font-bold tracking-widest uppercase mt-1 text-[#F4B32A]">
+                    SECS
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
         </div>
