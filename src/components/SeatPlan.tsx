@@ -7,10 +7,12 @@ import {
   ZoomIn,
   ZoomOut,
   RotateCcw,
+  Maximize2,
   Sparkles,
   ChevronRight,
   Info,
   Lock,
+  Trash2,
 } from 'lucide-react';
 
 interface SeatPlanProps {
@@ -18,6 +20,7 @@ interface SeatPlanProps {
   selectedSeatIds: string[];
   onToggleSeat: (seatId: string) => void;
   onProceedToCheckout: () => void;
+  onClearAllSeats?: () => void;
   highlightCategory?: string | null;
   onClearHighlight?: () => void;
 }
@@ -27,13 +30,34 @@ export default function SeatPlan({
   selectedSeatIds,
   onToggleSeat,
   onProceedToCheckout,
+  onClearAllSeats,
   highlightCategory,
   onClearHighlight,
 }: SeatPlanProps) {
   const [zoom, setZoom] = useState(1);
   const [activeSection, setActiveSection] = useState<'ALL' | 'MAIN' | 'BALCONY'>('ALL');
   const [hoveredSeat, setHoveredSeat] = useState<Seat | null>(null);
+  const [containerWidth, setContainerWidth] = useState(0);
+  const [boardSize, setBoardSize] = useState({ width: 0, height: 0 });
   const containerRef = useRef<HTMLDivElement>(null);
+  const boardInnerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const cEl = containerRef.current;
+    const bEl = boardInnerRef.current;
+    if (!cEl || !bEl) return;
+
+    const updateSizes = () => {
+      setContainerWidth(cEl.clientWidth);
+      setBoardSize({ width: bEl.offsetWidth, height: bEl.offsetHeight });
+    };
+
+    updateSizes();
+    const ro = new ResizeObserver(updateSizes);
+    ro.observe(cEl);
+    ro.observe(bEl);
+    return () => ro.disconnect();
+  }, [activeSection]);
 
   useEffect(() => {
     if (highlightCategory === 'REGULAR_MAIN_FLOOR') {
@@ -77,13 +101,27 @@ export default function SeatPlan({
     return selectedSeats.reduce((sum, s) => sum + s.price, 0);
   }, [selectedSeats]);
 
-  // Real layout sizing (no CSS transform clipping) so touch horizontal scrolling works cleanly
-  const seatSizePx = Math.round(32 * zoom);
-  const gapPx = Math.max(4, Math.round(5 * zoom));
-  const seatFontPx = Math.max(10, Math.round(11 * zoom));
+  // Fixed crisp 1x seat button size; Zoom Out uses exact layout-wrapped CSS transform so FIT ALL shows 100% of seats with zero clipping
+  const seatSizePx = 32;
+  const gapPx = 5;
+  const seatFontPx = 11;
+
+  const fitScale =
+    containerWidth > 0 && boardSize.width > 0
+      ? Math.min(1, Number(((containerWidth - 8) / boardSize.width).toFixed(3)))
+      : 0.35;
+  const minZoom = Math.min(0.3, fitScale);
+  const isFitAllActive = zoom <= fitScale + 0.02 && fitScale < 0.99;
 
   const handleZoom = (delta: number) => {
-    setZoom((prev) => Number(Math.min(Math.max(0.8, prev + delta), 1.4).toFixed(2)));
+    setZoom((prev) => Number(Math.min(Math.max(minZoom, prev + delta), 1.4).toFixed(3)));
+  };
+
+  const handleFitAll = () => {
+    setZoom((prev) => (prev <= fitScale + 0.02 ? 1 : fitScale));
+    if (containerRef.current) {
+      containerRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+    }
   };
 
   const handleResetZoom = () => {
@@ -251,39 +289,66 @@ export default function SeatPlan({
 
           {/* Mobile Quick Jump & Zoom Controls */}
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div className="flex sm:hidden items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => scrollToWing('left')}
-                className="px-2.5 py-1.5 rounded-lg bg-[#0F1C30] border border-slate-600 text-[11px] font-bold text-slate-200 active:bg-[#C1272D]"
-              >
-                Left (1–10)
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToWing('center')}
-                className="px-2.5 py-1.5 rounded-lg bg-[#0F1C30] border border-slate-600 text-[11px] font-bold text-[#F4B32A] active:bg-[#C1272D]"
-              >
-                Center
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToWing('right')}
-                className="px-2.5 py-1.5 rounded-lg bg-[#0F1C30] border border-slate-600 text-[11px] font-bold text-slate-200 active:bg-[#C1272D]"
-              >
-                Right (21–30)
-              </button>
-            </div>
+            {!isFitAllActive && (
+              <div className="flex sm:hidden items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => scrollToWing('left')}
+                  className="px-2.5 py-1.5 rounded-lg bg-[#0F1C30] border border-slate-600 text-[11px] font-bold text-slate-200 active:bg-[#C1272D]"
+                >
+                  Left (1–10)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToWing('center')}
+                  className="px-2.5 py-1.5 rounded-lg bg-[#0F1C30] border border-slate-600 text-[11px] font-bold text-[#F4B32A] active:bg-[#C1272D]"
+                >
+                  Center
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToWing('right')}
+                  className="px-2.5 py-1.5 rounded-lg bg-[#0F1C30] border border-slate-600 text-[11px] font-bold text-slate-200 active:bg-[#C1272D]"
+                >
+                  Right (21–30)
+                </button>
+              </div>
+            )}
 
             <div className="hidden sm:flex items-center gap-2 text-xs text-slate-300 font-semibold">
               <Lock className="w-3.5 h-3.5 text-[#F4B32A]" />
               <span>Yellow seats (Rows A &amp; B, 11–20) are VIP Reserved (Not for Sale).</span>
             </div>
 
-            <div className="flex items-center gap-1.5 bg-[#0F1C30]/90 backdrop-blur-md p-1 rounded-xl border border-slate-700 ml-auto">
+            <div className="flex items-center gap-1 bg-[#0F1C30]/90 backdrop-blur-md p-1 rounded-xl border border-slate-700 ml-auto">
               <button
                 type="button"
-                onClick={() => handleZoom(0.1)}
+                onClick={handleFitAll}
+                className={`px-2.5 py-1.5 rounded-lg font-bebas text-xs tracking-wider flex items-center gap-1 cursor-pointer transition-colors ${
+                  isFitAllActive
+                    ? 'bg-[#F4B32A] text-[#0F1C30]'
+                    : 'bg-slate-800 text-[#F4B32A] hover:bg-slate-700'
+                }`}
+                title={isFitAllActive ? 'Back to 100% Detail View' : 'Zoom Out to See All Seats'}
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+                <span>{isFitAllActive ? '100% ZOOM' : 'FIT ALL'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleZoom(-0.15)}
+                className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                title="Zoom Out"
+                aria-label="Zoom Out"
+              >
+                <ZoomOut className="w-4 h-4" />
+              </button>
+              <span className="px-1.5 text-[11px] font-mono font-bold text-slate-200 min-w-[38px] text-center">
+                {Math.round(zoom * 100)}%
+              </span>
+              <button
+                type="button"
+                onClick={() => handleZoom(0.15)}
                 className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
                 title="Zoom In"
                 aria-label="Zoom In"
@@ -292,18 +357,9 @@ export default function SeatPlan({
               </button>
               <button
                 type="button"
-                onClick={() => handleZoom(-0.1)}
-                className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
-                title="Zoom Out"
-                aria-label="Zoom Out"
-              >
-                <ZoomOut className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
                 onClick={handleResetZoom}
                 className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
-                title="Reset Zoom"
+                title="Reset Zoom (100%)"
                 aria-label="Reset Zoom"
               >
                 <RotateCcw className="w-4 h-4" />
@@ -312,16 +368,33 @@ export default function SeatPlan({
           </div>
 
           <div className="sm:hidden text-[11px] font-semibold text-[#F4B32A] mb-2 text-center">
-            ← Swipe sideways or tap Left / Center / Right to view all seats →
+            {isFitAllActive
+              ? 'Full overview active — tap any seat to select, or tap 100% ZOOM for larger buttons'
+              : '← Swipe sideways, tap Left/Center/Right, or tap FIT ALL to see everything →'}
           </div>
 
-          {/* Native Touch-Scrollable Floor Canvas */}
+          {/* Native Touch-Scrollable / Zoomable Floor Canvas */}
           <div
             ref={containerRef}
             className="w-full overflow-x-auto overscroll-x-contain pb-4 pt-2"
             style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-x pan-y' }}
           >
-            <div className="w-max min-w-full mx-auto px-2 sm:px-4 space-y-8">
+            <div
+              className="mx-auto"
+              style={
+                boardSize.width > 0 && zoom !== 1
+                  ? {
+                      width: `${Math.ceil(boardSize.width * zoom)}px`,
+                      height: `${Math.ceil(boardSize.height * zoom)}px`,
+                    }
+                  : undefined
+              }
+            >
+              <div
+                ref={boardInnerRef}
+                className="w-max mx-auto px-2 sm:px-4 space-y-8 origin-top-left"
+                style={zoom !== 1 ? { transform: `scale(${zoom})`, transformOrigin: 'top left' } : undefined}
+              >
 
               {/* ================= 1. MAIN FLOOR WINDOW (TOP, STAGE ABOVE ROW A) ================= */}
               {(activeSection === 'ALL' || activeSection === 'MAIN') && (
@@ -535,6 +608,7 @@ export default function SeatPlan({
                 </div>
               )}
 
+              </div>
             </div>
           </div>
 
@@ -629,6 +703,16 @@ export default function SeatPlan({
                 <span className="font-bebas text-xl sm:text-2xl text-[#C1272D] leading-none">
                   {selectedSeatIds.length} SEAT{selectedSeatIds.length > 1 ? 'S' : ''} SELECTED
                 </span>
+                {onClearAllSeats && (
+                  <button
+                    type="button"
+                    onClick={onClearAllSeats}
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 hover:text-[#C1272D] bg-white border border-slate-300 px-2 py-0.5 rounded-lg cursor-pointer transition-colors"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                    <span>Clear</span>
+                  </button>
+                )}
               </div>
               <div className="text-xs text-slate-600 font-semibold flex flex-wrap gap-1 justify-center sm:justify-start">
                 <span>Assigned Seats:</span>

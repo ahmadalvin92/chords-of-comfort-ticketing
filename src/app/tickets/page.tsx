@@ -46,10 +46,19 @@ export default function TicketsPage() {
         setSeats(latestSeats);
 
         const sessionId = getSessionId();
+        const myHeldIds = latestSeats
+          .filter(
+            (s) =>
+              s.status === 'held' &&
+              !s.orderId &&
+              s.heldBy === sessionId &&
+              !pendingSeatIdsRef.current.has(s.id)
+          )
+          .map((s) => s.id);
+
         setSelectedSeatIds((prev) => {
-          if (prev.length === 0) return prev;
           const seatMap = new Map(latestSeats.map((s) => [s.id, s]));
-          const filtered = prev.filter((id) => {
+          const validPrev = prev.filter((id) => {
             if (pendingSeatIdsRef.current.has(id)) return true;
             const seat = seatMap.get(id);
             if (!seat || seat.category === 'VIP' || seat.status === 'sold') return false;
@@ -58,7 +67,10 @@ export default function TicketsPage() {
             }
             return true;
           });
-          return filtered.length === prev.length ? prev : filtered;
+          const merged = Array.from(new Set([...validPrev, ...myHeldIds]));
+          const isSame =
+            merged.length === prev.length && merged.every((id, idx) => id === prev[idx]);
+          return isSame ? prev : merged;
         });
       }
     } catch (err) {
@@ -144,6 +156,24 @@ export default function TicketsPage() {
       }
     }
     fetchSeats();
+  }, [getSessionId, selectedSeatIds, fetchSeats]);
+
+  const handleClearAllSeats = useCallback(async () => {
+    const sessionId = getSessionId();
+    const toRelease = [...selectedSeatIds];
+    setSelectedSeatIds([]);
+    if (toRelease.length > 0) {
+      try {
+        await fetch('/api/seats', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ seatIds: toRelease, sessionId }),
+        });
+      } catch {
+        // Ignore release errors
+      }
+      await fetchSeats();
+    }
   }, [getSessionId, selectedSeatIds, fetchSeats]);
 
   const handleScrollToSeats = () => {
@@ -235,6 +265,7 @@ export default function TicketsPage() {
           setCheckoutError(null);
           setIsCheckoutOpen(true);
         }}
+        onClearAllSeats={handleClearAllSeats}
         highlightCategory={highlightCategory}
         onClearHighlight={() => setHighlightCategory(null)}
       />
