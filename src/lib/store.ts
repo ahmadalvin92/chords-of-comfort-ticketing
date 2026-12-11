@@ -19,6 +19,9 @@ import {
   atomicLockOrderSeatsInSupabase,
   atomicReleaseSessionSeatsInSupabase,
   releaseOrderSeatsInSupabase,
+  softDeleteOrderInSupabase,
+  restoreOrderInSupabase,
+  atomicClaimSeatsForRestoreInSupabase,
   resetAllInSupabase,
 } from './supabase';
 
@@ -476,23 +479,41 @@ export async function getOrder(orderId: string): Promise<Order | null> {
     if (idx === -1) db.orders.push(sbOrder);
     else db.orders[idx] = sbOrder;
     saveDb(db);
-    return sbOrder;
+    return sbOrder.paymentStatus === 'deleted' ? null : sbOrder;
   }
 
-  return db.orders.find((o) => o.id === orderId) || null;
+  const localOrder = db.orders.find((o) => o.id === orderId) || null;
+  return localOrder && localOrder.paymentStatus !== 'deleted' ? localOrder : null;
 }
 
 export async function getAllOrders(): Promise<Order[]> {
   const db = await syncFromSupabase(true);
-  return db.orders.sort(
-    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-  );
+  return db.orders
+    .filter((o) => o.paymentStatus !== 'deleted')
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+}
+
+export async function getDeletedOrders(): Promise<Order[]> {
+  const db = await syncFromSupabase(true);
+  return db.orders
+    .filter((o) => o.paymentStatus === 'deleted')
+    .sort((a, b) => {
+      const aTime = new Date(a.deletedAt || a.createdAt).getTime();
+      const bTime = new Date(b.deletedAt || b.createdAt).getTime();
+      return bTime - aTime;
+    });
 }
 
 export async function validateTicketQR(qrPayload: string): Promise<CheckInResult> {
   const db = await syncFromSupabase(true);
 
-  let parsed: { orderId?: string; secretHash?: string; ticketCode?: string } = {};
+  let parsed: {
+    orderId?: string;
+    secretHash?: string;
+    ticketCode?: string;
+    seatId?: string;
+    seatLabel?: string;
+  } = {};
   let isJsonQr = false;
   try {
     const obj = JSON.parse(qrPayload);
@@ -521,7 +542,7 @@ export async function validateTicketQR(qrPayload: string): Promise<CheckInResult
     }
   }
 
-  const lookupId = parsed.orderId;
+  const lookupId = parsed.orderId || parsed.ticketCode;
   if (!lookupId) {
     return {
       status: 'INVALID',
@@ -531,14 +552,15 @@ export async function validateTicketQR(qrPayload: string): Promise<CheckInResult
 
   const order = db.orders.find(
     (o) =>
-      o.id.toUpperCase() === lookupId.toUpperCase() ||
-      o.items.some((item) => item.ticketCode.toUpperCase() === lookupId.toUpperCase())
+      o.paymentStatus !== 'deleted' &&
+      (o.id.toUpperCase() === lookupId.toUpperCase() ||
+        o.items.some((item) => item.ticketCode.toUpperCase() === lookupId.toUpperCase()))
   );
 
   if (!order) {
     return {
       status: 'INVALID',
-      message: `Ticket not found in database (ID: ${lookupId})`,
+      message: `Ticket not found or has been deleted (ID: ${lookupId})`,
     };
   }
 
@@ -549,12 +571,69 @@ export async function validateTicketQR(qrPayload: string): Promise<CheckInResult
     };
   }
 
+  const totalSeatsCount = order.items.length;
+  const targetItem =
+    parsed.ticketCode || parsed.seatId
+      ? order.items.find(
+          (item) =>
+            (parsed.ticketCode &&
+              item.ticketCode.toUpperCase() === parsed.ticketCode.toUpperCase()) ||
+            (parsed.seatId && item.seatId.toUpperCase() === parsed.seatId.toUpperCase())
+        )
+      : undefined;
+
+  if (targetItem) {
+    const checkedBefore = order.items.filter((i) => i.isCheckedIn).length;
+    if (targetItem.isCheckedIn) {
+      return {
+        status: 'ALREADY_CHECKED_IN',
+        message: `Seat ${targetItem.seatLabel} has already been checked in!`,
+        checkedInAt: targetItem.checkedInAt,
+        order: {
+          id: order.id,
+          customerName: order.customer.fullName,
+          seatLabels: [targetItem.seatLabel],
+          category: targetItem.category,
+          paidAt: order.paidAt,
+          ticketCode: targetItem.ticketCode,
+          checkedInCount: checkedBefore,
+          totalSeatsCount,
+        },
+      };
+    }
+
+    const now = new Date().toISOString();
+    targetItem.isCheckedIn = true;
+    targetItem.checkedInAt = now;
+    const checkedAfter = checkedBefore + 1;
+
+    await updateOrderItemsInSupabase(order.id, order.items);
+    saveDb(db);
+
+    return {
+      status: 'VALID',
+      message: `Seat ${targetItem.seatLabel} Valid! (${checkedAfter}/${totalSeatsCount} seats checked in) 🎉`,
+      checkedInAt: now,
+      order: {
+        id: order.id,
+        customerName: order.customer.fullName,
+        seatLabels: [targetItem.seatLabel],
+        category: targetItem.category,
+        paidAt: order.paidAt,
+        ticketCode: targetItem.ticketCode,
+        checkedInCount: checkedAfter,
+        totalSeatsCount,
+      },
+    };
+  }
+
+  // Fallback for order-level lookup (#OrderID entered manually without seat/ticketCode)
   const alreadyCheckedIn = order.items.every((item) => item.isCheckedIn);
   if (alreadyCheckedIn) {
     const firstCheckInTime = order.items[0]?.checkedInAt;
     return {
       status: 'ALREADY_CHECKED_IN',
-      message: 'Ticket has already been checked in!',
+      message: 'All seats in this order have already been checked in!',
       checkedInAt: firstCheckInTime,
       order: {
         id: order.id,
@@ -562,14 +641,18 @@ export async function validateTicketQR(qrPayload: string): Promise<CheckInResult
         seatLabels: order.items.map((i) => i.seatLabel),
         category: order.items[0]?.category || '',
         paidAt: order.paidAt,
+        checkedInCount: totalSeatsCount,
+        totalSeatsCount,
       },
     };
   }
 
   const now = new Date().toISOString();
   order.items.forEach((item) => {
-    item.isCheckedIn = true;
-    item.checkedInAt = now;
+    if (!item.isCheckedIn) {
+      item.isCheckedIn = true;
+      item.checkedInAt = now;
+    }
   });
 
   await updateOrderItemsInSupabase(order.id, order.items);
@@ -577,7 +660,7 @@ export async function validateTicketQR(qrPayload: string): Promise<CheckInResult
 
   return {
     status: 'VALID',
-    message: 'Ticket Valid! Enjoy the performance 🎉',
+    message: `Order Valid! All ${totalSeatsCount} seat(s) checked in 🎉`,
     checkedInAt: now,
     order: {
       id: order.id,
@@ -585,6 +668,8 @@ export async function validateTicketQR(qrPayload: string): Promise<CheckInResult
       seatLabels: order.items.map((i) => i.seatLabel),
       category: order.items[0]?.category || '',
       paidAt: order.paidAt,
+      checkedInCount: totalSeatsCount,
+      totalSeatsCount,
     },
   };
 }
@@ -632,19 +717,53 @@ export async function manualToggleCheckIn(
   return { success: true, isCheckedIn: willBeCheckedIn };
 }
 
-export async function deleteOrder(orderId: string): Promise<{ success: boolean; error?: string }> {
+export async function manualToggleSeatCheckIn(
+  orderId: string,
+  seatId: string
+): Promise<{ success: boolean; isCheckedIn?: boolean; error?: string }> {
   const db = await syncFromSupabase(true);
-  const orderIdx = db.orders.findIndex((o) => o.id === orderId);
+  const order = db.orders.find((o) => o.id === orderId && o.paymentStatus !== 'deleted');
 
-  if (orderIdx === -1) {
+  if (!order) {
     return { success: false, error: `Order ${orderId} not found.` };
   }
 
-  const order = db.orders[orderIdx];
+  if (order.paymentStatus !== 'paid') {
+    return {
+      success: false,
+      error: 'Cannot check in an unpaid order. Please approve payment first.',
+    };
+  }
+
+  const item = order.items.find((it) => it.seatId === seatId);
+  if (!item) {
+    return { success: false, error: `Seat ${seatId} not found in Order ${orderId}.` };
+  }
+
+  const willBeCheckedIn = !item.isCheckedIn;
+  const now = willBeCheckedIn ? new Date().toISOString() : null;
+  item.isCheckedIn = willBeCheckedIn;
+  item.checkedInAt = now;
+
+  await updateOrderItemsInSupabase(order.id, order.items);
+  saveDb(db);
+
+  return { success: true, isCheckedIn: willBeCheckedIn };
+}
+
+export async function deleteOrder(orderId: string): Promise<{ success: boolean; error?: string }> {
+  const db = await syncFromSupabase(true);
+  const order = db.orders.find((o) => o.id === orderId && o.paymentStatus !== 'deleted');
+
+  if (!order) {
+    return { success: false, error: `Order ${orderId} not found.` };
+  }
+
   const seatIds = order.items.map((i) => i.seatId);
+  const now = new Date().toISOString();
 
   await Promise.all([
-    deleteOrderFromSupabase(orderId),
+    softDeleteOrderInSupabase(orderId),
     releaseOrderSeatsInSupabase(seatIds, orderId),
   ]);
 
@@ -658,9 +777,87 @@ export async function deleteOrder(orderId: string): Promise<{ success: boolean; 
     }
   });
 
-  db.orders.splice(orderIdx, 1);
+  order.paymentStatus = 'deleted';
+  order.deletedAt = now;
   saveDb(db);
 
+  return { success: true };
+}
+
+export async function restoreOrder(
+  orderId: string
+): Promise<{ success: boolean; order?: Order; error?: string }> {
+  const db = await syncFromSupabase(true);
+  const order = db.orders.find((o) => o.id === orderId && o.paymentStatus === 'deleted');
+
+  if (!order) {
+    return { success: false, error: `Deleted order ${orderId} not found in Recycle Bin.` };
+  }
+
+  const seatIds = order.items.map((i) => i.seatId);
+  for (const id of seatIds) {
+    const seat = db.seats.find((s) => s.id === id);
+    if (!seat || seat.status !== 'available') {
+      return {
+        success: false,
+        error: `Cannot restore Order #${orderId}: seat ${seat?.label || id} is already booked or held by another buyer.`,
+      };
+    }
+  }
+
+  const restoredStatus: 'paid' | 'pending' = order.paidAt ? 'paid' : 'pending';
+  const targetSeatStatus: 'sold' | 'held' = restoredStatus === 'paid' ? 'sold' : 'held';
+
+  const claimRes = await atomicClaimSeatsForRestoreInSupabase(seatIds, orderId, targetSeatStatus);
+  if (!claimRes.ok) {
+    await syncFromSupabase(false);
+    return {
+      success: false,
+      error: `Cannot restore Order #${orderId}: one or more seats were just claimed.`,
+    };
+  }
+
+  const restoredOk = await restoreOrderInSupabase(orderId, restoredStatus);
+  if (!restoredOk) {
+    await releaseOrderSeatsInSupabase(seatIds, orderId);
+    return { success: false, error: 'Failed to restore order in database.' };
+  }
+
+  order.paymentStatus = restoredStatus;
+  order.deletedAt = null;
+  order.items.forEach((item) => {
+    const seat = db.seats.find((s) => s.id === item.seatId);
+    if (seat) {
+      seat.status = targetSeatStatus;
+      seat.orderId = orderId;
+      seat.heldBy = targetSeatStatus === 'held' ? orderId : null;
+      seat.heldUntil = null;
+    }
+  });
+
+  saveDb(db);
+  return { success: true, order };
+}
+
+export async function permanentlyDeleteOrder(
+  orderId: string
+): Promise<{ success: boolean; error?: string }> {
+  const db = await syncFromSupabase(true);
+  const orderIdx = db.orders.findIndex(
+    (o) => o.id === orderId && o.paymentStatus === 'deleted'
+  );
+
+  if (orderIdx === -1) {
+    return { success: false, error: `Order ${orderId} not found in Recycle Bin.` };
+  }
+
+  const deletedOk = await deleteOrderFromSupabase(orderId);
+  if (!deletedOk) {
+    return { success: false, error: 'Failed to permanently delete order from database.' };
+  }
+
+  db.orders.splice(orderIdx, 1);
+  saveDb(db);
   return { success: true };
 }
 

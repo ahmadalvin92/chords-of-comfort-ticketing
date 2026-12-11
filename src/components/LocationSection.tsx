@@ -14,7 +14,7 @@ export default function LocationSection() {
           <h2 className="font-bebas text-3xl sm:text-4xl md:text-5xl text-[#182B49] tracking-wider leading-tight">
             <span className="block sm:inline">LSPR BEKASI</span>
             <span className="hidden sm:inline mx-2 text-[#C1272D]">•</span>
-            <span className="block sm:inline text-[#C1272D] sm:text-[#182B49]">AMANI PALLADIUM THEATRE</span>
+            <span className="block sm:inline text-[#C1272D] sm:text-[#182B49]">THE AMANI PALLADIUM THEATRE</span>
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-xl mx-auto leading-relaxed">
             Transpark Juanda, Jl. Ir. H. Juanda No. 220, Duren Jaya, East Bekasi, Bekasi City, West Java 17111
@@ -34,7 +34,7 @@ export default function LocationSection() {
                   LSPR BEKASI CAMPUS
                 </h3>
                 <div className="font-bebas text-lg sm:text-xl text-[#C1272D] tracking-wide mt-0.5">
-                  Amani Palladium Theatre • Transpark Juanda
+                  The Amani Palladium Theatre • Transpark Juanda
                 </div>
               </div>
 

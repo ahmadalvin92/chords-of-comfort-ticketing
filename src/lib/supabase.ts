@@ -89,6 +89,7 @@ export function rowToOrder(row: SupabaseOrderRow): Order {
     paymentStatus: (row.payment_status as PaymentStatus) || 'pending',
     paymentMethod: row.payment_method || 'TRANSFER_MANDIRI',
     paidAt: row.paid_at,
+    deletedAt: row.payment_status === 'deleted' ? row.updated_at || null : null,
     qrPayload: row.qr_payload || '',
   };
 }
@@ -560,5 +561,95 @@ export async function resetAllInSupabase(seats: Seat[]): Promise<boolean> {
   } catch (err) {
     console.warn('[Supabase] resetAll exception:', (err as Error).message);
     return false;
+  }
+}
+
+/** Soft-delete an order in Supabase (moves to Recycle Bin by setting payment_status = 'deleted'). */
+export async function softDeleteOrderInSupabase(orderId: string): Promise<boolean> {
+  try {
+    const { error } = await supabase
+      .from('orders')
+      .update({ payment_status: 'deleted', updated_at: new Date().toISOString() })
+      .eq('id', orderId);
+    if (error) {
+      console.warn('[Supabase] softDeleteOrder error:', error.message);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.warn('[Supabase] softDeleteOrder exception:', (err as Error).message);
+    return false;
+  }
+}
+
+/** Restore a soft-deleted order in Supabase to 'paid' or 'pending'. */
+export async function restoreOrderInSupabase(
+  orderId: string,
+  restoredStatus: 'paid' | 'pending'
+): Promise<boolean> {
+  try {
+    const { error } = await supabase
+      .from('orders')
+      .update({ payment_status: restoredStatus, updated_at: new Date().toISOString() })
+      .eq('id', orderId);
+    if (error) {
+      console.warn('[Supabase] restoreOrder error:', error.message);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.warn('[Supabase] restoreOrder exception:', (err as Error).message);
+    return false;
+  }
+}
+
+/** Atomically claim available seats in Supabase when restoring a deleted order. */
+export async function atomicClaimSeatsForRestoreInSupabase(
+  seatIds: string[],
+  orderId: string,
+  targetStatus: 'sold' | 'held'
+): Promise<{ ok: boolean }> {
+  if (seatIds.length === 0) return { ok: true };
+  try {
+    const { data, error } = await supabase
+      .from('seats')
+      .update({
+        status: targetStatus,
+        held_by: targetStatus === 'held' ? orderId : null,
+        held_until: null,
+        order_id: orderId,
+        updated_at: new Date().toISOString(),
+      })
+      .in('id', seatIds)
+      .eq('status', 'available')
+      .select('id');
+
+    if (error) {
+      console.warn('[Supabase] atomicClaimSeatsForRestore error:', error.message);
+      return { ok: false };
+    }
+
+    const updatedIds = (data as { id: string }[] | null)?.map((r) => r.id) || [];
+    if (updatedIds.length !== seatIds.length) {
+      if (updatedIds.length > 0) {
+        await supabase
+          .from('seats')
+          .update({
+            status: 'available',
+            held_by: null,
+            held_until: null,
+            order_id: null,
+            updated_at: new Date().toISOString(),
+          })
+          .in('id', updatedIds)
+          .eq('order_id', orderId);
+      }
+      return { ok: false };
+    }
+
+    return { ok: true };
+  } catch (err) {
+    console.warn('[Supabase] atomicClaimSeatsForRestore exception:', (err as Error).message);
+    return { ok: false };
   }
 }

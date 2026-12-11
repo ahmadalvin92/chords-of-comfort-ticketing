@@ -2,7 +2,10 @@ import { NextResponse } from 'next/server';
 import {
   confirmPayment,
   manualToggleCheckIn,
+  manualToggleSeatCheckIn,
   deleteOrder,
+  restoreOrder,
+  permanentlyDeleteOrder,
   manualCreateOrder,
   updateCustomerInfo,
 } from '@/lib/store';
@@ -19,7 +22,7 @@ export async function POST(request: Request) {
 
   try {
     const body = await request.json();
-    const { action, orderId, paymentMethod, customer, seatIds, isPaid } = body;
+    const { action, orderId, seatId, paymentMethod, customer, seatIds, isPaid } = body;
 
     if (!action) {
       return NextResponse.json({ success: false, error: 'Invalid action.' }, { status: 400 });
@@ -41,11 +44,38 @@ export async function POST(request: Request) {
       return NextResponse.json(res, { status: res.success ? 200 : 400 });
     }
 
+    if (action === 'toggle_seat_checkin') {
+      if (!orderId || !seatId) {
+        return NextResponse.json(
+          { success: false, error: 'Order ID and Seat ID are required.' },
+          { status: 400 }
+        );
+      }
+      const res = await manualToggleSeatCheckIn(orderId, seatId);
+      return NextResponse.json(res, { status: res.success ? 200 : 400 });
+    }
+
     if (action === 'delete_order') {
       if (!orderId) {
         return NextResponse.json({ success: false, error: 'Order ID is required.' }, { status: 400 });
       }
       const res = await deleteOrder(orderId);
+      return NextResponse.json(res, { status: res.success ? 200 : 404 });
+    }
+
+    if (action === 'restore_order') {
+      if (!orderId) {
+        return NextResponse.json({ success: false, error: 'Order ID is required.' }, { status: 400 });
+      }
+      const res = await restoreOrder(orderId);
+      return NextResponse.json(res, { status: res.success ? 200 : 409 });
+    }
+
+    if (action === 'purge_order') {
+      if (!orderId) {
+        return NextResponse.json({ success: false, error: 'Order ID is required.' }, { status: 400 });
+      }
+      const res = await permanentlyDeleteOrder(orderId);
       return NextResponse.json(res, { status: res.success ? 200 : 404 });
     }
 

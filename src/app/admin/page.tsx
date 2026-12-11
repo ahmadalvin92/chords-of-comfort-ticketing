@@ -65,21 +65,27 @@ export default function AdminPage() {
 
   // Data State
   const [orders, setOrders] = useState<Order[]>([]);
+  const [deletedOrders, setDeletedOrders] = useState<Order[]>([]);
   const [seats, setSeats] = useState<Seat[]>([]);
   const [stats, setStats] = useState<any>(null);
   const [loading, setLoading] = useState(false);
 
-  // Filters
+  // Filters, Chronological Queue & Pagination
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'ALL' | 'paid' | 'pending'>('ALL');
   const [categoryFilter, setCategoryFilter] = useState<TicketCategory | 'ALL'>('ALL');
   const [checkInFilter, setCheckInFilter] = useState<'ALL' | 'checked_in' | 'not_checked_in'>('ALL');
-  const [activeTab, setActiveTab] = useState<'transactions' | 'users' | 'seat_inspector' | 'manual_order' | 'wa_templates'>('transactions');
+  const [checkInTabFilter, setCheckInTabFilter] = useState<'ALL' | 'checked_in' | 'not_checked_in'>('ALL');
+  const [sortOrder, setSortOrder] = useState<'oldest' | 'newest'>('oldest');
+  const [pageSize, setPageSize] = useState<number | 'ALL'>(10);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [activeTab, setActiveTab] = useState<
+    'transactions' | 'users' | 'checkin_list' | 'seat_inspector' | 'manual_order' | 'wa_templates' | 'recycle_bin'
+  >('transactions');
 
   // Modals & Inspectors
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [inspectedSeat, setInspectedSeat] = useState<Seat | null>(null);
-  const [isResetting, setIsResetting] = useState(false);
   const [editingOrder, setEditingOrder] = useState<Order | null>(null);
   const [copiedTemplate, setCopiedTemplate] = useState<string | null>(null);
 
@@ -129,8 +135,9 @@ export default function AdminPage() {
       }
       const data = await res.json();
       if (data.success) {
-        setOrders(data.orders);
-        setSeats(data.seats);
+        setOrders(data.orders || []);
+        setDeletedOrders(data.deletedOrders || []);
+        setSeats(data.seats || []);
         setStats(data.stats);
       }
     } catch (err) {
@@ -188,9 +195,19 @@ export default function AdminPage() {
     setCurrentUser(null);
   };
 
-  // Filtered Orders
+  // Chronological Buyer Queue (#1 = first buyer, #2 = second buyer, ...)
+  const buyerRankMap = useMemo(() => {
+    const map = new Map<string, number>();
+    const chronological = [...orders].sort(
+      (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+    );
+    chronological.forEach((o, idx) => map.set(o.id, idx + 1));
+    return map;
+  }, [orders]);
+
+  // Filtered & Sorted Orders
   const filteredOrders = useMemo(() => {
-    return orders.filter((o) => {
+    const list = orders.filter((o) => {
       const q = searchQuery.toLowerCase().trim();
       const matchesSearch =
         !q ||
@@ -198,7 +215,7 @@ export default function AdminPage() {
         o.customer.fullName.toLowerCase().includes(q) ||
         o.customer.email.toLowerCase().includes(q) ||
         o.customer.phone.includes(q) ||
-        o.items.some((i) => i.seatLabel.toLowerCase().includes(q));
+        o.items.some((i) => i.seatLabel.toLowerCase().includes(q) || i.ticketCode.toLowerCase().includes(q));
 
       const matchesStatus = statusFilter === 'ALL' || o.paymentStatus === statusFilter;
 
@@ -215,7 +232,59 @@ export default function AdminPage() {
 
       return matchesSearch && matchesStatus && matchesCategory && matchesCheckIn;
     });
-  }, [orders, searchQuery, statusFilter, categoryFilter, checkInFilter]);
+
+    return list.sort((a, b) => {
+      const diff = new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
+      return sortOrder === 'oldest' ? diff : -diff;
+    });
+  }, [orders, searchQuery, statusFilter, categoryFilter, checkInFilter, sortOrder]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, statusFilter, categoryFilter, checkInFilter, sortOrder, pageSize]);
+
+  const totalPages = useMemo(() => {
+    if (pageSize === 'ALL' || filteredOrders.length === 0) return 1;
+    return Math.ceil(filteredOrders.length / pageSize);
+  }, [filteredOrders.length, pageSize]);
+
+  const paginatedOrders = useMemo(() => {
+    if (pageSize === 'ALL') return filteredOrders;
+    const safePage = Math.min(currentPage, totalPages);
+    const start = (safePage - 1) * pageSize;
+    return filteredOrders.slice(start, start + pageSize);
+  }, [filteredOrders, pageSize, currentPage, totalPages]);
+
+  // Flat Per-Seat Check-In List (all paid active seats in chronological buyer order)
+  const checkInSeatRows = useMemo(() => {
+    const q = searchQuery.toLowerCase().trim();
+    return [...orders]
+      .filter((o) => o.paymentStatus === 'paid')
+      .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
+      .flatMap((o) =>
+        o.items.map((item) => ({
+          order: o,
+          item,
+          buyerRank: buyerRankMap.get(o.id) || 0,
+        }))
+      )
+      .filter(({ order, item }) => {
+        const matchesSearch =
+          !q ||
+          order.id.toLowerCase().includes(q) ||
+          order.customer.fullName.toLowerCase().includes(q) ||
+          order.customer.phone.includes(q) ||
+          item.seatLabel.toLowerCase().includes(q) ||
+          item.ticketCode.toLowerCase().includes(q);
+        const matchesGate =
+          checkInTabFilter === 'ALL'
+            ? true
+            : checkInTabFilter === 'checked_in'
+            ? item.isCheckedIn
+            : !item.isCheckedIn;
+        return matchesSearch && matchesGate;
+      });
+  }, [orders, buyerRankMap, searchQuery, checkInTabFilter]);
 
   // Actions
   const handleMarkAsPaid = async (orderId: string) => {
@@ -257,10 +326,28 @@ export default function AdminPage() {
     }
   };
 
+  const handleToggleSeatCheckIn = async (orderId: string, seatId: string) => {
+    try {
+      const res = await fetch('/api/admin/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+        body: JSON.stringify({ action: 'toggle_seat_checkin', orderId, seatId }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        await fetchAdminData();
+      } else {
+        alert(data.error);
+      }
+    } catch (e) {
+      alert((e as Error).message);
+    }
+  };
+
   const handleDeleteOrder = async (orderId: string) => {
     if (
       !confirm(
-        `WARNING: Are you sure you want to delete Order #${orderId}? Reserved seats will automatically return to Available status.`
+        `Move Order #${orderId} to the Recycle Bin? Its reserved seats will immediately return to Available status, and you can still restore or permanently delete it from the Recycle Bin.`
       )
     ) {
       return;
@@ -274,11 +361,59 @@ export default function AdminPage() {
       });
       const data = await res.json();
       if (data.success) {
-        alert('Order successfully deleted and seats released back to available.');
+        alert('Order moved to Recycle Bin and seats released back to available.');
         setSelectedOrder(null);
         fetchAdminData();
       } else {
         alert(data.error);
+      }
+    } catch (e) {
+      alert((e as Error).message);
+    }
+  };
+
+  const handleRestoreOrder = async (orderId: string) => {
+    if (!confirm(`Restore Order #${orderId} from the Recycle Bin and re-claim its seats?`)) return;
+
+    try {
+      const res = await fetch('/api/admin/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+        body: JSON.stringify({ action: 'restore_order', orderId }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert(`Order #${orderId} restored successfully!`);
+        fetchAdminData();
+      } else {
+        alert(data.error || 'Failed to restore order.');
+      }
+    } catch (e) {
+      alert((e as Error).message);
+    }
+  };
+
+  const handlePurgeOrder = async (orderId: string) => {
+    if (
+      !confirm(
+        `PERMANENTLY DELETE Order #${orderId}? This cannot be undone and the record will be removed from the database forever.`
+      )
+    ) {
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/admin/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+        body: JSON.stringify({ action: 'purge_order', orderId }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert(`Order #${orderId} permanently deleted.`);
+        fetchAdminData();
+      } else {
+        alert(data.error || 'Failed to permanently delete order.');
       }
     } catch (e) {
       alert((e as Error).message);
@@ -319,8 +454,48 @@ export default function AdminPage() {
     const cleanPhone = formatWaPhone(o.customer.phone);
     if (!cleanPhone) return null;
     const seatsStr = o.items.map((i) => i.seatLabel).join(', ');
-    const catStr = formatCategoryLabel(o.items[0]?.category || 'REGULAR_MAIN_FLOOR');
-    const plainMsg = `Hello ${o.customer.fullName}! ✨\n\nYour ticket payment for *Chords of Comfort* (LSPR COMM30-6SP • The 35th LSPR Theater Festival) has been *SUCCESSFULLY VERIFIED*! 🎉🎟️\n\n*OFFICIAL TICKET DETAILS:*\n• Order ID: *#${o.id}*\n• Name: ${o.customer.fullName}\n• Seats: *${seatsStr}* (${catStr})\n• Total Paid: Rp ${o.totalAmount.toLocaleString('id-ID')}\n• Status: *PAID (VERIFIED)*\n\n*YOUR OFFICIAL E-TICKET & QR PASS:*\n👉 https://chords-of-comfort-ticketing.vercel.app/ticket/${o.id}\n\n⚠️ *IMPORTANT INSTRUCTIONS:*\n1. Save your ticket link or take a screenshot of the QR Code.\n2. Present your QR Code at the registration desk upon gate opening (January 18, 2027 • Open Gate 18:30 WIB • Showtime 19:00 WIB • Amani Palladium Theatre, LSPR Bekasi).\n\nWe look forward to seeing you at the musical! 🎭🌟\nInstagram: @chordsofcomfort.theater\nSupport: WA 0819-1534-8866`;
+    const catStr = Array.from(
+      new Set(o.items.map((i) => formatCategoryLabel(i.category)))
+    ).join(', ');
+    const plainMsg = `Hello, ${o.customer.fullName}! 💗
+
+Thank you for purchasing your ticket to CHORDS OF COMFORT – The 35th LSPR Theater Festival!
+
+Your ticket purchase has been successfully confirmed. We are so excited to welcome you to an unforgettable night filled with love, friendship, family, and beautiful melodies. 🎶
+
+OFFICIAL TICKET DETAILS:
+•  Order ID: #${o.id}
+•  Name: ${o.customer.fullName}
+•  Seats: ${seatsStr} (${catStr})
+•  Total Paid: Rp ${o.totalAmount.toLocaleString('id-ID')}
+•  Status: PAID (VERIFIED)
+
+YOUR OFFICIAL E-TICKET & QR CODE:
+👉 https://chords-of-comfort-ticketing.vercel.app/ticket/${o.id}
+
+Here are a few important reminders for your visit:
+
+📅 Date: Monday, 18 January 2027
+🕖 Showtime: 19:00 WIB
+🚪 Gate Opens: 18:30 WIB
+📍 Venue: The Amani Palladium Theatre, LSPR Bekasi
+
+A Few Reminders:
+•  Please arrive early to allow sufficient time for ticket verification and wristband exchange.
+•  Your e-ticket must be presented to the ticketing team to receive your wristband.
+•  Please keep your wristband safe and wear it throughout the performance.
+•  Kindly check our Terms & Conditions before attending the show.
+
+We can’t wait to share this special evening with you!
+
+Thank you for being part of our story. See you at the theatre! 💌
+
+With love,
+CHORDS OF COMFORT
+COMM30-6SP | The 35th LSPR Theater Festival
+
+Instagram: @chordsofcomfort.theater
+Support: WA 0819-1534-8866`;
     return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(plainMsg)}`;
   };
 
@@ -395,6 +570,7 @@ export default function AdminPage() {
     }
 
     const headers = [
+      'Buyer No.',
       'Order ID',
       'Booking Date',
       'Attendee Name',
@@ -407,22 +583,32 @@ export default function AdminPage() {
       'Payment Status',
       'Payment Method',
       'Gate Check-In Status',
+      'Checked-In Seats',
       'Check-In Timestamp',
     ];
 
-    const rows = orders.map((o) => {
+    const chronological = [...orders].sort(
+      (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+    );
+
+    const rows = chronological.map((o) => {
+      const rank = buyerRankMap.get(o.id) || '-';
       const seatsStr = o.items.map((i) => i.seatLabel).join('; ');
-      const catStr = o.items.map((i) => i.category).join('; ');
-      const checkedInStr = o.items.every((i) => i.isCheckedIn)
-        ? 'Checked In'
-        : o.items.some((i) => i.isCheckedIn)
-        ? 'Partial'
-        : 'Pending';
-      const checkInTime = o.items[0]?.checkedInAt
-        ? new Date(o.items[0].checkedInAt).toLocaleString('en-US')
+      const catStr = o.items.map((i) => formatCategoryLabel(i.category)).join('; ');
+      const checkedCount = o.items.filter((i) => i.isCheckedIn).length;
+      const checkedInStr =
+        checkedCount === o.items.length
+          ? 'Checked In'
+          : checkedCount > 0
+          ? 'Partial'
+          : 'Pending';
+      const firstChecked = o.items.find((i) => i.checkedInAt)?.checkedInAt;
+      const checkInTime = firstChecked
+        ? new Date(firstChecked).toLocaleString('en-US')
         : '-';
 
       return [
+        escapeCsvCell(`#${rank}`),
         escapeCsvCell(o.id),
         escapeCsvCell(new Date(o.createdAt).toLocaleString('en-US')),
         escapeCsvCell(o.customer.fullName),
@@ -433,8 +619,9 @@ export default function AdminPage() {
         o.items.length,
         o.totalAmount,
         escapeCsvCell(o.paymentStatus.toUpperCase()),
-        escapeCsvCell(o.paymentMethod || 'BANK_TRANSFER'),
+        escapeCsvCell(o.paymentMethod || 'TRANSFER_MANDIRI'),
         escapeCsvCell(checkedInStr),
+        escapeCsvCell(`${checkedCount}/${o.items.length}`),
         escapeCsvCell(checkInTime),
       ].join(',');
     });
@@ -453,35 +640,6 @@ export default function AdminPage() {
 
   const handlePrintAttendanceList = () => {
     window.print();
-  };
-
-  const handleResetData = async () => {
-    if (
-      !confirm(
-        'WARNING: Are you sure you want to reset all transactions and restore all 300 seats to AVAILABLE? All demo order records will be cleared.'
-      )
-    ) {
-      return;
-    }
-
-    setIsResetting(true);
-    try {
-      const res = await fetch('/api/admin/reset', {
-        method: 'POST',
-        headers: getAuthHeaders(),
-      });
-      const data = await res.json();
-      if (data.success) {
-        alert('Ticketing database reset successfully.');
-        fetchAdminData();
-      } else {
-        alert(data.error || 'Failed to reset database.');
-      }
-    } catch (err) {
-      alert('Failed to reset: ' + (err as Error).message);
-    } finally {
-      setIsResetting(false);
-    }
   };
 
   // Available seats for manual order dropdown
@@ -654,7 +812,7 @@ export default function AdminPage() {
         {/* Printable Attendance Header (Only visible on Print) */}
         <div className="hidden print:block p-4 border-b-2 border-black text-center">
           <h2 className="text-xl font-bold uppercase">OFFICIAL AUDIENCE ATTENDANCE & GATE CHECK-IN ROSTER</h2>
-          <p className="text-sm">Musical Theater LSPR COMM30-6SP: Chords of Comfort • Amani Palladium Theatre, LSPR Bekasi</p>
+          <p className="text-sm">Musical Theater LSPR COMM30-6SP: Chords of Comfort • The Amani Palladium Theatre, LSPR Bekasi</p>
           <p className="text-xs text-slate-600">Printed: {new Date().toLocaleString('en-US')}</p>
         </div>
 
@@ -718,10 +876,13 @@ export default function AdminPage() {
                 </div>
               </div>
               <div className="font-bebas text-2xl sm:text-4xl text-[#182B49] leading-tight">
-                {stats.totalCheckIns} Checked In
+                {stats.totalCheckIns} <span className="text-sm sm:text-lg text-slate-400">/ {stats.totalPaidSeats || stats.soldSeats} Seats</span>
               </div>
               <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 mt-1">
-                {stats.soldSeats > 0 ? Math.round((stats.totalCheckIns / stats.soldSeats) * 100) : 0}% gate attendance rate
+                {(stats.totalPaidSeats || stats.soldSeats) > 0
+                  ? Math.round((stats.totalCheckIns / (stats.totalPaidSeats || stats.soldSeats)) * 100)
+                  : 0}
+                % gate attendance rate
               </p>
             </div>
 
@@ -797,6 +958,20 @@ export default function AdminPage() {
               </button>
 
               <button
+                onClick={() => setActiveTab('checkin_list')}
+                className={`cursor-pointer px-4 py-2.5 rounded-xl font-bebas text-base tracking-wider transition-all shrink-0 flex items-center gap-1.5 ${
+                  activeTab === 'checkin_list'
+                    ? 'bg-emerald-700 text-white shadow-sm'
+                    : 'bg-emerald-50 text-emerald-900 hover:bg-emerald-100'
+                }`}
+              >
+                <UserCheck className="w-4 h-4" />
+                <span>
+                  Gate Check-In ({stats?.totalCheckIns || 0}/{stats?.totalPaidSeats || 0})
+                </span>
+              </button>
+
+              <button
                 onClick={() => setActiveTab('seat_inspector')}
                 className={`cursor-pointer px-4 py-2.5 rounded-xl font-bebas text-base tracking-wider transition-all shrink-0 ${
                   activeTab === 'seat_inspector'
@@ -830,9 +1005,21 @@ export default function AdminPage() {
                 <MessageCircle className="w-4 h-4" />
                 <span>💬 WhatsApp Templates</span>
               </button>
+
+              <button
+                onClick={() => setActiveTab('recycle_bin')}
+                className={`cursor-pointer px-4 py-2.5 rounded-xl font-bebas text-base tracking-wider transition-all shrink-0 flex items-center gap-1.5 ${
+                  activeTab === 'recycle_bin'
+                    ? 'bg-rose-700 text-white shadow-sm'
+                    : 'bg-rose-50 text-rose-800 hover:bg-rose-100'
+                }`}
+              >
+                <Trash2 className="w-4 h-4" />
+                <span>Recycle Bin ({deletedOrders.length})</span>
+              </button>
             </div>
 
-            {/* Quick Export & Reset Demo buttons */}
+            {/* Quick Export CSV button (Reset Demo disabled in production) */}
             <div className="flex items-center gap-2 self-end md:self-auto shrink-0">
               <button
                 onClick={handleExportCSV}
@@ -842,16 +1029,6 @@ export default function AdminPage() {
                 <Download className="w-3.5 h-3.5 text-[#F4B32A]" />
                 <span>Export CSV</span>
               </button>
-
-              <button
-                onClick={handleResetData}
-                disabled={isResetting}
-                className="cursor-pointer bg-slate-100 hover:bg-red-50 text-red-700 px-3 py-2 rounded-xl text-xs font-bold border border-red-300 transition-colors flex items-center gap-1.5"
-                title="Reset transaction records"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Reset Demo</span>
-              </button>
             </div>
 
           </div>
@@ -860,13 +1037,13 @@ export default function AdminPage() {
           {activeTab === 'transactions' && (
             <div className="p-4 sm:p-5 space-y-4">
               
-              {/* Search & Filter Controls Bar */}
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5 print:hidden">
+              {/* Search, Filter, Chronological Sort & Pagination Controls Bar */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 print:hidden">
                 <div className="relative sm:col-span-2">
                   <Search className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
                   <input
                     type="text"
-                    placeholder="Search by Name, WhatsApp, Order ID, Seat Number..."
+                    placeholder="Search Name, WA, Order ID, Ticket Code, Seat..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full pl-9 pr-3 py-2 text-xs font-medium bg-[#FAF6ED] rounded-xl border border-slate-300 focus:outline-none focus:border-[#182B49]"
@@ -892,11 +1069,78 @@ export default function AdminPage() {
                   <option value="checked_in">Checked In</option>
                   <option value="not_checked_in">Not Yet Checked In</option>
                 </select>
+
+                <select
+                  value={sortOrder}
+                  onChange={(e) => setSortOrder(e.target.value as 'oldest' | 'newest')}
+                  className="bg-[#FAF6ED] border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-[#182B49] focus:outline-none"
+                  title="Order sequence"
+                >
+                  <option value="oldest">1st Buyer First (#1 → Latest)</option>
+                  <option value="newest">Newest First (Latest → #1)</option>
+                </select>
+
+                <select
+                  value={pageSize}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setPageSize(val === 'ALL' ? 'ALL' : Number(val));
+                  }}
+                  className="bg-[#FAF6ED] border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-[#182B49] focus:outline-none"
+                  title="Rows per page"
+                >
+                  <option value={10}>Show: 10 buyers</option>
+                  <option value={20}>Show: 20 buyers</option>
+                  <option value={50}>Show: 50 buyers</option>
+                  <option value="ALL">Show: All ({filteredOrders.length})</option>
+                </select>
               </div>
+
+              {/* Pagination Summary */}
+              {filteredOrders.length > 0 && (
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600 font-semibold print:hidden">
+                  <div>
+                    Showing{' '}
+                    <strong>
+                      {pageSize === 'ALL'
+                        ? `1–${filteredOrders.length}`
+                        : `${(Math.min(currentPage, totalPages) - 1) * pageSize + 1}–${Math.min(
+                            Math.min(currentPage, totalPages) * pageSize,
+                            filteredOrders.length
+                          )}`}
+                    </strong>{' '}
+                    of <strong>{filteredOrders.length}</strong> buyer(s)
+                    {sortOrder === 'oldest' ? ' (chronological from 1st buyer)' : ' (newest first)'}
+                  </div>
+                  {pageSize !== 'ALL' && totalPages > 1 && (
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={currentPage <= 1}
+                        onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                        className="px-2.5 py-1 rounded-lg bg-[#FAF6ED] border border-slate-300 disabled:opacity-40 cursor-pointer hover:bg-slate-100 font-bold"
+                      >
+                        Prev
+                      </button>
+                      <span className="px-2 font-mono text-[11px]">
+                        Page {Math.min(currentPage, totalPages)} / {totalPages}
+                      </span>
+                      <button
+                        type="button"
+                        disabled={currentPage >= totalPages}
+                        onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                        className="px-2.5 py-1 rounded-lg bg-[#FAF6ED] border border-slate-300 disabled:opacity-40 cursor-pointer hover:bg-slate-100 font-bold"
+                      >
+                        Next
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Transactions Table */}
               <div className="overflow-x-auto rounded-2xl border border-slate-200">
-                {filteredOrders.length === 0 ? (
+                {paginatedOrders.length === 0 ? (
                   <div className="p-12 text-center text-slate-500 text-sm font-semibold">
                     No orders or attendees match the current filters.
                   </div>
@@ -904,6 +1148,7 @@ export default function AdminPage() {
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
                       <tr className="bg-[#FAF6ED] border-b-2 border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
+                        <th className="p-3 w-14">Buyer #</th>
                         <th className="p-3">Order ID</th>
                         <th className="p-3">Attendee Name</th>
                         <th className="p-3">Contact (WhatsApp / Email)</th>
@@ -915,8 +1160,18 @@ export default function AdminPage() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 font-medium">
-                      {filteredOrders.map((o) => (
+                      {paginatedOrders.map((o) => {
+                        const rank = buyerRankMap.get(o.id) || 0;
+                        const checkedCount = o.items.filter((i) => i.isCheckedIn).length;
+                        return (
                         <tr key={o.id} className="hover:bg-amber-50/50 transition-colors">
+
+                          {/* Buyer Chronological Number */}
+                          <td className="p-3">
+                            <span className="inline-flex items-center justify-center min-w-[32px] px-2 py-1 rounded-lg bg-[#182B49] text-[#F4B32A] font-bebas text-base leading-none">
+                              #{rank}
+                            </span>
+                          </td>
                           
                           {/* Order ID */}
                           <td className="p-3 font-mono font-black text-[#182B49]">
@@ -1043,25 +1298,54 @@ export default function AdminPage() {
                             )}
                           </td>
 
-                          {/* Gate Check-In Status */}
-                          <td className="p-3">
+                          {/* Gate Check-In Status (Per-Seat Summary & Quick Toggle) */}
+                          <td className="p-3 space-y-1.5">
                             {o.items.every((i) => i.isCheckedIn) ? (
                               <button
                                 onClick={() => handleToggleCheckIn(o.id)}
                                 className="inline-flex items-center gap-1 text-emerald-800 font-bold text-[10px] bg-emerald-100 px-2.5 py-1 rounded-lg border border-emerald-300 print:border-0"
-                                title="Click to undo check-in"
+                                title="Click to undo check-in for all seats"
                               >
                                 <UserCheck className="w-3.5 h-3.5" />
-                                <span>Checked In</span>
+                                <span>
+                                  All In ({checkedCount}/{o.items.length})
+                                </span>
                               </button>
                             ) : (
                               <button
                                 onClick={() => handleToggleCheckIn(o.id)}
-                                className="inline-flex items-center gap-1 text-slate-600 hover:text-emerald-700 text-[10px] font-bold bg-slate-100 hover:bg-emerald-50 px-2 py-1 rounded-lg border border-slate-300 print:hidden"
-                                title="Click to manually check in guest"
+                                className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-lg border print:hidden ${
+                                  checkedCount > 0
+                                    ? 'bg-amber-100 border-amber-300 text-amber-900'
+                                    : 'bg-slate-100 border-slate-300 text-slate-600 hover:text-emerald-700 hover:bg-emerald-50'
+                                }`}
+                                title="Click to check in all seats in this order"
                               >
-                                <span>Check-In Guest</span>
+                                <span>
+                                  {checkedCount > 0
+                                    ? `Partial (${checkedCount}/${o.items.length})`
+                                    : `Check-In (${checkedCount}/${o.items.length})`}
+                                </span>
                               </button>
+                            )}
+                            {o.paymentStatus === 'paid' && o.items.length > 1 && (
+                              <div className="flex flex-wrap gap-1 print:hidden">
+                                {o.items.map((it) => (
+                                  <button
+                                    key={it.seatId}
+                                    type="button"
+                                    onClick={() => handleToggleSeatCheckIn(o.id, it.seatId)}
+                                    className={`px-1.5 py-0.5 rounded text-[9px] font-bold border cursor-pointer ${
+                                      it.isCheckedIn
+                                        ? 'bg-emerald-600 text-white border-emerald-700'
+                                        : 'bg-white text-slate-600 border-slate-300 hover:border-emerald-500'
+                                    }`}
+                                    title={`Toggle check-in for Seat ${it.seatLabel}`}
+                                  >
+                                    {it.seatLabel} {it.isCheckedIn ? '✓' : '○'}
+                                  </button>
+                                ))}
+                              </div>
                             )}
                           </td>
 
@@ -1096,14 +1380,15 @@ export default function AdminPage() {
                             <button
                               onClick={() => handleDeleteOrder(o.id)}
                               className="text-slate-400 hover:text-red-600 p-1 rounded hover:bg-red-50 transition-colors"
-                              title="Cancel / Delete Order (Release Seats)"
+                              title="Move Order to Recycle Bin (Release Seats)"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
                           </td>
 
                         </tr>
-                      ))}
+                        );
+                      })}
                     </tbody>
                   </table>
                 )}
@@ -1143,13 +1428,13 @@ export default function AdminPage() {
                 </div>
               </div>
 
-              {/* Search & Filter Bar */}
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5 print:hidden">
+              {/* Search, Filter, Chronological Sort & Pagination Controls Bar */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 print:hidden">
                 <div className="relative sm:col-span-2">
                   <Search className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
                   <input
                     type="text"
-                    placeholder="Search attendee by name, WhatsApp, email, or order ID..."
+                    placeholder="Search attendee by name, WA, email, order ID..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full pl-9 pr-3 py-2 text-xs font-medium bg-[#FAF6ED] rounded-xl border border-slate-300 focus:outline-none focus:border-[#182B49]"
@@ -1175,16 +1460,75 @@ export default function AdminPage() {
                   <option value="checked_in">Checked In</option>
                   <option value="not_checked_in">Not Checked In</option>
                 </select>
+
+                <select
+                  value={sortOrder}
+                  onChange={(e) => setSortOrder(e.target.value as 'oldest' | 'newest')}
+                  className="bg-[#FAF6ED] border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-[#182B49] focus:outline-none"
+                >
+                  <option value="oldest">1st Buyer First (#1 → Latest)</option>
+                  <option value="newest">Newest First (Latest → #1)</option>
+                </select>
+
+                <select
+                  value={pageSize}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setPageSize(val === 'ALL' ? 'ALL' : Number(val));
+                  }}
+                  className="bg-[#FAF6ED] border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-[#182B49] focus:outline-none"
+                >
+                  <option value={10}>Show: 10 buyers</option>
+                  <option value={20}>Show: 20 buyers</option>
+                  <option value={50}>Show: 50 buyers</option>
+                  <option value="ALL">Show: All ({filteredOrders.length})</option>
+                </select>
               </div>
 
+              {filteredOrders.length > 0 && pageSize !== 'ALL' && totalPages > 1 && (
+                <div className="flex items-center justify-between text-xs text-slate-600 font-semibold">
+                  <span>
+                    Showing{' '}
+                    <strong>
+                      {(Math.min(currentPage, totalPages) - 1) * pageSize + 1}–
+                      {Math.min(Math.min(currentPage, totalPages) * pageSize, filteredOrders.length)}
+                    </strong>{' '}
+                    of <strong>{filteredOrders.length}</strong> buyers
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={currentPage <= 1}
+                      onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                      className="px-2.5 py-1 rounded-lg bg-[#FAF6ED] border border-slate-300 disabled:opacity-40 cursor-pointer hover:bg-slate-100 font-bold"
+                    >
+                      Prev
+                    </button>
+                    <span className="px-2 font-mono text-[11px]">
+                      Page {Math.min(currentPage, totalPages)} / {totalPages}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={currentPage >= totalPages}
+                      onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                      className="px-2.5 py-1 rounded-lg bg-[#FAF6ED] border border-slate-300 disabled:opacity-40 cursor-pointer hover:bg-slate-100 font-bold"
+                    >
+                      Next
+                    </button>
+                  </div>
+                </div>
+              )}
+
               {/* Attendee Profiles Cards Grid */}
-              {filteredOrders.length === 0 ? (
+              {paginatedOrders.length === 0 ? (
                 <div className="p-12 text-center text-slate-500 text-sm font-semibold bg-slate-50 rounded-2xl border border-dashed border-slate-300">
                   No attendees found matching the query.
                 </div>
               ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                  {filteredOrders.map((o) => {
+                  {paginatedOrders.map((o) => {
+                    const rank = buyerRankMap.get(o.id) || 0;
+                    const checkedCount = o.items.filter((i) => i.isCheckedIn).length;
                     const isCheckedIn = o.items.every((i) => i.isCheckedIn);
                     const cleanPhone = formatWaPhone(o.customer.phone);
                     const sendWaUrl = buildSendTicketWaUrl(o);
@@ -1197,8 +1541,8 @@ export default function AdminPage() {
                         {/* Top: Name, Order ID & Status */}
                         <div className="flex items-start justify-between gap-2 border-b border-slate-200 pb-3">
                           <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-full bg-[#182B49] text-[#F4B32A] font-bebas text-xl flex items-center justify-center shrink-0 border border-[#0F1C30]">
-                              {o.customer.fullName.charAt(0).toUpperCase()}
+                            <div className="w-10 h-10 rounded-full bg-[#182B49] text-[#F4B32A] font-bebas text-lg flex items-center justify-center shrink-0 border border-[#0F1C30]">
+                              #{rank}
                             </div>
                             <div>
                               <h4 className="font-bold text-slate-900 text-sm sm:text-base leading-tight">
@@ -1233,11 +1577,11 @@ export default function AdminPage() {
 
                             {isCheckedIn ? (
                               <span className="inline-flex items-center gap-1 bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded-full">
-                                <UserCheck className="w-3 h-3" /> Checked In
+                                <UserCheck className="w-3 h-3" /> Checked In ({checkedCount}/{o.items.length})
                               </span>
                             ) : (
-                              <span className="text-[10px] text-slate-400 font-semibold">
-                                Gate: Unscanned
+                              <span className="text-[10px] text-slate-500 font-semibold">
+                                Gate: {checkedCount}/{o.items.length} Checked In
                               </span>
                             )}
                           </div>
@@ -1369,6 +1713,135 @@ export default function AdminPage() {
                 </div>
               )}
 
+            </div>
+          )}
+
+          {/* ================= TAB: GATE CHECK-IN ROSTER (PER SEAT) ================= */}
+          {activeTab === 'checkin_list' && (
+            <div className="p-4 sm:p-5 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                <div>
+                  <h3 className="font-bebas text-2xl text-[#182B49] tracking-wider leading-none">
+                    GATE CHECK-IN MONITOR (PER SEAT)
+                  </h3>
+                  <p className="text-xs text-slate-500 font-medium mt-1">
+                    Track which individual seats have scanned in at the venue gate and manually toggle check-in per seat if needed.
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-bold">
+                  <span className="bg-emerald-100 text-emerald-900 border border-emerald-300 px-3 py-1 rounded-xl">
+                    {stats?.totalCheckIns || 0} Checked In
+                  </span>
+                  <span className="bg-slate-100 text-slate-700 border border-slate-300 px-3 py-1 rounded-xl">
+                    {Math.max(0, (stats?.totalPaidSeats || 0) - (stats?.totalCheckIns || 0))} Pending Gate
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div className="relative sm:col-span-2">
+                  <Search className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+                  <input
+                    type="text"
+                    placeholder="Search Name, Order ID, Ticket Code (TCK-...), or Seat..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pl-9 pr-3 py-2 text-xs font-medium bg-[#FAF6ED] rounded-xl border border-slate-300 focus:outline-none focus:border-[#182B49]"
+                  />
+                </div>
+                <select
+                  value={checkInTabFilter}
+                  onChange={(e) => setCheckInTabFilter(e.target.value as any)}
+                  className="bg-[#FAF6ED] border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
+                >
+                  <option value="ALL">All Paid Seats ({stats?.totalPaidSeats || 0})</option>
+                  <option value="checked_in">Already Checked In</option>
+                  <option value="not_checked_in">Not Yet Checked In</option>
+                </select>
+              </div>
+
+              <div className="overflow-x-auto rounded-2xl border border-slate-200">
+                {checkInSeatRows.length === 0 ? (
+                  <div className="p-12 text-center text-slate-500 text-sm font-semibold">
+                    No paid seat passes match this filter yet.
+                  </div>
+                ) : (
+                  <table className="w-full text-left text-xs border-collapse">
+                    <thead>
+                      <tr className="bg-[#FAF6ED] border-b-2 border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
+                        <th className="p-3 w-14">Buyer #</th>
+                        <th className="p-3">Attendee &amp; Order</th>
+                        <th className="p-3">Seat Pass</th>
+                        <th className="p-3">Ticket Code</th>
+                        <th className="p-3">Gate Status</th>
+                        <th className="p-3 text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 font-medium">
+                      {checkInSeatRows.map(({ order, item, buyerRank }) => (
+                        <tr key={item.ticketCode || `${order.id}-${item.seatId}`} className="hover:bg-emerald-50/40">
+                          <td className="p-3">
+                            <span className="inline-flex items-center justify-center min-w-[30px] px-2 py-0.5 rounded-lg bg-[#182B49] text-[#F4B32A] font-bebas text-sm">
+                              #{buyerRank}
+                            </span>
+                          </td>
+                          <td className="p-3">
+                            <div className="font-bold text-slate-900">{order.customer.fullName}</div>
+                            <div className="font-mono text-[10px] text-slate-500">#{order.id}</div>
+                          </td>
+                          <td className="p-3">
+                            <span className="bg-[#FAF6ED] border border-[#0F1C30] px-2 py-0.5 rounded font-bebas text-sm text-[#C1272D]">
+                              SEAT {item.seatLabel}
+                            </span>
+                            <div className="text-[10px] text-slate-500 mt-0.5">
+                              {formatCategoryLabel(item.category)}
+                            </div>
+                          </td>
+                          <td className="p-3 font-mono text-[11px] font-bold text-[#182B49]">
+                            {item.ticketCode}
+                          </td>
+                          <td className="p-3">
+                            {item.isCheckedIn ? (
+                              <div>
+                                <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-full text-[10px] font-bold border border-emerald-300">
+                                  <CheckCircle2 className="w-3 h-3 text-emerald-600" /> CHECKED IN
+                                </span>
+                                {item.checkedInAt && (
+                                  <div className="text-[10px] text-slate-500 mt-0.5">
+                                    {new Date(item.checkedInAt).toLocaleString('en-US', {
+                                      hour: '2-digit',
+                                      minute: '2-digit',
+                                      day: 'numeric',
+                                      month: 'short',
+                                    })}
+                                  </div>
+                                )}
+                              </div>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full text-[10px] font-bold border border-slate-300">
+                                PENDING GATE
+                              </span>
+                            )}
+                          </td>
+                          <td className="p-3 text-right">
+                            <button
+                              type="button"
+                              onClick={() => handleToggleSeatCheckIn(order.id, item.seatId)}
+                              className={`cursor-pointer px-3 py-1.5 rounded-xl text-[11px] font-bold border transition-colors ${
+                                item.isCheckedIn
+                                  ? 'bg-slate-100 hover:bg-amber-50 text-slate-700 border-slate-300'
+                                  : 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-700'
+                              }`}
+                            >
+                              {item.isCheckedIn ? 'Undo Check-In' : 'Check In Seat'}
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+              </div>
             </div>
           )}
 
@@ -1628,7 +2101,7 @@ export default function AdminPage() {
                       <button
                         onClick={() =>
                           copyToClipboard(
-                            `Hello [Attendee Name]! ✨\n\nYour ticket payment for *Chords of Comfort* (LSPR COMM30-6SP • The 35th LSPR Theater Festival) has been *SUCCESSFULLY VERIFIED*! 🎉🎟️\n\n*OFFICIAL TICKET DETAILS:*\n• Order ID: *#[Order ID]*\n• Name: [Attendee Name]\n• Seats: *[Seat Numbers]* ([Category])\n• Total: Rp [Total Amount]\n• Status: *PAID (VERIFIED)*\n\n*YOUR OFFICIAL E-TICKET & QR PASS:*\n👉 https://chords-of-comfort-ticketing.vercel.app/ticket/[Order ID]\n\n⚠️ *IMPORTANT INSTRUCTIONS:*\n1. Save your ticket link or take a screenshot of the QR Code.\n2. Present your QR Code at the registration desk upon gate opening (January 18, 2027 • Open Gate 18:30 WIB • Showtime 19:00 WIB • Amani Palladium Theatre, LSPR Bekasi).\n\nWe look forward to welcoming you to the musical! 🎭🌟\nInstagram: @chordsofcomfort.theater\nSupport: WA 0819-1534-8866`,
+                            `Hello, [Attendee Name]! 💗\n\nThank you for purchasing your ticket to CHORDS OF COMFORT – The 35th LSPR Theater Festival!\n\nYour ticket purchase has been successfully confirmed. We are so excited to welcome you to an unforgettable night filled with love, friendship, family, and beautiful melodies. 🎶\n\nOFFICIAL TICKET DETAILS:\n• Order ID: #[Order ID]\n• Name: [Attendee Name]\n• Seats: [Seat Numbers] ([Category])\n• Total Paid: Rp [Total Amount]\n• Status: PAID (VERIFIED)\n\nYOUR OFFICIAL E-TICKET & QR CODE:\n👉 https://chords-of-comfort-ticketing.vercel.app/ticket/[Order ID]\n\nHere are a few important reminders for your visit:\n\n📅 Date: Monday, 18 January 2027\n🕖 Showtime: 19:00 WIB\n🚪 Gate Opens: 18:30 WIB\n📍 Venue: The Amani Palladium Theatre, LSPR Bekasi\n\nA Few Reminders:\n• Please arrive early to allow sufficient time for ticket verification and wristband exchange.\n• Your e-ticket must be presented to the ticketing team to receive your wristband.\n• Please keep your wristband safe and wear it throughout the performance.\n• Kindly check our Terms & Conditions before attending the show.\n\nWe can’t wait to share this special evening with you!\n\nThank you for being part of our story. See you at the theatre! 💌\n\nWith love,\nCHORDS OF COMFORT\nCOMM30-6SP | The 35th LSPR Theater Festival\n\nInstagram: @chordsofcomfort.theater\nSupport: WA 0819-1534-8866`,
                             'tmpl_1'
                           )
                         }
@@ -1654,25 +2127,45 @@ export default function AdminPage() {
                     </p>
 
                     <div className="bg-white p-3 rounded-xl border border-slate-300 text-xs font-mono text-slate-700 whitespace-pre-wrap leading-relaxed max-h-48 overflow-y-auto">
-{`Hello [Attendee Name]! ✨
+{`Hello, [Attendee Name]! 💗
 
-Your ticket payment for *Chords of Comfort* (LSPR COMM30-6SP • The 35th LSPR Theater Festival) has been *SUCCESSFULLY VERIFIED*! 🎉🎟️
+Thank you for purchasing your ticket to CHORDS OF COMFORT – The 35th LSPR Theater Festival!
 
-*OFFICIAL TICKET DETAILS:*
-• Order ID: *#[Order ID]*
-• Seats: *[Seat Numbers]* ([Category])
-• Total: Rp [Total Amount]
-• Status: *PAID (VERIFIED)*
+Your ticket purchase has been successfully confirmed. We are so excited to welcome you to an unforgettable night filled with love, friendship, family, and beautiful melodies. 🎶
 
-*YOUR OFFICIAL E-TICKET & QR PASS:*
+OFFICIAL TICKET DETAILS:
+• Order ID: #[Order ID]
+• Name: [Attendee Name]
+• Seats: [Seat Numbers] ([Category])
+• Total Paid: Rp [Total Amount]
+• Status: PAID (VERIFIED)
+
+YOUR OFFICIAL E-TICKET & QR CODE:
 👉 https://chords-of-comfort-ticketing.vercel.app/ticket/[Order ID]
 
-⚠️ *IMPORTANT INSTRUCTIONS:*
-1. Save your ticket link or take a screenshot of the QR Code.
-2. Present your QR Code at the registration desk upon gate opening (January 18, 2027 • Open Gate 18:30 WIB • Showtime 19:00 WIB • Amani Palladium Theatre, LSPR Bekasi).
+Here are a few important reminders for your visit:
 
-We look forward to welcoming you to the musical! 🎭🌟
-Instagram: @chordsofcomfort.theater`}
+📅 Date: Monday, 18 January 2027
+🕖 Showtime: 19:00 WIB
+🚪 Gate Opens: 18:30 WIB
+📍 Venue: The Amani Palladium Theatre, LSPR Bekasi
+
+A Few Reminders:
+• Please arrive early to allow sufficient time for ticket verification and wristband exchange.
+• Your e-ticket must be presented to the ticketing team to receive your wristband.
+• Please keep your wristband safe and wear it throughout the performance.
+• Kindly check our Terms & Conditions before attending the show.
+
+We can’t wait to share this special evening with you!
+
+Thank you for being part of our story. See you at the theatre! 💌
+
+With love,
+CHORDS OF COMFORT
+COMM30-6SP | The 35th LSPR Theater Festival
+
+Instagram: @chordsofcomfort.theater
+Support: WA 0819-1534-8866`}
                     </div>
                   </div>
                 </div>
@@ -1784,7 +2277,7 @@ If you have any questions, please contact us at 0819-1534-8866. Thank you!`}
                       <button
                         onClick={() =>
                           copyToClipboard(
-                            `Hello Chords of Comfort Attendees! 🎭✨\n\nThe musical theater production *COMM30-6SP: Chords of Comfort* (The 35th LSPR Theater Festival) is coming up!\n\n📍 *VENUE:* Amani Palladium Theatre, LSPR Bekasi, Indonesia\n⏰ *SCHEDULE:* January 18, 2027 • Open Gate 18:30 WIB • Showtime 19:00 WIB\n\n⚠️ *ENTRY GUIDELINES:*\n• Have your official E-Ticket ready from your confirmation link.\n• Present the QR Code on your mobile screen to gate scanners.\n• Please arrive promptly prior to auditorium doors closing.\n\nSee you at the theatre! 🌟`,
+                            `Hello Chords of Comfort Attendees! 🎭✨\n\nThe musical theater production *COMM30-6SP: Chords of Comfort* (The 35th LSPR Theater Festival) is coming up!\n\n📍 *VENUE:* The Amani Palladium Theatre, LSPR Bekasi, Indonesia\n⏰ *SCHEDULE:* January 18, 2027 • Open Gate 18:30 WIB • Showtime 19:00 WIB\n\n⚠️ *ENTRY GUIDELINES:*\n• Have your official E-Ticket ready from your confirmation link.\n• Present the QR Code on your mobile screen to gate scanners.\n• Please arrive promptly prior to auditorium doors closing.\n\nSee you at the theatre! 🌟`,
                             'tmpl_4'
                           )
                         }
@@ -1814,7 +2307,7 @@ If you have any questions, please contact us at 0819-1534-8866. Thank you!`}
 
 The musical theater production *COMM30-6SP: Chords of Comfort* (The 35th LSPR Theater Festival) is coming up!
 
-📍 *VENUE:* Amani Palladium Theatre, LSPR Bekasi, Indonesia
+📍 *VENUE:* The Amani Palladium Theatre, LSPR Bekasi, Indonesia
 ⏰ *SCHEDULE:* January 18, 2027 • Open Gate 18:30 WIB • Showtime 19:00 WIB
 
 ⚠️ *ENTRY GUIDELINES:*
@@ -1832,6 +2325,100 @@ See you at the theatre! 🌟`}
             </div>
           )}
 
+          {/* ================= TAB 5: RECYCLE BIN (SOFT-DELETED ORDERS) ================= */}
+          {activeTab === 'recycle_bin' && (
+            <div className="p-4 sm:p-5 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                <div>
+                  <h3 className="font-bebas text-2xl text-rose-700 tracking-wider leading-none">
+                    RECYCLE BIN • DELETED ORDERS ARCHIVE
+                  </h3>
+                  <p className="text-xs text-slate-500 font-medium mt-1">
+                    Soft-deleted orders preserve buyer records and release their seats back to available. Restore re-claims original seats if still vacant, or Purge permanently removes the record.
+                  </p>
+                </div>
+                <span className="bg-rose-50 text-rose-800 border border-rose-300 px-3 py-1 rounded-xl text-xs font-bold self-start sm:self-auto">
+                  {deletedOrders.length} Deleted Order(s)
+                </span>
+              </div>
+
+              <div className="overflow-x-auto rounded-2xl border border-slate-200">
+                {deletedOrders.length === 0 ? (
+                  <div className="p-12 text-center text-slate-500 text-sm font-semibold">
+                    Recycle Bin is empty. Deleted orders will be safely archived here instead of being lost immediately.
+                  </div>
+                ) : (
+                  <table className="w-full text-left text-xs border-collapse">
+                    <thead>
+                      <tr className="bg-rose-50 border-b-2 border-rose-200 text-slate-600 font-bold uppercase tracking-wider">
+                        <th className="p-3">Order ID</th>
+                        <th className="p-3">Attendee Name</th>
+                        <th className="p-3">Contact</th>
+                        <th className="p-3">Original Seats</th>
+                        <th className="p-3">Amount</th>
+                        <th className="p-3">Deleted At</th>
+                        <th className="p-3 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 font-medium">
+                      {deletedOrders.map((o) => (
+                        <tr key={o.id} className="hover:bg-rose-50/40 transition-colors">
+                          <td className="p-3 font-mono font-black text-[#182B49]">#{o.id}</td>
+                          <td className="p-3 font-bold text-slate-900">{o.customer.fullName}</td>
+                          <td className="p-3 text-slate-600">
+                            <div>{o.customer.phone}</div>
+                            <div className="text-[10px] text-slate-400">{o.customer.email}</div>
+                          </td>
+                          <td className="p-3">
+                            <div className="flex flex-wrap gap-1">
+                              {o.items.map((it) => (
+                                <span
+                                  key={it.seatId}
+                                  className="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-[10px] font-bold text-slate-700"
+                                >
+                                  {it.seatLabel} ({formatCategoryLabel(it.category)})
+                                </span>
+                              ))}
+                            </div>
+                          </td>
+                          <td className="p-3 font-bold text-slate-800">
+                            Rp {o.totalAmount.toLocaleString('id-ID')}
+                          </td>
+                          <td className="p-3 text-[11px] text-slate-500">
+                            {o.deletedAt
+                              ? new Date(o.deletedAt).toLocaleString('en-US', {
+                                  month: 'short',
+                                  day: 'numeric',
+                                  hour: '2-digit',
+                                  minute: '2-digit',
+                                })
+                              : new Date(o.createdAt).toLocaleDateString('en-US')}
+                          </td>
+                          <td className="p-3 text-right space-x-2">
+                            <button
+                              type="button"
+                              onClick={() => handleRestoreOrder(o.id)}
+                              className="cursor-pointer bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded-lg text-[11px] font-bold border border-emerald-700"
+                            >
+                              Restore
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handlePurgeOrder(o.id)}
+                              className="cursor-pointer bg-rose-100 hover:bg-rose-600 text-rose-800 hover:text-white px-2.5 py-1 rounded-lg text-[11px] font-bold border border-rose-300 transition-colors"
+                            >
+                              Purge
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+              </div>
+            </div>
+          )}
+
         </div>
 
       </div>
@@ -1844,7 +2431,7 @@ See you at the theatre! 🌟`}
             <div className="bg-[#182B49] text-white p-5 border-b-4 border-[#F4B32A] flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-widest text-slate-300">
-                  TRANSACTION DETAILS & ACTIONS
+                  BUYER #{buyerRankMap.get(selectedOrder.id) || '-'} • TRANSACTION DETAILS & ACTIONS
                 </span>
                 <h3 className="font-bebas text-2xl text-[#FAF6ED] leading-none">
                   ORDER: #{selectedOrder.id}
@@ -1887,13 +2474,33 @@ See you at the theatre! 🌟`}
                   <span>{selectedOrder.items.length} Tickets</span>
                 </div>
                 {selectedOrder.items.map((it, idx) => (
-                  <div key={idx} className="flex items-center justify-between text-xs">
-                    <span className="font-bebas text-sm text-[#182B49]">
-                      Seat {it.seatLabel} ({formatCategoryLabel(it.category)})
-                    </span>
-                    <span className="font-bold text-[#C1272D]">
-                      Rp {it.price.toLocaleString('id-ID')}
-                    </span>
+                  <div key={idx} className="flex flex-wrap items-center justify-between gap-2 text-xs py-1 border-b border-slate-200/70 last:border-b-0">
+                    <div>
+                      <span className="font-bebas text-sm text-[#182B49]">
+                        Seat {it.seatLabel} ({formatCategoryLabel(it.category)})
+                      </span>
+                      <div className="font-mono text-[10px] text-slate-500">
+                        {it.ticketCode}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {selectedOrder.paymentStatus === 'paid' && (
+                        <button
+                          type="button"
+                          onClick={() => handleToggleSeatCheckIn(selectedOrder.id, it.seatId)}
+                          className={`cursor-pointer px-2 py-0.5 rounded-lg text-[10px] font-bold border ${
+                            it.isCheckedIn
+                              ? 'bg-emerald-600 text-white border-emerald-700'
+                              : 'bg-white text-slate-700 border-slate-300 hover:bg-emerald-50'
+                          }`}
+                        >
+                          {it.isCheckedIn ? 'Checked In ✓' : 'Check In Seat'}
+                        </button>
+                      )}
+                      <span className="font-bold text-[#C1272D]">
+                        Rp {it.price.toLocaleString('id-ID')}
+                      </span>
+                    </div>
                   </div>
                 ))}
                 <div className="pt-2 border-t border-slate-300 flex items-center justify-between font-bebas text-lg text-[#182B49]">
@@ -1976,7 +2583,7 @@ See you at the theatre! 🌟`}
                   onClick={() => handleDeleteOrder(selectedOrder.id)}
                   className="w-full bg-slate-100 hover:bg-rose-50 text-rose-700 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer"
                 >
-                  Cancel / Delete Order (Release Seats to Available)
+                  Move Order to Recycle Bin (Release Seats to Available)
                 </button>
               </div>
 

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getAllOrders, getSeats } from '@/lib/store';
+import { getAllOrders, getDeletedOrders, getSeats } from '@/lib/store';
 import { verifyAdminRequest } from '@/lib/adminAuth';
 import { TicketCategory } from '@/types/ticket';
 
@@ -13,7 +13,11 @@ export async function GET(request: Request) {
   }
 
   try {
-    const [orders, seats] = await Promise.all([getAllOrders(), getSeats()]);
+    const [orders, deletedOrders, seats] = await Promise.all([
+      getAllOrders(),
+      getDeletedOrders(),
+      getSeats(),
+    ]);
 
     const totalCapacity = seats.length;
     const soldSeats = seats.filter((s) => s.status === 'sold').length;
@@ -43,7 +47,8 @@ export async function GET(request: Request) {
       }
     });
 
-    const checkIns = orders.flatMap((o) =>
+    const totalPaidSeats = paidOrders.reduce((sum, o) => sum + o.items.length, 0);
+    const checkIns = paidOrders.flatMap((o) =>
       o.items.filter((item) => item.isCheckedIn)
     ).length;
 
@@ -56,12 +61,15 @@ export async function GET(request: Request) {
           heldSeats,
           availableSeats,
           totalOrders: orders.length,
+          deletedOrdersCount: deletedOrders.length,
           paidOrdersCount: paidOrders.length,
+          totalPaidSeats,
           totalRevenue,
           totalCheckIns: checkIns,
           categoryStats,
         },
         orders,
+        deletedOrders,
         seats,
       },
       { headers: { 'Cache-Control': 'no-store, max-age=0' } }

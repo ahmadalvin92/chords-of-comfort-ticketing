@@ -16,14 +16,14 @@ const jakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: 'CHORDS OF COMFORT | LSPR COMM30-6SP Musical Theater',
   description:
-    'Official Online Ticketing for the musical theater production "Chords of Comfort" by LSPR COMM30-6SP at Amani Palladium Theatre, LSPR Bekasi. Select seats, reserve instantly, and receive official E-Tickets.',
+    'Official Online Ticketing for the musical theater production "Chords of Comfort" by LSPR COMM30-6SP at The Amani Palladium Theatre, LSPR Bekasi. Select seats, reserve instantly, and receive official E-Tickets.',
   keywords: [
     'Chords of Comfort',
     'LSPR',
     'Musical Theater',
     'COMM30-6SP',
     'The 35th LSPR Theater Festival',
-    'Amani Palladium Theatre',
+    'The Amani Palladium Theatre',
     'LSPR Bekasi',
     'Ticketing',
   ],

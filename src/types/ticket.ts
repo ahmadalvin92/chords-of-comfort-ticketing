@@ -2,7 +2,7 @@ export type TicketCategory = 'VIP' | 'REGULAR_MAIN_FLOOR' | 'REGULAR_BALCONY';
 
 export type SeatStatus = 'available' | 'held' | 'sold';
 
-export type PaymentStatus = 'pending' | 'paid' | 'failed' | 'expired';
+export type PaymentStatus = 'pending' | 'paid' | 'failed' | 'expired' | 'deleted';
 
 export interface Seat {
   id: string; // e.g. "MF-A-15", "BAL-AA-12"
@@ -46,6 +46,7 @@ export interface Order {
   paymentStatus: PaymentStatus;
   paymentMethod?: string;
   paidAt?: string | null;
+  deletedAt?: string | null;
   snapToken?: string;
   qrPayload: string; // Combined validation payload
 }
@@ -59,6 +60,9 @@ export interface CheckInResult {
     seatLabels: string[];
     category: string;
     paidAt?: string | null;
+    ticketCode?: string;
+    checkedInCount?: number;
+    totalSeatsCount?: number;
   };
   checkedInAt?: string | null;
 }

@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-import { resetDatabase } from '@/lib/store';
 import { verifyAdminRequest } from '@/lib/adminAuth';
 
 export async function POST(request: Request) {
@@ -11,13 +10,11 @@ export async function POST(request: Request) {
     );
   }
 
-  try {
-    await resetDatabase();
-    return NextResponse.json({ success: true, message: 'Database reset successfully' });
-  } catch (error) {
-    return NextResponse.json(
-      { success: false, error: (error as Error).message },
-      { status: 500 }
-    );
-  }
+  return NextResponse.json(
+    {
+      success: false,
+      error: 'Database reset is permanently disabled in live production to protect customer orders.',
+    },
+    { status: 403 }
+  );
 }

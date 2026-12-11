@@ -31,7 +31,7 @@ const TERMS_LIST: TermItem[] = [
   {
     title: 'Open Gate (18:30 WIB) & Late Arrival Policy',
     description:
-      'Doors open at 18:30 WIB ahead of the 19:00 WIB curtain call at Amani Palladium Theatre, LSPR Bekasi. Late arrivals may only be seated during designated scene transitions so the performance is not disrupted.',
+      'Doors open at 18:30 WIB ahead of the 19:00 WIB curtain call at The Amani Palladium Theatre, LSPR Bekasi. Late arrivals may only be seated during designated scene transitions so the performance is not disrupted.',
     icon: 'clock',
   },
   {

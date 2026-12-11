@@ -247,7 +247,7 @@ export default function TicketsPage() {
             </span>
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-blue-300 shrink-0" />
-              <span>Amani Palladium Theatre, LSPR Bekasi</span>
+              <span>The Amani Palladium Theatre, LSPR Bekasi</span>
             </span>
           </div>
         </div>

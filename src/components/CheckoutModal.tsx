@@ -170,7 +170,7 @@ export default function CheckoutModal({
                   BOOKING REGISTRATION
                 </h3>
                 <p className="text-[11px] text-slate-300 font-semibold mt-0.5">
-                  COMM30-6SP Musical Theater • Amani Palladium Theatre, LSPR Bekasi
+                  COMM30-6SP Musical Theater • The Amani Palladium Theatre, LSPR Bekasi
                 </p>
               </div>
             </div>

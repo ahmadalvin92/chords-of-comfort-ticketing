@@ -154,7 +154,7 @@ export default function Footer() {
                 <MapPin className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
                 <div>
                   <strong className="block text-white">LSPR Bekasi</strong>
-                  <span>Amani Palladium Theatre (Transpark Juanda)</span>
+                  <span>The Amani Palladium Theatre (Transpark Juanda)</span>
                 </div>
               </div>
               <div className="flex items-start gap-2">

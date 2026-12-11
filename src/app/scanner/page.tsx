@@ -15,6 +15,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import { CheckInResult } from '@/types/ticket';
+import { formatCategoryLabel } from '@/data/initialSeats';
 
 export default function ScannerPage() {
   const [scanResult, setScanResult] = useState<CheckInResult | null>(null);
@@ -251,9 +252,24 @@ export default function ScannerPage() {
                     </span>
                   ))}
                   <span className="text-[10px] bg-amber-400/20 text-amber-300 px-2 py-0.5 rounded font-bold">
-                    {scanResult.order.category}
+                    {formatCategoryLabel(scanResult.order.category)}
                   </span>
                 </div>
+                {scanResult.order.ticketCode && (
+                  <div>
+                    <span className="opacity-70">Ticket Code: </span>
+                    <strong className="font-mono text-white">{scanResult.order.ticketCode}</strong>
+                  </div>
+                )}
+                {typeof scanResult.order.checkedInCount === 'number' &&
+                  typeof scanResult.order.totalSeatsCount === 'number' && (
+                    <div>
+                      <span className="opacity-70">Order Gate Progress: </span>
+                      <strong className="text-emerald-300">
+                        {scanResult.order.checkedInCount} / {scanResult.order.totalSeatsCount} seats checked in
+                      </strong>
+                    </div>
+                  )}
               </div>
             )}
           </div>
@@ -271,7 +287,7 @@ export default function ScannerPage() {
               <Camera className="w-12 h-12 text-[#F4B32A] mb-3 animate-bounce" />
               <h3 className="font-bebas text-2xl text-white">GATE CHECK-IN CAMERA</h3>
               <p className="text-xs text-slate-300 max-w-xs mb-5">
-                Open your device camera to scan attendee QR codes at the Amani Palladium Theatre entrance gate.
+                Open your device camera to scan attendee QR codes at The Amani Palladium Theatre entrance gate.
               </p>
               <button
                 onClick={startScanner}

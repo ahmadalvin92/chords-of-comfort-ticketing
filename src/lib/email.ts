@@ -76,7 +76,7 @@ export async function sendTicketEmail(order: Order): Promise<{ success: boolean;
                     </tr>
                     <tr>
                       <td style="padding:4px 0; color:#6B7280; font-size:11px; text-transform:uppercase; font-weight:bold;">Venue:</td>
-                      <td style="padding:4px 0; font-weight:bold; text-align:right;">Amani Palladium Theatre, LSPR Bekasi</td>
+                      <td style="padding:4px 0; font-weight:bold; text-align:right;">The Amani Palladium Theatre, LSPR Bekasi</td>
                     </tr>
                     <tr>
                       <td style="padding:4px 0; color:#6B7280; font-size:11px; text-transform:uppercase; font-weight:bold;">Seat Numbers:</td>
