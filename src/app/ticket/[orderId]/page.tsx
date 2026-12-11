@@ -4,6 +4,7 @@ import React, { useEffect, useState, use, Suspense } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Order } from '@/types/ticket';
+import { formatCategoryLabel } from '@/data/initialSeats';
 import QRCode from 'qrcode';
 import {
   Ticket,
@@ -284,7 +285,7 @@ function TicketContent({
                         SEAT {item.seatLabel}
                       </div>
                       <div className="text-[10px] font-bold text-slate-600">
-                        {item.category} • Rp {item.price.toLocaleString('id-ID')}
+                        {formatCategoryLabel(item.category)} • Rp {item.price.toLocaleString('id-ID')}
                       </div>
                     </div>
                   ))}

@@ -42,11 +42,25 @@ const DB_PATH = isServerless
 const BUNDLED_DB_PATH = path.join(process.cwd(), 'data', 'ticketing-db.json');
 
 function isSeatSchemaCurrent(seats: Seat[]): boolean {
-  if (!Array.isArray(seats) || seats.length !== 297) return false;
-  const hasMfH15 = seats.some((s) => s.id === 'MF-H-15');
-  const hasRemovedBal25 = seats.some((s) => s.id === 'BAL-AA-25');
+  if (!Array.isArray(seats) || seats.length !== 300) return false;
+  const mfH25 = seats.find((s) => s.id === 'MF-H-25');
+  const hasOldMfH15 = seats.some((s) => s.id === 'MF-H-15');
+  const mfA1 = seats.find((s) => s.id === 'MF-A-1');
+  const mfA11 = seats.find((s) => s.id === 'MF-A-11');
   const balAa17 = seats.find((s) => s.id === 'BAL-AA-17');
-  return hasMfH15 && !hasRemovedBal25 && balAa17?.category === 'REGULAR';
+  const balAc25 = seats.find((s) => s.id === 'BAL-AC-25');
+  return (
+    !hasOldMfH15 &&
+    mfH25?.category === 'REGULAR_MAIN_FLOOR' &&
+    mfH25?.price === 50000 &&
+    mfA1?.category === 'REGULAR_MAIN_FLOOR' &&
+    mfA1?.price === 50000 &&
+    mfA11?.category === 'VIP' &&
+    balAa17?.category === 'REGULAR_BALCONY' &&
+    balAa17?.price === 35000 &&
+    balAc25?.category === 'REGULAR_BALCONY' &&
+    balAc25?.price === 35000
+  );
 }
 
 function ensureDbFile(): DbData {
@@ -159,8 +173,12 @@ export async function syncFromSupabase(includeOrders: boolean = true): Promise<D
       includeOrders ? fetchOrdersFromSupabase() : Promise.resolve(null),
     ]);
 
-    if (sbSeats && sbSeats.length > 0) {
+    if (sbSeats && sbSeats.length > 0 && isSeatSchemaCurrent(sbSeats)) {
       mergeSupabaseSeats(sbSeats);
+    } else if (sbSeats && sbSeats.length > 0 && !isSeatSchemaCurrent(sbSeats)) {
+      if (!includeOrders || !Array.isArray(sbOrders) || sbOrders.length === 0) {
+        await syncAllSeatsToSupabase(db.seats);
+      }
     } else if (sbSeats === null) {
       // Table might be empty or unreachable; don't overwrite Supabase blindly unless truly empty
     }
@@ -183,7 +201,7 @@ export async function getSeats(): Promise<Seat[]> {
   const db = ensureDbFile();
   try {
     const sbSeats = await fetchSeatsFromSupabase();
-    if (sbSeats && sbSeats.length > 0) {
+    if (sbSeats && sbSeats.length > 0 && isSeatSchemaCurrent(sbSeats)) {
       mergeSupabaseSeats(sbSeats);
     } else {
       await syncAllSeatsToSupabase(db.seats);

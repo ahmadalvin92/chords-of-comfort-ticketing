@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { Order, Seat, TicketCategory } from '@/types/ticket';
-import { CATEGORY_INFO } from '@/data/initialSeats';
+import { CATEGORY_INFO, formatCategoryLabel } from '@/data/initialSeats';
 import {
   ShieldCheck,
   TrendingUp,
@@ -319,7 +319,7 @@ export default function AdminPage() {
     const cleanPhone = formatWaPhone(o.customer.phone);
     if (!cleanPhone) return null;
     const seatsStr = o.items.map((i) => i.seatLabel).join(', ');
-    const catStr = o.items[0]?.category || 'REGULAR';
+    const catStr = formatCategoryLabel(o.items[0]?.category || 'REGULAR_MAIN_FLOOR');
     const plainMsg = `Hello ${o.customer.fullName}! ✨\n\nYour ticket payment for *Chords of Comfort* (LSPR COMM30-6SP • The 35th LSPR Theater Festival) has been *SUCCESSFULLY VERIFIED*! 🎉🎟️\n\n*OFFICIAL TICKET DETAILS:*\n• Order ID: *#${o.id}*\n• Name: ${o.customer.fullName}\n• Seats: *${seatsStr}* (${catStr})\n• Total Paid: Rp ${o.totalAmount.toLocaleString('id-ID')}\n• Status: *PAID (VERIFIED)*\n\n*YOUR OFFICIAL E-TICKET & QR PASS:*\n👉 https://chords-of-comfort-ticketing.vercel.app/ticket/${o.id}\n\n⚠️ *IMPORTANT INSTRUCTIONS:*\n1. Save your ticket link or take a screenshot of the QR Code.\n2. Present your QR Code at the registration desk upon gate opening (January 18, 2027 • Open Gate 18:30 WIB • Showtime 19:00 WIB • Amani Palladium Theatre, LSPR Bekasi).\n\nWe look forward to seeing you at the musical! 🎭🌟\nInstagram: @chordsofcomfort.theater\nSupport: WA 0819-1534-8866`;
     return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(plainMsg)}`;
   };
@@ -458,7 +458,7 @@ export default function AdminPage() {
   const handleResetData = async () => {
     if (
       !confirm(
-        'WARNING: Are you sure you want to reset all transactions and restore all 297 seats to AVAILABLE? All demo order records will be cleared.'
+        'WARNING: Are you sure you want to reset all transactions and restore all 300 seats to AVAILABLE? All demo order records will be cleared.'
       )
     ) {
       return;
@@ -685,12 +685,12 @@ export default function AdminPage() {
                 </div>
               </div>
               <div className="font-bebas text-2xl sm:text-4xl text-[#182B49] leading-tight">
-                {stats.soldSeats} <span className="text-sm sm:text-lg text-slate-400">/ {stats.totalCapacity || 297} Seats</span>
+                {stats.soldSeats} <span className="text-sm sm:text-lg text-slate-400">/ {stats.totalCapacity || 300} Seats</span>
               </div>
               <div className="w-full bg-slate-100 rounded-full h-2 mt-2 overflow-hidden border border-slate-200">
                 <div
                   className="bg-[#C1272D] h-2 rounded-full"
-                  style={{ width: `${(stats.soldSeats / (stats.totalCapacity || 297)) * 100}%` }}
+                  style={{ width: `${(stats.soldSeats / (stats.totalCapacity || 300)) * 100}%` }}
                 />
               </div>
             </div>
@@ -734,7 +734,7 @@ export default function AdminPage() {
             <h3 className="font-bebas text-xl sm:text-2xl text-[#182B49] mb-3">
               SALES BREAKDOWN BY SEATING TIER
             </h3>
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {(Object.keys(stats.categoryStats) as TicketCategory[]).map((cat) => {
                 const s = stats.categoryStats[cat];
                 const info = CATEGORY_INFO[cat];
@@ -745,10 +745,10 @@ export default function AdminPage() {
                   >
                     <div
                       className="absolute top-0 left-0 right-0 h-1.5"
-                      style={{ backgroundColor: info.color }}
+                      style={{ backgroundColor: info?.color ?? '#182B49' }}
                     />
                     <span className="font-bebas text-base sm:text-lg text-[#182B49] block mt-1">
-                      {cat}
+                      {formatCategoryLabel(cat)}
                     </span>
                     <div className="text-xs font-bold text-slate-600">
                       Sold: <span className="text-[#C1272D] font-black">{s.sold}</span> / {s.total}
@@ -976,7 +976,7 @@ export default function AdminPage() {
                                   key={idx}
                                   className="bg-[#FAF6ED] font-bebas text-xs px-2 py-0.5 rounded border border-[#182B49] shadow-xs text-[#182B49]"
                                 >
-                                  {it.seatLabel} ({it.category})
+                                  {it.seatLabel} ({formatCategoryLabel(it.category)})
                                 </span>
                               ))}
                             </div>
@@ -1289,7 +1289,7 @@ export default function AdminPage() {
                                   key={idx}
                                   className="bg-white border border-[#182B49] text-[#182B49] font-bebas text-xs px-2 py-0.5 rounded shadow-xs"
                                 >
-                                  {it.seatLabel} ({it.category})
+                                  {it.seatLabel} ({formatCategoryLabel(it.category)})
                                 </span>
                               ))}
                             </div>
@@ -1396,9 +1396,9 @@ export default function AdminPage() {
                         </span>
                         <span
                           className="text-xs font-bold px-2 py-0.5 rounded text-white"
-                          style={{ backgroundColor: CATEGORY_INFO[inspectedSeat.category].color }}
+                          style={{ backgroundColor: CATEGORY_INFO[inspectedSeat.category]?.color ?? '#182B49' }}
                         >
-                          {inspectedSeat.category} (Rp {inspectedSeat.price.toLocaleString('id-ID')})
+                          {formatCategoryLabel(inspectedSeat.category)} (Rp {inspectedSeat.price.toLocaleString('id-ID')})
                         </span>
                         <span
                           className={`text-xs font-black uppercase px-2 py-0.5 rounded ${
@@ -1459,7 +1459,7 @@ export default function AdminPage() {
                 </div>
               )}
 
-              {/* Grid of all 297 seats */}
+              {/* Grid of all 300 seats */}
               <div className="grid grid-cols-4 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12 gap-1.5 max-h-[500px] overflow-y-auto p-2 bg-[#FAF6ED] rounded-2xl border border-slate-300">
                 {seats.map((seat) => (
                   <button
@@ -1474,7 +1474,7 @@ export default function AdminPage() {
                     }`}
                   >
                     <div className="font-bebas text-xs leading-none">{seat.label}</div>
-                    <div className="text-[9px] font-bold text-slate-500 mt-0.5">{seat.category}</div>
+                    <div className="text-[9px] font-bold text-slate-500 mt-0.5">{formatCategoryLabel(seat.category)}</div>
                   </button>
                 ))}
               </div>
@@ -1552,7 +1552,7 @@ export default function AdminPage() {
                     <option value="">-- Choose Seat --</option>
                     {availableSeatsList.map((s) => (
                       <option key={s.id} value={s.id}>
-                        {s.label} • {s.category} ({s.section === 'BALCONY' ? 'Balcony' : 'Main Floor'}) - Rp {s.price.toLocaleString('id-ID')}
+                        {s.label} • {formatCategoryLabel(s.category)} ({s.section === 'BALCONY' ? 'Balcony' : 'Main Floor'}) - Rp {s.price.toLocaleString('id-ID')}
                       </option>
                     ))}
                   </select>
@@ -1889,7 +1889,7 @@ See you at the theatre! 🌟`}
                 {selectedOrder.items.map((it, idx) => (
                   <div key={idx} className="flex items-center justify-between text-xs">
                     <span className="font-bebas text-sm text-[#182B49]">
-                      Seat {it.seatLabel} ({it.category})
+                      Seat {it.seatLabel} ({formatCategoryLabel(it.category)})
                     </span>
                     <span className="font-bold text-[#C1272D]">
                       Rp {it.price.toLocaleString('id-ID')}

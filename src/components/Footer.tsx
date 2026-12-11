@@ -76,11 +76,11 @@ export default function Footer() {
                 <span>Instagram</span>
               </a>
               <a
-                href="https://www.tiktok.com/@chordsofcomfort.theater"
+                href="https://www.tiktok.com/@chordsofcomfort.theatre?_r=1&_t=ZS-9C8e0ouEG4D"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-[#0F1C30] text-slate-200 hover:text-white transition-colors text-xs font-bold"
-                title="TikTok @chordsofcomfort.theater"
+                title="TikTok @chordsofcomfort.theatre"
               >
                 <TikTokIcon className="w-4 h-4" />
                 <span>TikTok</span>
@@ -166,7 +166,7 @@ export default function Footer() {
                 <Ticket className="w-4 h-4 text-[#F4B32A] shrink-0 mt-0.5" />
                 <div>
                   <strong className="block text-white">Auditorium Capacity</strong>
-                  <span>297 Seats (225 Main Floor + 72 Balcony)</span>
+                  <span>300 Seats (225 Main Floor + 75 Balcony)</span>
                 </div>
               </div>
             </div>
@@ -191,7 +191,7 @@ export default function Footer() {
                 <span>0819-1534-8866</span>
               </a>
               <div className="text-[11px] text-slate-300 font-semibold">
-                IG &amp; TikTok: @chordsofcomfort.theater
+                IG: @chordsofcomfort.theater • TikTok: @chordsofcomfort.theatre
               </div>
             </div>
           </div>

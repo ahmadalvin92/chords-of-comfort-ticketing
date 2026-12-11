@@ -16,7 +16,7 @@ export default function SeatPlanPreviewSection() {
         {/* Section Heading */}
         <div className="text-center space-y-2.5">
           <div className="inline-flex items-center gap-2 bg-[#F4B32A] text-[#0F1C30] font-bebas text-sm px-3.5 py-1 rounded-md border-2 border-[#0F1C30] tracking-wider shadow-[0_2px_0_#0F1C30]">
-            AUDITORIUM FLOOR PLAN • 297 SEATS
+            AUDITORIUM FLOOR PLAN • 300 SEATS
           </div>
           <h2 className="font-bebas text-4xl sm:text-5xl text-[#182B49] tracking-wider leading-tight">
             SEAT PLAN &amp; BOOKING
@@ -26,25 +26,30 @@ export default function SeatPlanPreviewSection() {
           </p>
         </div>
 
-        {/* Seat Plan Visual Frame (Tappable for Zoom) */}
+        {/* Seat Plan Visual Frame */}
         <div className="bg-white p-3 sm:p-4 rounded-3xl border-4 border-[#0F1C30] shadow-[0_8px_0_#0F1C30] space-y-3">
           <button
             type="button"
             onClick={() => setIsLightboxOpen(true)}
-            className="relative w-full block rounded-2xl overflow-hidden border-2 border-[#0F1C30] group cursor-zoom-in bg-[#182B49]"
+            className="w-full block rounded-2xl overflow-hidden border-2 border-[#0F1C30] group cursor-zoom-in bg-[#182B49]"
             aria-label="Zoom seat plan preview"
           >
             <Image
               src="/assets/seat-plan.jpeg"
-              alt="Chords of Comfort Auditorium Seat Plan - Main Floor and Balcony"
-              width={1000}
-              height={1414}
+              alt="Chords of Comfort Auditorium Seat Plan - Main Floor 225 Seats and Balcony 75 Seats"
+              width={1462}
+              height={1600}
               className="w-full h-auto object-contain"
             />
-            <span className="absolute bottom-3 right-3 bg-[#0F1C30]/90 text-[#F4B32A] font-bebas text-xs sm:text-sm px-3 py-1.5 rounded-xl border border-[#F4B32A] flex items-center gap-1.5 shadow-md group-hover:scale-105 transition-transform">
-              <Maximize2 className="w-3.5 h-3.5" />
-              <span>TAP TO ZOOM</span>
-            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsLightboxOpen(true)}
+            className="w-full py-2 px-3 rounded-xl bg-[#FAF6ED] hover:bg-slate-100 border-2 border-[#0F1C30]/20 text-[#182B49] font-bebas text-sm tracking-wider flex items-center justify-center gap-2 cursor-zoom-in transition-colors"
+          >
+            <Maximize2 className="w-4 h-4 text-[#C1272D]" />
+            <span>TAP SEAT PLAN IMAGE ABOVE TO ZOOM IN FULLSCREEN</span>
           </button>
 
           {/* Primary Select Seats CTA -> Separate Ticketing Page */}
@@ -132,16 +137,16 @@ export default function SeatPlanPreviewSection() {
               <div className="px-4 pb-5 sm:px-5 sm:pb-6 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-700 font-medium space-y-2 leading-relaxed">
                 <ul className="list-disc pl-5 space-y-1.5">
                   <li>
-                    <strong>297 Total Auditorium Seats:</strong> 225 Main Floor seats + 72 Balcony seats.
+                    <strong>300 Total Auditorium Seats:</strong> 225 Main Floor seats + 75 Balcony seats.
                   </li>
                   <li>
-                    <strong>VIP Balcony (Rp 50.000):</strong> Row AA center (8 seats) with panoramic elevated stage viewing.
+                    <strong>Regular Main Floor (Rp 50.000):</strong> 205 seats across Rows A–H (ground-level auditorium view).
                   </li>
                   <li>
-                    <strong>VIP Main Floor (Reserved):</strong> Center Rows A &amp; B (seats 11–20) are reserved by invitation only and cannot be booked online.
+                    <strong>VIP Reserved (Not for Sale):</strong> 20 center seats in Main Floor Rows A &amp; B (seats 11–20) are reserved by invitation only.
                   </li>
                   <li>
-                    <strong>Regular Pass (Rp 35.000):</strong> 269 seats available across the remaining Main Floor and Balcony sections.
+                    <strong>Regular Balcony (Rp 35.000):</strong> 75 seats across Rows AA, AB, and AC (seats 1–25).
                   </li>
                   <li>
                     Maximum <strong>6 seats per transaction</strong>; all bookings follow assigned seat numbers and are non-refundable.
@@ -175,8 +180,8 @@ export default function SeatPlanPreviewSection() {
             <Image
               src="/assets/seat-plan.jpeg"
               alt="Chords of Comfort Auditorium Seat Plan Full View"
-              width={1000}
-              height={1414}
+              width={1462}
+              height={1600}
               className="w-full h-auto rounded-xl"
             />
           </div>

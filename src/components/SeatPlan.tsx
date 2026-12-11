@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Seat } from '@/types/ticket';
+import { formatCategoryLabel } from '@/data/initialSeats';
 import {
   ZoomIn,
   ZoomOut,
@@ -37,10 +38,12 @@ export default function SeatPlan({
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (highlightCategory === 'VIP BALCONY' && activeSection === 'MAIN') {
-      setActiveSection('ALL');
+    if (highlightCategory === 'REGULAR_MAIN_FLOOR') {
+      setActiveSection((prev) => (prev === 'BALCONY' ? 'ALL' : prev));
+    } else if (highlightCategory === 'REGULAR_BALCONY') {
+      setActiveSection((prev) => (prev === 'MAIN' ? 'ALL' : prev));
     }
-  }, [highlightCategory, activeSection]);
+  }, [highlightCategory]);
 
   // Group seats by row for O(1) lookup: seatLookup[row][seatNumber]
   const seatLookup = useMemo(() => {
@@ -52,19 +55,21 @@ export default function SeatPlan({
     return map;
   }, [seats]);
 
-  // Poster top-to-bottom row ordering: Balcony (AC -> AA) at top, Main Floor (H -> A) below, STAGE at bottom
-  const BALCONY_ROWS = ['AC', 'AB', 'AA'];
-  const BALC_LEFT_SLOTS = [24, 23, 22, 21, 20, 19, 18, 17];
-  const BALC_CENTER_SLOTS = [16, 15, 14, 13, 12, 11, 10, 9];
-  const BALC_RIGHT_SLOTS = [8, 7, 6, 5, 4, 3, 2, 1];
+  // Exact layout matching aset_new/seat plan.jpg:
+  // MAIN FLOOR (TOP, STAGE above Row A): Rows A -> H, Left 1..10, Center 11..20 (A-G), Right 21..30 (A-G) & 21..25 (H)
+  // BALCONY (BOTTOM): Rows AA -> AC, Left 1..8, Center 9..17, Right 18..25
+  const MAIN_FLOOR_ALL_ROWS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+  const MAIN_FLOOR_CENTER_ROWS = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
 
-  const MAIN_FLOOR_ALL_ROWS = ['H', 'G', 'F', 'E', 'D', 'C', 'B', 'A'];
-  const MAIN_FLOOR_CENTER_ROWS = ['G', 'F', 'E', 'D', 'C', 'B', 'A'];
+  const MAIN_LEFT_SLOTS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const MAIN_CENTER_SLOTS = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+  const MAIN_RIGHT_SLOTS = [21, 22, 23, 24, 25, 26, 27, 28, 29, 30];
+  const MAIN_RIGHT_ROW_H_SLOTS: (number | null)[] = [21, 22, 23, 24, 25, null, null, null, null, null];
 
-  const MAIN_LEFT_SLOTS = [30, 29, 28, 27, 26, 25, 24, 23, 22, 21];
-  const MAIN_LEFT_ROW_H_SLOTS: (number | null)[] = [null, null, null, null, null, 15, 14, 13, 12, 11];
-  const MAIN_CENTER_SLOTS = [20, 19, 18, 17, 16, 15, 14, 13, 12, 11];
-  const MAIN_RIGHT_SLOTS = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
+  const BALCONY_ROWS = ['AA', 'AB', 'AC'];
+  const BALC_LEFT_SLOTS = [1, 2, 3, 4, 5, 6, 7, 8];
+  const BALC_CENTER_SLOTS = [9, 10, 11, 12, 13, 14, 15, 16, 17];
+  const BALC_RIGHT_SLOTS = [18, 19, 20, 21, 22, 23, 24, 25];
 
   const selectedSeats = useMemo(() => {
     return seats.filter((s) => selectedSeatIds.includes(s.id));
@@ -74,12 +79,26 @@ export default function SeatPlan({
     return selectedSeats.reduce((sum, s) => sum + s.price, 0);
   }, [selectedSeats]);
 
+  // Real layout sizing (no CSS transform clipping) so touch horizontal scrolling works cleanly
+  const seatSizePx = Math.round(32 * zoom);
+  const gapPx = Math.max(4, Math.round(5 * zoom));
+  const seatFontPx = Math.max(10, Math.round(11 * zoom));
+
   const handleZoom = (delta: number) => {
-    setZoom((prev) => Math.min(Math.max(0.7, prev + delta), 1.6));
+    setZoom((prev) => Number(Math.min(Math.max(0.8, prev + delta), 1.4).toFixed(2)));
   };
 
   const handleResetZoom = () => {
     setZoom(1);
+  };
+
+  const scrollToWing = (wing: 'left' | 'center' | 'right') => {
+    const el = containerRef.current;
+    if (!el) return;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const target =
+      wing === 'left' ? 0 : wing === 'center' ? Math.round(maxScroll / 2) : maxScroll;
+    el.scrollTo({ left: target, behavior: 'smooth' });
   };
 
   const getSeatColor = (seat: Seat, isSelected: boolean) => {
@@ -87,26 +106,32 @@ export default function SeatPlan({
       return 'bg-slate-400 text-slate-700 border border-slate-500 cursor-not-allowed opacity-50 line-through';
     }
     if (seat.status === 'held' && !isSelected) {
-      return 'bg-amber-300 text-amber-950 border border-amber-500 cursor-not-allowed animate-pulse';
+      return 'bg-slate-600 text-amber-200 border border-amber-400 cursor-not-allowed animate-pulse';
     }
     if (isSelected) {
-      return 'bg-[#F4B32A] text-[#0F1C30] border-[#0F1C30] font-black shadow-[0_0_12px_rgba(244,179,42,0.9)] scale-110 z-20 ring-2 ring-[#0F1C30]';
+      return 'bg-emerald-500 text-white border-2 border-[#0F1C30] font-black shadow-[0_0_12px_rgba(16,185,129,0.9)] ring-2 ring-white scale-105 z-20 cursor-pointer';
     }
     if (seat.category === 'VIP') {
-      // Main Floor VIP (Rows A & B center 11-20) — Strictly Reserved / Cannot be clicked or seated
-      return 'bg-[#E85D1A] text-white/95 border border-[#A83B0B] cursor-not-allowed opacity-90 shadow-xs';
+      // Main Floor VIP (Rows A & B center 11-20) — Strictly Reserved / Cannot be clicked
+      return 'bg-[#F4B32A] text-[#0F1C30] border border-[#B47D0B] cursor-not-allowed opacity-90 shadow-xs';
     }
-    if (seat.category === 'VIP_BALCONY') {
-      // Balcony VIP (Row AA center 9-16) — Purchasable @ Rp 50.000
-      return 'bg-[#E85D1A] text-white border border-[#B2410E] hover:scale-115 hover:z-10 shadow-xs cursor-pointer';
+    if (seat.category === 'REGULAR_MAIN_FLOOR') {
+      // Regular Main Floor — Crimson Red @ Rp 50.000
+      return 'bg-[#C1272D] text-white border border-[#8E181D] hover:brightness-110 hover:scale-105 hover:z-10 shadow-xs cursor-pointer';
     }
-    // Regular seats — Royal/Poster Blue @ Rp 35.000
-    return 'bg-[#0D6BA8] text-white border border-[#084B78] hover:scale-115 hover:z-10 shadow-xs cursor-pointer';
+    // Regular Balcony — Royal Blue @ Rp 35.000
+    return 'bg-[#1D63B8] text-white border border-[#12427E] hover:brightness-110 hover:scale-105 hover:z-10 shadow-xs cursor-pointer';
   };
 
   const renderSeatButton = (seat: Seat | undefined, slotKey: string | number) => {
     if (!seat) {
-      return <div key={slotKey} className="w-6 h-6 sm:w-7 sm:h-7 shrink-0" />;
+      return (
+        <div
+          key={slotKey}
+          className="shrink-0"
+          style={{ width: `${seatSizePx}px`, height: `${seatSizePx}px` }}
+        />
+      );
     }
 
     const isReserved = seat.category === 'VIP';
@@ -116,8 +141,7 @@ export default function SeatPlan({
       Boolean(highlightCategory) &&
       !isSelected &&
       seat.status === 'available' &&
-      ((highlightCategory === 'VIP BALCONY' && seat.category !== 'VIP_BALCONY') ||
-        (highlightCategory === 'REGULAR' && seat.category !== 'REGULAR'));
+      seat.category !== highlightCategory;
 
     return (
       <button
@@ -130,16 +154,21 @@ export default function SeatPlan({
         onMouseEnter={() => setHoveredSeat(seat)}
         onMouseLeave={() => setHoveredSeat(null)}
         disabled={isDisabled}
-        aria-label={`Seat ${seat.label} - ${isReserved ? 'VIP Main Floor (Reserved)' : seat.category === 'VIP_BALCONY' ? 'VIP Balcony' : 'Regular'} - Rp ${seat.price.toLocaleString('id-ID')}`}
+        aria-label={`Seat ${seat.label} - ${formatCategoryLabel(seat.category)} - Rp ${seat.price.toLocaleString('id-ID')}`}
         title={
           isReserved
-            ? `Seat ${seat.label} is RESERVED (Cannot be booked)`
-            : `Seat ${seat.label} • Rp ${seat.price.toLocaleString('id-ID')}`
+            ? `Seat ${seat.label} is VIP RESERVED (Not for sale)`
+            : `Seat ${seat.label} • ${formatCategoryLabel(seat.category)} • Rp ${seat.price.toLocaleString('id-ID')}`
         }
-        className={`relative w-6 h-6 sm:w-7 sm:h-7 rounded-md text-[9px] sm:text-[10px] font-bold flex items-center justify-center shrink-0 transition-transform ${getSeatColor(
+        style={{
+          width: `${seatSizePx}px`,
+          height: `${seatSizePx}px`,
+          fontSize: `${seatFontPx}px`,
+        }}
+        className={`relative rounded-md font-bold flex items-center justify-center shrink-0 transition-transform ${getSeatColor(
           seat,
           isSelected
-        )} ${isDimmedByFilter ? 'opacity-40' : ''}`}
+        )} ${isDimmedByFilter ? 'opacity-35' : ''}`}
       >
         {seat.number}
       </button>
@@ -147,21 +176,21 @@ export default function SeatPlan({
   };
 
   return (
-    <section id="seatplan" className="py-16 md:py-24 bg-[#0F1C30] text-white relative">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-8">
+    <section id="seatplan" className="py-12 md:py-20 bg-[#0F1C30] text-white relative">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
 
         {/* Header Title & Section Switchers */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-700 pb-6">
           <div>
             <div className="inline-flex items-center gap-2 bg-[#C1272D] text-[#FAF6ED] font-bebas text-xs sm:text-sm px-3 py-1 rounded-md border border-[#F4B32A] mb-2 tracking-wider">
               <Sparkles className="w-3.5 h-3.5 text-[#F4B32A]" />
-              FIND YOUR COMFORT ZONE • 297 SEATS TOTAL
+              FIND YOUR COMFORT ZONE • 300 SEATS TOTAL
             </div>
             <h2 className="font-bebas text-4xl sm:text-6xl text-[#FAF6ED] tracking-wider leading-none">
               CHOOSE YOUR <span className="text-[#F4B32A]">SEATS</span>
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 max-w-xl mt-1">
-              Balcony (72 Seats) & Main Floor (225 Seats). Click any available blue or orange Balcony seat to reserve (max {maxSeats} seats). Main Floor Row A &amp; B orange VIP seats are strictly reserved.
+              Main Floor (225 Seats: Red Regular Rp 50.000, Yellow VIP Reserved) &amp; Balcony (75 Seats: Blue Regular Rp 35.000). Max {maxSeats} seats per order.
             </p>
           </div>
 
@@ -175,17 +204,7 @@ export default function SeatPlan({
                 : 'text-slate-300 hover:text-white'
                 }`}
             >
-              ALL TIERS (297)
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveSection('BALCONY')}
-              className={`cursor-pointer px-2 sm:px-3.5 py-2 sm:py-1.5 rounded-xl font-bebas text-xs sm:text-sm tracking-wider transition-all text-center ${activeSection === 'BALCONY'
-                ? 'bg-[#C1272D] text-white shadow-sm'
-                : 'text-slate-300 hover:text-white'
-                }`}
-            >
-              BALCONY (72)
+              ALL TIERS (300)
             </button>
             <button
               type="button"
@@ -197,6 +216,16 @@ export default function SeatPlan({
             >
               MAIN FLOOR (225)
             </button>
+            <button
+              type="button"
+              onClick={() => setActiveSection('BALCONY')}
+              className={`cursor-pointer px-2 sm:px-3.5 py-2 sm:py-1.5 rounded-xl font-bebas text-xs sm:text-sm tracking-wider transition-all text-center ${activeSection === 'BALCONY'
+                ? 'bg-[#C1272D] text-white shadow-sm'
+                : 'text-slate-300 hover:text-white'
+                }`}
+            >
+              BALCONY (75)
+            </button>
           </div>
         </div>
 
@@ -204,39 +233,62 @@ export default function SeatPlan({
         {highlightCategory && (
           <div className="bg-[#182B49] border-2 border-[#F4B32A] p-3 rounded-2xl flex items-center justify-between text-xs">
             <span className="flex items-center gap-2 text-slate-200">
-              <Info className="w-4 h-4 text-[#F4B32A]" />
+              <Info className="w-4 h-4 text-[#F4B32A] shrink-0" />
               <span>
-                Showing seats for <strong>{highlightCategory}</strong>. Click any available seat on the map below to add it to your booking.
+                Showing seats for <strong>{formatCategoryLabel(highlightCategory)}</strong>. Tap any available seat on the map below to reserve it.
               </span>
             </span>
             <button
               type="button"
               onClick={onClearHighlight}
-              className="text-[#F4B32A] hover:underline font-bold cursor-pointer"
+              className="text-[#F4B32A] hover:underline font-bold cursor-pointer shrink-0 ml-2"
             >
               Show All Tiers
             </button>
           </div>
         )}
 
-        {/* Seating Map Interactive Board */}
-        <div className="relative bg-[#182B49] rounded-3xl border-4 border-slate-700 shadow-[0_12px_0_#060c15] p-3 sm:p-8 overflow-hidden">
+        {/* Seating Map Interactive Board (No overflow-hidden clipping scroll) */}
+        <div className="relative bg-[#182B49] rounded-3xl border-4 border-slate-700 shadow-[0_12px_0_#060c15] p-3 sm:p-6 lg:p-8">
 
-          {/* Zoom & Reset Floating Controls */}
-          <div className="flex items-center justify-between mb-4">
-            <div className="sm:hidden text-[11px] font-semibold text-slate-300 flex items-center gap-1">
-              <span>← Swipe sideways to view full seat chart →</span>
+          {/* Mobile Quick Jump & Zoom Controls */}
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div className="flex sm:hidden items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => scrollToWing('left')}
+                className="px-2.5 py-1.5 rounded-lg bg-[#0F1C30] border border-slate-600 text-[11px] font-bold text-slate-200 active:bg-[#C1272D]"
+              >
+                Left (1–10)
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToWing('center')}
+                className="px-2.5 py-1.5 rounded-lg bg-[#0F1C30] border border-slate-600 text-[11px] font-bold text-[#F4B32A] active:bg-[#C1272D]"
+              >
+                Center
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToWing('right')}
+                className="px-2.5 py-1.5 rounded-lg bg-[#0F1C30] border border-slate-600 text-[11px] font-bold text-slate-200 active:bg-[#C1272D]"
+              >
+                Right (21–30)
+              </button>
             </div>
+
             <div className="hidden sm:flex items-center gap-2 text-xs text-slate-300 font-semibold">
               <Lock className="w-3.5 h-3.5 text-[#F4B32A]" />
-              <span>Note: Main Floor Center Rows A &amp; B (11–20) are reserved and cannot be selected.</span>
+              <span>Yellow seats (Rows A &amp; B, 11–20) are VIP Reserved (Not for Sale).</span>
             </div>
-            <div className="flex items-center gap-1.5 bg-[#0F1C30]/90 backdrop-blur-md p-1.5 rounded-xl border border-slate-700 ml-auto">
+
+            <div className="flex items-center gap-1.5 bg-[#0F1C30]/90 backdrop-blur-md p-1 rounded-xl border border-slate-700 ml-auto">
               <button
                 type="button"
                 onClick={() => handleZoom(0.1)}
                 className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
                 title="Zoom In"
+                aria-label="Zoom In"
               >
                 <ZoomIn className="w-4 h-4" />
               </button>
@@ -245,6 +297,7 @@ export default function SeatPlan({
                 onClick={() => handleZoom(-0.1)}
                 className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
                 title="Zoom Out"
+                aria-label="Zoom Out"
               >
                 <ZoomOut className="w-4 h-4" />
               </button>
@@ -253,63 +306,180 @@ export default function SeatPlan({
                 onClick={handleResetZoom}
                 className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
                 title="Reset Zoom"
+                aria-label="Reset Zoom"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>
             </div>
           </div>
 
-          {/* Zoomable / Scrollable Floor Canvas */}
+          <div className="sm:hidden text-[11px] font-semibold text-[#F4B32A] mb-2 text-center">
+            ← Swipe sideways or tap Left / Center / Right to view all seats →
+          </div>
+
+          {/* Native Touch-Scrollable Floor Canvas */}
           <div
             ref={containerRef}
-            className="overflow-x-auto pb-4 pt-2 transition-transform duration-150 origin-top"
+            className="w-full overflow-x-auto overscroll-x-contain pb-4 pt-2"
+            style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-x pan-y' }}
           >
-            <div
-              className="min-w-[860px] max-w-5xl mx-auto space-y-8"
-              style={{ transform: `scale(${zoom})`, transformOrigin: 'top center' }}
-            >
+            <div className="w-max min-w-full mx-auto px-2 sm:px-4 space-y-8">
 
-              {/* ================= 1. BALCONY WINDOW (TOP) ================= */}
-              {(activeSection === 'ALL' || activeSection === 'BALCONY') && (
-                <div className="rounded-2xl border-4 border-[#0F1C30] bg-[#FAF6ED] text-[#0F1C30] shadow-[6px_6px_0_#060c15] overflow-hidden max-w-4xl mx-auto">
-                  {/* Retro Orange-Red Window Title Bar */}
-                  <div className="bg-[#E84A27] border-b-4 border-[#0F1C30] px-4 py-2.5 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
+              {/* ================= 1. MAIN FLOOR WINDOW (TOP, STAGE ABOVE ROW A) ================= */}
+              {(activeSection === 'ALL' || activeSection === 'MAIN') && (
+                <div className="rounded-2xl border-4 border-[#0F1C30] bg-[#FAF6ED] text-[#0F1C30] shadow-[6px_6px_0_#060c15] overflow-hidden">
+                  {/* Main Floor Header Bar */}
+                  <div className="bg-[#F4B32A] border-b-4 border-[#0F1C30] px-4 py-2.5 flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3 flex-wrap">
                       <span className="font-bebas text-2xl text-[#0F1C30] tracking-wider leading-none">
-                        BALCONY
+                        MAIN FLOOR — 225 SEATS TOTAL
                       </span>
                       <span className="bg-[#FAF6ED] text-[#0F1C30] font-bebas text-xs px-2.5 py-0.5 rounded border-2 border-[#0F1C30] tracking-wider">
-                        72 SEATS TOTAL • 8 VIP BALCONY (AA 9–16) • 64 REGULAR
+                        20 VIP RESERVED • 205 REGULAR MAIN FLOOR (RP 50.000)
                       </span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-3.5 h-3.5 rounded-full border-2 border-[#0F1C30] bg-[#FAF6ED]/30" />
-                      <span className="w-3.5 h-3.5 rounded-full border-2 border-[#0F1C30] bg-[#FAF6ED]/30" />
-                      <span className="w-3.5 h-3.5 rounded-full border-2 border-[#0F1C30] bg-[#FAF6ED]/30" />
                     </div>
                   </div>
 
-                  {/* Balcony Grid: Rows AC, AB, AA */}
-                  <div className="p-4 sm:p-6 flex items-center justify-center gap-3 sm:gap-5">
-                    {/* Left Row Labels */}
-                    <div className="flex flex-col gap-1.5 sm:gap-2 py-2.5">
-                      {BALCONY_ROWS.map((rowKey) => (
+                  {/* STAGE BANNER AT TOP ABOVE ROW A */}
+                  <div className="px-6 pt-5 pb-2 max-w-2xl mx-auto">
+                    <div className="flex items-center justify-center gap-3">
+                      <div className="flex-1 h-1 bg-[#0F1C30]/25 rounded-full" />
+                      <div className="px-10 py-1.5 bg-[#F5DFB0] text-[#0F1C30] rounded-xl border-3 border-[#0F1C30] shadow-[3px_3px_0_#0F1C30]">
+                        <span className="font-bebas text-2xl sm:text-3xl tracking-[0.25em] pl-[0.25em] font-black">
+                          STAGE
+                        </span>
+                      </div>
+                      <div className="flex-1 h-1 bg-[#0F1C30]/25 rounded-full" />
+                    </div>
+                  </div>
+
+                  {/* Main Floor Matrix (Rows A -> H top-to-bottom) */}
+                  <div className="p-4 sm:p-6 flex items-start justify-center gap-3 sm:gap-4">
+                    {/* Left Row Labels (A -> H) */}
+                    <div className="flex flex-col py-2.5" style={{ gap: `${gapPx}px` }}>
+                      {MAIN_FLOOR_ALL_ROWS.map((rowKey) => (
                         <div
-                          key={`bal-lbl-l-${rowKey}`}
-                          className="h-6 sm:h-7 w-7 font-bebas text-base text-[#0F1C30] flex items-center justify-center font-bold"
+                          key={`mf-lbl-l-${rowKey}`}
+                          style={{ height: `${seatSizePx}px` }}
+                          className="w-6 font-bebas text-base text-[#0F1C30] flex items-center justify-center font-bold"
                         >
                           {rowKey}
                         </div>
                       ))}
                     </div>
 
-                    {/* Left Block (24..17) */}
+                    {/* Left Wing Block (Rows A-H: 1..10) */}
                     <div className="border-2 border-[#0F1C30] rounded-xl p-2 sm:p-2.5 bg-white shadow-xs">
-                      <div className="flex flex-col gap-1.5 sm:gap-2">
+                      <div className="flex flex-col" style={{ gap: `${gapPx}px` }}>
+                        {MAIN_FLOOR_ALL_ROWS.map((rowKey) => {
+                          const rowLookup = seatLookup[rowKey] || {};
+                          return (
+                            <div key={`mf-l-${rowKey}`} className="flex" style={{ gap: `${gapPx}px` }}>
+                              {MAIN_LEFT_SLOTS.map((num) =>
+                                renderSeatButton(rowLookup[num], `MF-${rowKey}-${num}`)
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Center Block (Rows A-G: 11..20; Row H empty under Center) */}
+                    <div className="border-2 border-[#0F1C30] rounded-xl p-2 sm:p-2.5 bg-white shadow-xs">
+                      <div className="flex flex-col" style={{ gap: `${gapPx}px` }}>
+                        {MAIN_FLOOR_CENTER_ROWS.map((rowKey) => {
+                          const rowLookup = seatLookup[rowKey] || {};
+                          return (
+                            <div key={`mf-c-${rowKey}`} className="flex" style={{ gap: `${gapPx}px` }}>
+                              {MAIN_CENTER_SLOTS.map((num) =>
+                                renderSeatButton(rowLookup[num], `MF-${rowKey}-${num}`)
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Right Wing Block (Rows A-G: 21..30; Row H: 21..25 aligned left) */}
+                    <div className="border-2 border-[#0F1C30] rounded-xl p-2 sm:p-2.5 bg-white shadow-xs">
+                      <div className="flex flex-col" style={{ gap: `${gapPx}px` }}>
+                        {MAIN_FLOOR_ALL_ROWS.map((rowKey) => {
+                          const rowLookup = seatLookup[rowKey] || {};
+                          if (rowKey === 'H') {
+                            return (
+                              <div key="mf-r-H" className="flex" style={{ gap: `${gapPx}px` }}>
+                                {MAIN_RIGHT_ROW_H_SLOTS.map((num, idx) =>
+                                  num === null
+                                    ? renderSeatButton(undefined, `MF-H-empty-${idx}`)
+                                    : renderSeatButton(rowLookup[num], `MF-H-${num}`)
+                                )}
+                              </div>
+                            );
+                          }
+                          return (
+                            <div key={`mf-r-${rowKey}`} className="flex" style={{ gap: `${gapPx}px` }}>
+                              {MAIN_RIGHT_SLOTS.map((num) =>
+                                renderSeatButton(rowLookup[num], `MF-${rowKey}-${num}`)
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Right Row Labels (A -> H) */}
+                    <div className="flex flex-col py-2.5" style={{ gap: `${gapPx}px` }}>
+                      {MAIN_FLOOR_ALL_ROWS.map((rowKey) => (
+                        <div
+                          key={`mf-lbl-r-${rowKey}`}
+                          style={{ height: `${seatSizePx}px` }}
+                          className="w-6 font-bebas text-base text-[#0F1C30] flex items-center justify-center font-bold"
+                        >
+                          {rowKey}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* ================= 2. BALCONY WINDOW (BOTTOM) ================= */}
+              {(activeSection === 'ALL' || activeSection === 'BALCONY') && (
+                <div className="rounded-2xl border-4 border-[#0F1C30] bg-[#FAF6ED] text-[#0F1C30] shadow-[6px_6px_0_#060c15] overflow-hidden max-w-5xl mx-auto">
+                  {/* Balcony Window Title Bar */}
+                  <div className="bg-[#1D63B8] text-white border-b-4 border-[#0F1C30] px-4 py-2.5 flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3 flex-wrap">
+                      <span className="font-bebas text-2xl text-white tracking-wider leading-none">
+                        BALCONY — 75 SEATS TOTAL
+                      </span>
+                      <span className="bg-[#FAF6ED] text-[#0F1C30] font-bebas text-xs px-2.5 py-0.5 rounded border-2 border-[#0F1C30] tracking-wider">
+                        ALL 75 REGULAR BALCONY (RP 35.000)
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Balcony Grid: Rows AA, AB, AC */}
+                  <div className="p-4 sm:p-6 flex items-center justify-center gap-3 sm:gap-5">
+                    {/* Left Row Labels */}
+                    <div className="flex flex-col py-2.5" style={{ gap: `${gapPx}px` }}>
+                      {BALCONY_ROWS.map((rowKey) => (
+                        <div
+                          key={`bal-lbl-l-${rowKey}`}
+                          style={{ height: `${seatSizePx}px` }}
+                          className="w-7 font-bebas text-base text-[#0F1C30] flex items-center justify-center font-bold"
+                        >
+                          {rowKey}
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Left Block (1..8) */}
+                    <div className="border-2 border-[#0F1C30] rounded-xl p-2 sm:p-2.5 bg-white shadow-xs">
+                      <div className="flex flex-col" style={{ gap: `${gapPx}px` }}>
                         {BALCONY_ROWS.map((rowKey) => {
                           const rowLookup = seatLookup[rowKey] || {};
                           return (
-                            <div key={`bal-l-${rowKey}`} className="flex gap-1 sm:gap-1.5">
+                            <div key={`bal-l-${rowKey}`} className="flex" style={{ gap: `${gapPx}px` }}>
                               {BALC_LEFT_SLOTS.map((num) =>
                                 renderSeatButton(rowLookup[num], `BAL-${rowKey}-${num}`)
                               )}
@@ -319,13 +489,13 @@ export default function SeatPlan({
                       </div>
                     </div>
 
-                    {/* Center Block (16..9) */}
+                    {/* Center Block (9..17) */}
                     <div className="border-2 border-[#0F1C30] rounded-xl p-2 sm:p-2.5 bg-white shadow-xs">
-                      <div className="flex flex-col gap-1.5 sm:gap-2">
+                      <div className="flex flex-col" style={{ gap: `${gapPx}px` }}>
                         {BALCONY_ROWS.map((rowKey) => {
                           const rowLookup = seatLookup[rowKey] || {};
                           return (
-                            <div key={`bal-c-${rowKey}`} className="flex gap-1 sm:gap-1.5">
+                            <div key={`bal-c-${rowKey}`} className="flex" style={{ gap: `${gapPx}px` }}>
                               {BALC_CENTER_SLOTS.map((num) =>
                                 renderSeatButton(rowLookup[num], `BAL-${rowKey}-${num}`)
                               )}
@@ -335,13 +505,13 @@ export default function SeatPlan({
                       </div>
                     </div>
 
-                    {/* Right Block (8..1) */}
+                    {/* Right Block (18..25) */}
                     <div className="border-2 border-[#0F1C30] rounded-xl p-2 sm:p-2.5 bg-white shadow-xs">
-                      <div className="flex flex-col gap-1.5 sm:gap-2">
+                      <div className="flex flex-col" style={{ gap: `${gapPx}px` }}>
                         {BALCONY_ROWS.map((rowKey) => {
                           const rowLookup = seatLookup[rowKey] || {};
                           return (
-                            <div key={`bal-r-${rowKey}`} className="flex gap-1 sm:gap-1.5">
+                            <div key={`bal-r-${rowKey}`} className="flex" style={{ gap: `${gapPx}px` }}>
                               {BALC_RIGHT_SLOTS.map((num) =>
                                 renderSeatButton(rowLookup[num], `BAL-${rowKey}-${num}`)
                               )}
@@ -352,11 +522,12 @@ export default function SeatPlan({
                     </div>
 
                     {/* Right Row Labels */}
-                    <div className="flex flex-col gap-1.5 sm:gap-2 py-2.5">
+                    <div className="flex flex-col py-2.5" style={{ gap: `${gapPx}px` }}>
                       {BALCONY_ROWS.map((rowKey) => (
                         <div
                           key={`bal-lbl-r-${rowKey}`}
-                          className="h-6 sm:h-7 w-7 font-bebas text-base text-[#0F1C30] flex items-center justify-center font-bold"
+                          style={{ height: `${seatSizePx}px` }}
+                          className="w-7 font-bebas text-base text-[#0F1C30] flex items-center justify-center font-bold"
                         >
                           {rowKey}
                         </div>
@@ -365,174 +536,52 @@ export default function SeatPlan({
                   </div>
                 </div>
               )}
-
-              {/* ================= 2. MAIN FLOOR WINDOW (MIDDLE) ================= */}
-              {(activeSection === 'ALL' || activeSection === 'MAIN') && (
-                <div className="rounded-2xl border-4 border-[#0F1C30] bg-[#FAF6ED] text-[#0F1C30] shadow-[6px_6px_0_#060c15] overflow-hidden">
-                  {/* Retro Yellow Window Title Bar */}
-                  <div className="bg-[#F4B32A] border-b-4 border-[#0F1C30] px-4 py-2.5 flex items-center justify-between">
-                    <div className="flex items-center gap-3 flex-wrap">
-                      <span className="font-bebas text-2xl text-[#0F1C30] tracking-wider leading-none">
-                        MAIN FLOOR
-                      </span>
-                      <span className="bg-[#FAF6ED] text-[#0F1C30] font-bebas text-xs px-2.5 py-0.5 rounded border-2 border-[#0F1C30] tracking-wider">
-                        225 SEATS TOTAL • 20 VIP (RESERVED / NOT BOOKABLE) • 205 REGULAR
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-3.5 h-3.5 rounded-full border-2 border-[#0F1C30] bg-[#FAF6ED]/40" />
-                      <span className="w-3.5 h-3.5 rounded-full border-2 border-[#0F1C30] bg-[#FAF6ED]/40" />
-                      <span className="w-3.5 h-3.5 rounded-full border-2 border-[#0F1C30] bg-[#FAF6ED]/40" />
-                    </div>
-                  </div>
-
-                  {/* Main Floor Matrix (Rows H -> A top-to-bottom) */}
-                  <div className="p-4 sm:p-6 flex items-end justify-center gap-2 sm:gap-3.5">
-                    {/* Left Row Labels (H -> A) */}
-                    <div className="flex flex-col gap-1.5 sm:gap-2 py-2.5">
-                      {MAIN_FLOOR_ALL_ROWS.map((rowKey) => (
-                        <div
-                          key={`mf-lbl-l-${rowKey}`}
-                          className="h-6 sm:h-7 w-5 font-bebas text-base text-[#0F1C30] flex items-center justify-center font-bold"
-                        >
-                          {rowKey}
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Left Wing Block (Row H: 15..11 aligned right; Rows G..A: 30..21) */}
-                    <div className="border-2 border-[#0F1C30] rounded-xl p-2 sm:p-2.5 bg-white shadow-xs">
-                      <div className="flex flex-col gap-1.5 sm:gap-2">
-                        {MAIN_FLOOR_ALL_ROWS.map((rowKey) => {
-                          const rowLookup = seatLookup[rowKey] || {};
-                          if (rowKey === 'H') {
-                            return (
-                              <div key="mf-l-H" className="flex gap-1 sm:gap-1.5">
-                                {MAIN_LEFT_ROW_H_SLOTS.map((num, idx) =>
-                                  num === null
-                                    ? renderSeatButton(undefined, `MF-H-empty-${idx}`)
-                                    : renderSeatButton(rowLookup[num], `MF-H-${num}`)
-                                )}
-                              </div>
-                            );
-                          }
-                          return (
-                            <div key={`mf-l-${rowKey}`} className="flex gap-1 sm:gap-1.5">
-                              {MAIN_LEFT_SLOTS.map((num) =>
-                                renderSeatButton(rowLookup[num], `MF-${rowKey}-${num}`)
-                              )}
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* Center Block (Rows G..A: 20..11; Rows B & A Reserved VIP) */}
-                    <div className="border-2 border-[#0F1C30] rounded-xl p-2 sm:p-2.5 bg-white shadow-xs self-end relative">
-                      <div className="flex flex-col gap-1.5 sm:gap-2">
-                        {MAIN_FLOOR_CENTER_ROWS.map((rowKey) => {
-                          const rowLookup = seatLookup[rowKey] || {};
-                          return (
-                            <div key={`mf-c-${rowKey}`} className="flex gap-1 sm:gap-1.5">
-                              {MAIN_CENTER_SLOTS.map((num) =>
-                                renderSeatButton(rowLookup[num], `MF-${rowKey}-${num}`)
-                              )}
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* Right Wing Block (Rows H..A: 10..1) */}
-                    <div className="border-2 border-[#0F1C30] rounded-xl p-2 sm:p-2.5 bg-white shadow-xs">
-                      <div className="flex flex-col gap-1.5 sm:gap-2">
-                        {MAIN_FLOOR_ALL_ROWS.map((rowKey) => {
-                          const rowLookup = seatLookup[rowKey] || {};
-                          return (
-                            <div key={`mf-r-${rowKey}`} className="flex gap-1 sm:gap-1.5">
-                              {MAIN_RIGHT_SLOTS.map((num) =>
-                                renderSeatButton(rowLookup[num], `MF-${rowKey}-${num}`)
-                              )}
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* Right Row Labels (H -> A) */}
-                    <div className="flex flex-col gap-1.5 sm:gap-2 py-2.5">
-                      {MAIN_FLOOR_ALL_ROWS.map((rowKey) => (
-                        <div
-                          key={`mf-lbl-r-${rowKey}`}
-                          className="h-6 sm:h-7 w-5 font-bebas text-base text-[#0F1C30] flex items-center justify-center font-bold"
-                        >
-                          {rowKey}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* ================= 3. STAGE BANNER (BOTTOM) ================= */}
-              <div className="max-w-3xl mx-auto pt-2">
-                <div className="flex items-center justify-center gap-4">
-                  <div className="flex-1 h-1 bg-[#FAF6ED]/80 rounded-full" />
-                  <div className="px-8 py-2 bg-[#FAF6ED] text-[#0F1C30] rounded-xl border-3 border-[#0F1C30] shadow-[4px_4px_0_#060c15]">
-                    <span className="font-bebas text-3xl sm:text-4xl tracking-[0.25em] pl-[0.25em] font-black">
-                      STAGE
-                    </span>
-                  </div>
-                  <div className="flex-1 h-1 bg-[#FAF6ED]/80 rounded-full" />
-                </div>
-              </div>
 
             </div>
           </div>
 
-          {/* ================= 4. POSTER LEGEND PILL + STATUS GUIDE (ALWAYS FITS VIEWPORT) ================= */}
+          {/* ================= 3. LEGEND PILL & STATUS GUIDE ================= */}
           <div className="mt-4 pt-4 border-t border-slate-700/80 space-y-4">
-            <div className="max-w-xl mx-auto bg-[#FAF6ED] text-[#0F1C30] rounded-2xl border-4 border-[#0F1C30] shadow-[5px_5px_0_#060c15] grid grid-cols-2 divide-x-3 divide-[#0F1C30] overflow-hidden">
-              <div className="px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+            <div className="max-w-2xl mx-auto bg-[#FAF6ED] text-[#0F1C30] rounded-2xl border-4 border-[#0F1C30] shadow-[5px_5px_0_#060c15] grid grid-cols-1 sm:grid-cols-2 divide-y-2 sm:divide-y-0 sm:divide-x-3 divide-[#0F1C30] overflow-hidden">
+              <div className="px-4 py-3 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#0D6BA8] border-2 border-[#0F1C30] shrink-0" />
+                  <span className="w-5 h-5 rounded bg-[#C1272D] border-2 border-[#0F1C30] shrink-0" />
                   <span className="font-bold text-xs sm:text-sm leading-tight">
-                    Regular Seat
+                    Regular Main Floor
                   </span>
                 </div>
-                <span className="font-bebas text-xl sm:text-3xl text-[#0F1C30] tracking-wider shrink-0">
-                  35K
+                <span className="font-bebas text-xl sm:text-2xl text-[#0F1C30] tracking-wider shrink-0">
+                  RP 50.000
                 </span>
               </div>
-              <div className="px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+              <div className="px-4 py-3 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#E85D1A] border-2 border-[#0F1C30] shrink-0" />
+                  <span className="w-5 h-5 rounded bg-[#1D63B8] border-2 border-[#0F1C30] shrink-0" />
                   <span className="font-bold text-xs sm:text-sm leading-tight">
-                    VIP Seat
+                    Regular Balcony
                   </span>
                 </div>
-                <span className="font-bebas text-xl sm:text-3xl text-[#0F1C30] tracking-wider shrink-0">
-                  50K
+                <span className="font-bebas text-xl sm:text-2xl text-[#0F1C30] tracking-wider shrink-0">
+                  RP 35.000
                 </span>
               </div>
             </div>
 
-            {/* Additional Interactive State Legend */}
             <div className="pt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] sm:text-xs font-semibold text-slate-200">
               <div className="flex items-center gap-1.5">
-                <div className="w-4 h-4 rounded bg-[#E85D1A] border border-[#0F1C30] shrink-0" />
-                <span>VIP Balcony (Rp 50.000 • Available to Book)</span>
+                <div className="w-4 h-4 rounded bg-[#F4B32A] border border-[#B47D0B] shrink-0" />
+                <span>VIP Reserved (Not for Sale)</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <div className="w-4 h-4 rounded bg-[#E85D1A] border border-[#A83B0B] opacity-70 shrink-0" />
-                <span>VIP Main Floor A–B (Reserved / Cannot Be Booked)</span>
+                <div className="w-4 h-4 rounded bg-[#C1272D] border border-[#0F1C30] shrink-0" />
+                <span>Main Floor (Rp 50.000)</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <div className="w-4 h-4 rounded bg-[#0D6BA8] border border-[#0F1C30] shrink-0" />
-                <span>Regular Pass (Rp 35.000)</span>
+                <div className="w-4 h-4 rounded bg-[#1D63B8] border border-[#0F1C30] shrink-0" />
+                <span>Balcony (Rp 35.000)</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <div className="w-4 h-4 rounded bg-[#F4B32A] border border-[#0F1C30] shrink-0" />
+                <div className="w-4 h-4 rounded bg-emerald-500 border border-white shrink-0" />
                 <span>Your Selection</span>
               </div>
               <div className="flex items-center gap-1.5">
@@ -544,18 +593,15 @@ export default function SeatPlan({
 
           {/* Hovered Seat Quick Tooltip */}
           {hoveredSeat && (
-            <div className="mt-4 sm:mt-0 sm:absolute sm:bottom-4 sm:left-4 z-30 bg-[#0F1C30]/95 backdrop-blur-sm border-2 border-[#F4B32A] p-2.5 rounded-xl text-xs space-y-0.5 shadow-xl animate-in fade-in duration-100">
+            <div className="mt-4 sm:mt-0 sm:fixed sm:bottom-24 sm:left-6 z-40 bg-[#0F1C30]/95 backdrop-blur-sm border-2 border-[#F4B32A] p-3 rounded-xl text-xs space-y-0.5 shadow-xl">
               <div className="font-bebas text-base text-[#F4B32A] leading-tight">
-                SEAT {hoveredSeat.label} •{' '}
-                {hoveredSeat.category === 'VIP'
-                  ? 'VIP MAIN FLOOR (RESERVED)'
-                  : hoveredSeat.category === 'VIP_BALCONY'
-                    ? 'VIP BALCONY'
-                    : 'REGULAR'}
+                SEAT {hoveredSeat.label} • {formatCategoryLabel(hoveredSeat.category).toUpperCase()}
               </div>
               <div className="text-[11px] text-slate-300">
-                Tier Price: <strong>Rp {hoveredSeat.price.toLocaleString('id-ID')}</strong> •{' '}
-                {hoveredSeat.section === 'BALCONY' ? 'Balcony Level' : 'Main Floor Level'}
+                {hoveredSeat.category === 'VIP'
+                  ? 'VIP Reserved (Invitation Only)'
+                  : <>Price: <strong>Rp {hoveredSeat.price.toLocaleString('id-ID')}</strong></>}{' '}
+                • {hoveredSeat.section === 'BALCONY' ? 'Balcony Level' : 'Main Floor Level'}
               </div>
               <div
                 className={`text-[10px] font-bold uppercase ${
@@ -564,7 +610,7 @@ export default function SeatPlan({
               >
                 Status:{' '}
                 {hoveredSeat.category === 'VIP'
-                  ? 'RESERVED (INVITATION ONLY • CANNOT BE BOOKED)'
+                  ? 'NOT FOR SALE'
                   : hoveredSeat.status === 'sold'
                     ? 'SOLD OUT'
                     : hoveredSeat.status === 'held'
@@ -596,7 +642,7 @@ export default function SeatPlan({
                     key={s.id}
                     className="bg-white border border-[#0F1C30] px-1.5 py-0.5 rounded text-[11px] font-bebas text-[#C1272D]"
                   >
-                    {s.label} ({s.category})
+                    {s.label} ({formatCategoryLabel(s.category)})
                   </span>
                 ))}
               </div>

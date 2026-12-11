@@ -1,4 +1,4 @@
-export type TicketCategory = 'VIP' | 'VIP_BALCONY' | 'REGULAR';
+export type TicketCategory = 'VIP' | 'REGULAR_MAIN_FLOOR' | 'REGULAR_BALCONY';
 
 export type SeatStatus = 'available' | 'held' | 'sold';
 

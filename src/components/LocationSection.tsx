@@ -36,9 +36,6 @@ export default function LocationSection() {
                 <div className="font-bebas text-lg sm:text-xl text-[#C1272D] tracking-wide mt-0.5">
                   Amani Palladium Theatre • Transpark Juanda
                 </div>
-                <p className="text-xs text-slate-600 mt-2 font-medium leading-relaxed">
-                  State-of-the-art auditorium equipped with theatrical acoustics, dual-level seating (Main Floor &amp; Balcony), full air conditioning, and convenient on-site parking at Transpark Juanda.
-                </p>
               </div>
 
               <div className="space-y-3 pt-2 text-xs">

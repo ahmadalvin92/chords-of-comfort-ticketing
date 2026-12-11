@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Seat, CustomerInfo } from '@/types/ticket';
+import { formatCategoryLabel } from '@/data/initialSeats';
 import {
   X,
   Clock,
@@ -282,7 +283,7 @@ export default function CheckoutModal({
                 <div key={s.id} className="flex items-center justify-between text-xs font-medium">
                   <div className="flex items-center gap-1.5">
                     <span className="font-bebas text-sm text-[#182B49]">SEAT {s.label}</span>
-                    <span className="text-[10px] text-slate-500">({s.category})</span>
+                    <span className="text-[10px] text-slate-500">({formatCategoryLabel(s.category)})</span>
                   </div>
                   <span className="font-bold text-slate-900">
                     Rp {s.price.toLocaleString('id-ID')}

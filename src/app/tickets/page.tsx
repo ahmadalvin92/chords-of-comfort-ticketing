@@ -77,7 +77,7 @@ export default function TicketsPage() {
 
     const targetSeat = seats.find((s) => s.id === seatId);
     if (targetSeat && targetSeat.category === 'VIP') {
-      alert('Main Floor VIP seats (Rows A & B) are exclusively reserved for special guests and cannot be booked online. VIP Balcony seats are available for booking!');
+      alert('Main Floor VIP seats (Rows A & B, Seats 11–20) are reserved by invitation only and are not for sale.');
       return;
     }
 
@@ -231,7 +231,7 @@ export default function TicketsPage() {
       {/* Ticket Tiers & Pricing Section */}
       <CategoriesSection onSelectCategory={handleSelectCategory} />
 
-      {/* Interactive 297-Seat Seating Plan */}
+      {/* Interactive 300-Seat Seating Plan */}
       <SeatPlan
         seats={seats}
         selectedSeatIds={selectedSeatIds}

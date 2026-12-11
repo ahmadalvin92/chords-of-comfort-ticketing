@@ -99,11 +99,11 @@ export default function Navbar({ variant = 'home', onBookTicketsClick }: NavbarP
             </a>
 
             <a
-              href="https://www.tiktok.com/@chordsofcomfort.theater"
+              href="https://www.tiktok.com/@chordsofcomfort.theatre?_r=1&_t=ZS-9C8e0ouEG4D"
               target="_blank"
               rel="noreferrer"
               className="p-2.5 rounded-xl border-2 border-[#0F1C30] bg-[#0F1C30] hover:bg-[#182B49] text-white transition-colors shadow-[0_2px_0_#0F1C30]"
-              title="Official TikTok @chordsofcomfort.theater"
+              title="Official TikTok @chordsofcomfort.theatre"
               aria-label="TikTok"
             >
               <TikTokIcon className="w-4 h-4" />
@@ -173,11 +173,11 @@ export default function Navbar({ variant = 'home', onBookTicketsClick }: NavbarP
             </a>
 
             <a
-              href="https://www.tiktok.com/@chordsofcomfort.theater"
+              href="https://www.tiktok.com/@chordsofcomfort.theatre?_r=1&_t=ZS-9C8e0ouEG4D"
               target="_blank"
               rel="noreferrer"
               className="w-9 h-9 rounded-xl border-2 border-[#0F1C30] bg-[#0F1C30] hover:bg-[#182B49] text-white flex items-center justify-center shadow-[0_2px_0_#0F1C30] active:translate-y-0.5 transition-all"
-              title="TikTok @chordsofcomfort.theater"
+              title="TikTok @chordsofcomfort.theatre"
               aria-label="TikTok"
             >
               <TikTokIcon className="w-4 h-4" />

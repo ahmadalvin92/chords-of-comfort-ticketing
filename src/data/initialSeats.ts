@@ -1,35 +1,48 @@
 import type { Seat, TicketCategory } from '@/types/ticket';
 
+export function formatCategoryLabel(category: string): string {
+  switch (category) {
+    case 'VIP':
+      return 'VIP Reserved';
+    case 'REGULAR_MAIN_FLOOR':
+      return 'Regular Main Floor';
+    case 'REGULAR_BALCONY':
+      return 'Regular Balcony';
+    default:
+      return category;
+  }
+}
+
 export const CATEGORY_INFO: Record<
   TicketCategory,
   { name: string; price: number; color: string; badgeBg: string; border: string; description: string; total: number }
 > = {
   VIP: {
-    name: 'VIP Main Floor',
+    name: 'VIP Reserved',
     price: 50000,
-    color: '#E85D1A', // Orange/Red as in the chart
-    badgeBg: 'bg-rose-100 text-rose-700 border-rose-400',
-    border: 'border-rose-500',
-    description: 'Main Floor - Row A & B Center (Seats 11-20 • Reserved)',
+    color: '#F4B32A',
+    badgeBg: 'bg-amber-100 text-amber-800 border-amber-400',
+    border: 'border-amber-500',
+    description: 'Main Floor - Rows A & B Center (Seats 11–20 • Not for Sale)',
     total: 20,
   },
-  VIP_BALCONY: {
-    name: 'VIP Balcony',
+  REGULAR_MAIN_FLOOR: {
+    name: 'Regular Main Floor',
     price: 50000,
-    color: '#E85D1A', // Orange/Red as in the chart
+    color: '#C1272D',
     badgeBg: 'bg-rose-100 text-rose-700 border-rose-400',
     border: 'border-rose-500',
-    description: 'Balcony - Row AA Center (Seats 9-16)',
-    total: 8,
+    description: 'Main Floor - Rows A–H (Rp 50.000 / seat)',
+    total: 205,
   },
-  REGULAR: {
-    name: 'REGULAR',
+  REGULAR_BALCONY: {
+    name: 'Regular Balcony',
     price: 35000,
-    color: '#0D6BA8', // Blue as in the chart
+    color: '#1D63B8',
     badgeBg: 'bg-blue-100 text-blue-700 border-blue-400',
     border: 'border-blue-500',
-    description: 'Main Floor & Balcony (Standard Theater View)',
-    total: 269,
+    description: 'Balcony - Rows AA–AC (Rp 35.000 / seat)',
+    total: 75,
   },
 };
 
@@ -38,16 +51,15 @@ export function generateInitialSeats(): Seat[] {
 
   // =================================================================
   // 1. MAIN FLOOR (225 SEATS TOTAL)
-  // Rows: A, B, C, D, E, F, G, H
-  // Rows A-G: 30 seats each (Right 1-10, Center 11-20, Left 21-30)
-  // Row H: 15 seats (Right 1-10, Left 11-15)
-  // VIP: Row A (11-20) & Row B (11-20) = 20 seats (Reserved)
-  // REGULAR: The rest = 205 seats
+  // Rows top-to-bottom: A, B, C, D, E, F, G, H (STAGE at top above Row A)
+  // Left Block: 1-10, Center Block: 11-20 (Rows A-G), Right Block: 21-30 (Rows A-G) & 21-25 (Row H)
+  // VIP Reserved (Not for Sale): Row A (11-20) & Row B (11-20) = 20 seats
+  // Regular Main Floor (Rp 50.000): remaining 205 seats
   // =================================================================
-  const mainFloorRows = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+  const mainFloorFullRows = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
 
-  mainFloorRows.forEach((row) => {
-    // Right Block: 1 to 10 (Regular)
+  mainFloorFullRows.forEach((row) => {
+    // Left Block: 1 to 10 (Regular Main Floor)
     for (let num = 1; num <= 10; num++) {
       seats.push({
         id: `MF-${row}-${num}`,
@@ -55,14 +67,14 @@ export function generateInitialSeats(): Seat[] {
         section: 'MAIN_FLOOR',
         row,
         number: num,
-        block: 'RIGHT',
-        category: 'REGULAR',
-        price: 35000,
+        block: 'LEFT',
+        category: 'REGULAR_MAIN_FLOOR',
+        price: 50000,
         status: 'available',
       });
     }
 
-    // Center Block: 11 to 20 (VIP for Row A and B; Regular for C-G)
+    // Center Block: 11 to 20 (VIP Reserved for Row A & B; Regular Main Floor for C-G)
     for (let num = 11; num <= 20; num++) {
       const isVip = row === 'A' || row === 'B';
       seats.push({
@@ -72,13 +84,13 @@ export function generateInitialSeats(): Seat[] {
         row,
         number: num,
         block: 'CENTER',
-        category: isVip ? 'VIP' : 'REGULAR',
-        price: isVip ? 50000 : 35000,
+        category: isVip ? 'VIP' : 'REGULAR_MAIN_FLOOR',
+        price: 50000,
         status: 'available',
       });
     }
 
-    // Left Block: 21 to 30 (Regular)
+    // Right Block: 21 to 30 (Regular Main Floor)
     for (let num = 21; num <= 30; num++) {
       seats.push({
         id: `MF-${row}-${num}`,
@@ -86,15 +98,15 @@ export function generateInitialSeats(): Seat[] {
         section: 'MAIN_FLOOR',
         row,
         number: num,
-        block: 'LEFT',
-        category: 'REGULAR',
-        price: 35000,
+        block: 'RIGHT',
+        category: 'REGULAR_MAIN_FLOOR',
+        price: 50000,
         status: 'available',
       });
     }
   });
 
-  // Row H: Right (1-10) and Left (11-15)
+  // Row H: Left (1-10) and Right (21-25) = 15 seats
   for (let num = 1; num <= 10; num++) {
     seats.push({
       id: `MF-H-${num}`,
@@ -102,40 +114,36 @@ export function generateInitialSeats(): Seat[] {
       section: 'MAIN_FLOOR',
       row: 'H',
       number: num,
-      block: 'RIGHT',
-      category: 'REGULAR',
-      price: 35000,
+      block: 'LEFT',
+      category: 'REGULAR_MAIN_FLOOR',
+      price: 50000,
       status: 'available',
     });
   }
 
-  for (let num = 11; num <= 15; num++) {
+  for (let num = 21; num <= 25; num++) {
     seats.push({
       id: `MF-H-${num}`,
       label: `H-${num}`,
       section: 'MAIN_FLOOR',
       row: 'H',
       number: num,
-      block: 'LEFT',
-      category: 'REGULAR',
-      price: 35000,
+      block: 'RIGHT',
+      category: 'REGULAR_MAIN_FLOOR',
+      price: 50000,
       status: 'available',
     });
   }
 
   // =================================================================
-  // 2. BALCONY (72 SEATS TOTAL — 3 ROWS x 24 SEATS)
+  // 2. BALCONY (75 SEATS TOTAL — 3 ROWS x 25 SEATS)
   // Rows: AA, AB, AC
-  // Right: 1 to 8 (Regular)
-  // Center: 9 to 16 (VIP Balcony on Row AA; Regular on Row AB and AC)
-  // Left: 17 to 24 (Regular)
-  // VIP BALCONY: Row AA (9-16) = 8 seats
-  // REGULAR: 64 seats
+  // Left: 1-8, Center: 9-17 (9 seats), Right: 18-25 (8 seats)
+  // All 75 seats: Regular Balcony (Rp 35.000)
   // =================================================================
   const balconyRows = ['AA', 'AB', 'AC'];
 
   balconyRows.forEach((row) => {
-    // Right: 1 to 8
     for (let num = 1; num <= 8; num++) {
       seats.push({
         id: `BAL-${row}-${num}`,
@@ -143,16 +151,14 @@ export function generateInitialSeats(): Seat[] {
         section: 'BALCONY',
         row,
         number: num,
-        block: 'RIGHT',
-        category: 'REGULAR',
+        block: 'LEFT',
+        category: 'REGULAR_BALCONY',
         price: 35000,
         status: 'available',
       });
     }
 
-    // Center: 9 to 16 (VIP Balcony for Row AA; Regular for AB & AC)
-    for (let num = 9; num <= 16; num++) {
-      const isVipBalcony = row === 'AA';
+    for (let num = 9; num <= 17; num++) {
       seats.push({
         id: `BAL-${row}-${num}`,
         label: `${row}-${num}`,
@@ -160,22 +166,21 @@ export function generateInitialSeats(): Seat[] {
         row,
         number: num,
         block: 'CENTER',
-        category: isVipBalcony ? 'VIP_BALCONY' : 'REGULAR',
-        price: isVipBalcony ? 50000 : 35000,
+        category: 'REGULAR_BALCONY',
+        price: 35000,
         status: 'available',
       });
     }
 
-    // Left: 17 to 24
-    for (let num = 17; num <= 24; num++) {
+    for (let num = 18; num <= 25; num++) {
       seats.push({
         id: `BAL-${row}-${num}`,
         label: `${row}-${num}`,
         section: 'BALCONY',
         row,
         number: num,
-        block: 'LEFT',
-        category: 'REGULAR',
+        block: 'RIGHT',
+        category: 'REGULAR_BALCONY',
         price: 35000,
         status: 'available',
       });

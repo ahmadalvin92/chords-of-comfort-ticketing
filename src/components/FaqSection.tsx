@@ -17,7 +17,7 @@ const FAQ_DATA: FaqItem[] = [
   {
     question: 'How do I choose and secure my seats?',
     answer:
-      'Tap the "Select Seats" button in the Seat Plan section to open our dedicated ticketing page with the live 297-seat auditorium map (225 Main Floor seats and 72 Balcony seats). Pick up to 6 available seats and proceed to Checkout to lock your seats for 10 minutes.',
+      'Tap the "Select Seats" button in the Seat Plan section to open our dedicated ticketing page with the live 300-seat auditorium map (225 Main Floor seats and 75 Balcony seats). Pick up to 6 available seats and proceed to Checkout to lock your seats for 10 minutes.',
   },
   {
     question: 'How do I complete payment without automated payment gateways?',
@@ -27,7 +27,7 @@ const FAQ_DATA: FaqItem[] = [
   {
     question: 'What ticket tiers are available and what are the prices?',
     answer:
-      'We have VIP Balcony seats (Row AA center, 8 seats) at Rp 50.000 and Regular Passes (269 seats across Main Floor & Balcony) at Rp 35.000. Note that Main Floor VIP Rows A & B center (20 seats) are strictly reserved by invitation only and cannot be booked online. All passes include collectible admission wristbands.',
+      'We offer Regular Main Floor passes (205 seats across Rows A–H) at Rp 50.000 per seat and Regular Balcony passes (75 seats across Rows AA–AC) at Rp 35.000 per seat. Main Floor VIP Rows A & B center (seats 11–20, 20 seats) are strictly reserved by invitation only and not for sale. All passes include collectible admission wristbands.',
   },
   {
     question: 'How do I receive and use my E-Ticket on show day?',

@@ -119,7 +119,7 @@ export function rowToSeat(row: SupabaseSeatRow): Seat {
     row: row.row,
     number: row.number,
     block: (row.block as 'LEFT' | 'CENTER' | 'RIGHT') || undefined,
-    category: (row.category as TicketCategory) || 'REGULAR',
+    category: (row.category as TicketCategory) || 'REGULAR_BALCONY',
     price: row.price,
     status: (row.status as SeatStatus) || 'available',
     heldUntil: row.held_until ? Number(row.held_until) : null,

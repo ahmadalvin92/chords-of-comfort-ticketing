@@ -6,10 +6,13 @@
       "section": "MAIN_FLOOR",
       "row": "A",
       "number": 1,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-2",
@@ -17,10 +20,13 @@
       "section": "MAIN_FLOOR",
       "row": "A",
       "number": 2,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-3",
@@ -28,10 +34,13 @@
       "section": "MAIN_FLOOR",
       "row": "A",
       "number": 3,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-4",
@@ -39,10 +48,13 @@
       "section": "MAIN_FLOOR",
       "row": "A",
       "number": 4,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-5",
@@ -50,10 +62,13 @@
       "section": "MAIN_FLOOR",
       "row": "A",
       "number": 5,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-6",
@@ -61,10 +76,13 @@
       "section": "MAIN_FLOOR",
       "row": "A",
       "number": 6,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-7",
@@ -72,10 +90,13 @@
       "section": "MAIN_FLOOR",
       "row": "A",
       "number": 7,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-8",
@@ -83,10 +104,13 @@
       "section": "MAIN_FLOOR",
       "row": "A",
       "number": 8,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-9",
@@ -94,10 +118,13 @@
       "section": "MAIN_FLOOR",
       "row": "A",
       "number": 9,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-10",
@@ -105,10 +132,13 @@
       "section": "MAIN_FLOOR",
       "row": "A",
       "number": 10,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-11",
@@ -119,7 +149,10 @@
       "block": "CENTER",
       "category": "VIP",
       "price": 50000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-12",
@@ -130,7 +163,10 @@
       "block": "CENTER",
       "category": "VIP",
       "price": 50000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-13",
@@ -141,7 +177,10 @@
       "block": "CENTER",
       "category": "VIP",
       "price": 50000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-14",
@@ -152,7 +191,10 @@
       "block": "CENTER",
       "category": "VIP",
       "price": 50000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-15",
@@ -163,7 +205,10 @@
       "block": "CENTER",
       "category": "VIP",
       "price": 50000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-16",
@@ -174,7 +219,10 @@
       "block": "CENTER",
       "category": "VIP",
       "price": 50000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-17",
@@ -185,7 +233,10 @@
       "block": "CENTER",
       "category": "VIP",
       "price": 50000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-18",
@@ -196,7 +247,10 @@
       "block": "CENTER",
       "category": "VIP",
       "price": 50000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-19",
@@ -207,7 +261,10 @@
       "block": "CENTER",
       "category": "VIP",
       "price": 50000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-20",
@@ -218,7 +275,10 @@
       "block": "CENTER",
       "category": "VIP",
       "price": 50000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-21",
@@ -226,10 +286,13 @@
       "section": "MAIN_FLOOR",
       "row": "A",
       "number": 21,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-22",
@@ -237,10 +300,13 @@
       "section": "MAIN_FLOOR",
       "row": "A",
       "number": 22,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-23",
@@ -248,10 +314,13 @@
       "section": "MAIN_FLOOR",
       "row": "A",
       "number": 23,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-24",
@@ -259,10 +328,13 @@
       "section": "MAIN_FLOOR",
       "row": "A",
       "number": 24,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-25",
@@ -270,10 +342,13 @@
       "section": "MAIN_FLOOR",
       "row": "A",
       "number": 25,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-26",
@@ -281,10 +356,13 @@
       "section": "MAIN_FLOOR",
       "row": "A",
       "number": 26,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-27",
@@ -292,10 +370,13 @@
       "section": "MAIN_FLOOR",
       "row": "A",
       "number": 27,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-28",
@@ -303,10 +384,13 @@
       "section": "MAIN_FLOOR",
       "row": "A",
       "number": 28,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-29",
@@ -314,10 +398,13 @@
       "section": "MAIN_FLOOR",
       "row": "A",
       "number": 29,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-A-30",
@@ -325,10 +412,13 @@
       "section": "MAIN_FLOOR",
       "row": "A",
       "number": 30,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-1",
@@ -336,10 +426,13 @@
       "section": "MAIN_FLOOR",
       "row": "B",
       "number": 1,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-2",
@@ -347,10 +440,13 @@
       "section": "MAIN_FLOOR",
       "row": "B",
       "number": 2,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-3",
@@ -358,10 +454,13 @@
       "section": "MAIN_FLOOR",
       "row": "B",
       "number": 3,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-4",
@@ -369,10 +468,13 @@
       "section": "MAIN_FLOOR",
       "row": "B",
       "number": 4,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-5",
@@ -380,10 +482,13 @@
       "section": "MAIN_FLOOR",
       "row": "B",
       "number": 5,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-6",
@@ -391,10 +496,13 @@
       "section": "MAIN_FLOOR",
       "row": "B",
       "number": 6,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-7",
@@ -402,10 +510,13 @@
       "section": "MAIN_FLOOR",
       "row": "B",
       "number": 7,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-8",
@@ -413,10 +524,13 @@
       "section": "MAIN_FLOOR",
       "row": "B",
       "number": 8,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-9",
@@ -424,10 +538,13 @@
       "section": "MAIN_FLOOR",
       "row": "B",
       "number": 9,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-10",
@@ -435,10 +552,13 @@
       "section": "MAIN_FLOOR",
       "row": "B",
       "number": 10,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-11",
@@ -449,7 +569,10 @@
       "block": "CENTER",
       "category": "VIP",
       "price": 50000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-12",
@@ -460,7 +583,10 @@
       "block": "CENTER",
       "category": "VIP",
       "price": 50000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-13",
@@ -471,7 +597,10 @@
       "block": "CENTER",
       "category": "VIP",
       "price": 50000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-14",
@@ -482,7 +611,10 @@
       "block": "CENTER",
       "category": "VIP",
       "price": 50000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-15",
@@ -493,7 +625,10 @@
       "block": "CENTER",
       "category": "VIP",
       "price": 50000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-16",
@@ -504,7 +639,10 @@
       "block": "CENTER",
       "category": "VIP",
       "price": 50000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-17",
@@ -515,7 +653,10 @@
       "block": "CENTER",
       "category": "VIP",
       "price": 50000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-18",
@@ -526,7 +667,10 @@
       "block": "CENTER",
       "category": "VIP",
       "price": 50000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-19",
@@ -537,7 +681,10 @@
       "block": "CENTER",
       "category": "VIP",
       "price": 50000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-20",
@@ -548,7 +695,10 @@
       "block": "CENTER",
       "category": "VIP",
       "price": 50000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-21",
@@ -556,10 +706,13 @@
       "section": "MAIN_FLOOR",
       "row": "B",
       "number": 21,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-22",
@@ -567,10 +720,13 @@
       "section": "MAIN_FLOOR",
       "row": "B",
       "number": 22,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-23",
@@ -578,10 +734,13 @@
       "section": "MAIN_FLOOR",
       "row": "B",
       "number": 23,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-24",
@@ -589,10 +748,13 @@
       "section": "MAIN_FLOOR",
       "row": "B",
       "number": 24,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-25",
@@ -600,10 +762,13 @@
       "section": "MAIN_FLOOR",
       "row": "B",
       "number": 25,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-26",
@@ -611,10 +776,13 @@
       "section": "MAIN_FLOOR",
       "row": "B",
       "number": 26,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-27",
@@ -622,10 +790,13 @@
       "section": "MAIN_FLOOR",
       "row": "B",
       "number": 27,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-28",
@@ -633,10 +804,13 @@
       "section": "MAIN_FLOOR",
       "row": "B",
       "number": 28,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-29",
@@ -644,10 +818,13 @@
       "section": "MAIN_FLOOR",
       "row": "B",
       "number": 29,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-B-30",
@@ -655,10 +832,13 @@
       "section": "MAIN_FLOOR",
       "row": "B",
       "number": 30,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-1",
@@ -666,10 +846,13 @@
       "section": "MAIN_FLOOR",
       "row": "C",
       "number": 1,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-2",
@@ -677,10 +860,13 @@
       "section": "MAIN_FLOOR",
       "row": "C",
       "number": 2,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-3",
@@ -688,10 +874,13 @@
       "section": "MAIN_FLOOR",
       "row": "C",
       "number": 3,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-4",
@@ -699,10 +888,13 @@
       "section": "MAIN_FLOOR",
       "row": "C",
       "number": 4,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-5",
@@ -710,10 +902,13 @@
       "section": "MAIN_FLOOR",
       "row": "C",
       "number": 5,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-6",
@@ -721,10 +916,13 @@
       "section": "MAIN_FLOOR",
       "row": "C",
       "number": 6,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-7",
@@ -732,10 +930,13 @@
       "section": "MAIN_FLOOR",
       "row": "C",
       "number": 7,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-8",
@@ -743,10 +944,13 @@
       "section": "MAIN_FLOOR",
       "row": "C",
       "number": 8,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-9",
@@ -754,10 +958,13 @@
       "section": "MAIN_FLOOR",
       "row": "C",
       "number": 9,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-10",
@@ -765,10 +972,13 @@
       "section": "MAIN_FLOOR",
       "row": "C",
       "number": 10,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-11",
@@ -777,9 +987,12 @@
       "row": "C",
       "number": 11,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-12",
@@ -788,9 +1001,12 @@
       "row": "C",
       "number": 12,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-13",
@@ -799,9 +1015,12 @@
       "row": "C",
       "number": 13,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-14",
@@ -810,9 +1029,12 @@
       "row": "C",
       "number": 14,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-15",
@@ -821,9 +1043,12 @@
       "row": "C",
       "number": 15,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-16",
@@ -832,9 +1057,12 @@
       "row": "C",
       "number": 16,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-17",
@@ -843,9 +1071,12 @@
       "row": "C",
       "number": 17,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-18",
@@ -854,9 +1085,12 @@
       "row": "C",
       "number": 18,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-19",
@@ -865,9 +1099,12 @@
       "row": "C",
       "number": 19,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-20",
@@ -876,9 +1113,12 @@
       "row": "C",
       "number": 20,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-21",
@@ -886,10 +1126,13 @@
       "section": "MAIN_FLOOR",
       "row": "C",
       "number": 21,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-22",
@@ -897,10 +1140,13 @@
       "section": "MAIN_FLOOR",
       "row": "C",
       "number": 22,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-23",
@@ -908,10 +1154,13 @@
       "section": "MAIN_FLOOR",
       "row": "C",
       "number": 23,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-24",
@@ -919,10 +1168,13 @@
       "section": "MAIN_FLOOR",
       "row": "C",
       "number": 24,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-25",
@@ -930,10 +1182,13 @@
       "section": "MAIN_FLOOR",
       "row": "C",
       "number": 25,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-26",
@@ -941,10 +1196,13 @@
       "section": "MAIN_FLOOR",
       "row": "C",
       "number": 26,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-27",
@@ -952,10 +1210,13 @@
       "section": "MAIN_FLOOR",
       "row": "C",
       "number": 27,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-28",
@@ -963,10 +1224,13 @@
       "section": "MAIN_FLOOR",
       "row": "C",
       "number": 28,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-29",
@@ -974,10 +1238,13 @@
       "section": "MAIN_FLOOR",
       "row": "C",
       "number": 29,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-C-30",
@@ -985,10 +1252,13 @@
       "section": "MAIN_FLOOR",
       "row": "C",
       "number": 30,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-1",
@@ -996,10 +1266,13 @@
       "section": "MAIN_FLOOR",
       "row": "D",
       "number": 1,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-2",
@@ -1007,10 +1280,13 @@
       "section": "MAIN_FLOOR",
       "row": "D",
       "number": 2,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-3",
@@ -1018,10 +1294,13 @@
       "section": "MAIN_FLOOR",
       "row": "D",
       "number": 3,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-4",
@@ -1029,10 +1308,13 @@
       "section": "MAIN_FLOOR",
       "row": "D",
       "number": 4,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-5",
@@ -1040,10 +1322,13 @@
       "section": "MAIN_FLOOR",
       "row": "D",
       "number": 5,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-6",
@@ -1051,10 +1336,13 @@
       "section": "MAIN_FLOOR",
       "row": "D",
       "number": 6,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-7",
@@ -1062,10 +1350,13 @@
       "section": "MAIN_FLOOR",
       "row": "D",
       "number": 7,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-8",
@@ -1073,10 +1364,13 @@
       "section": "MAIN_FLOOR",
       "row": "D",
       "number": 8,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-9",
@@ -1084,10 +1378,13 @@
       "section": "MAIN_FLOOR",
       "row": "D",
       "number": 9,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-10",
@@ -1095,10 +1392,13 @@
       "section": "MAIN_FLOOR",
       "row": "D",
       "number": 10,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-11",
@@ -1107,9 +1407,12 @@
       "row": "D",
       "number": 11,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-12",
@@ -1118,9 +1421,12 @@
       "row": "D",
       "number": 12,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-13",
@@ -1129,9 +1435,12 @@
       "row": "D",
       "number": 13,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-14",
@@ -1140,9 +1449,12 @@
       "row": "D",
       "number": 14,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-15",
@@ -1151,9 +1463,12 @@
       "row": "D",
       "number": 15,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-16",
@@ -1162,9 +1477,12 @@
       "row": "D",
       "number": 16,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-17",
@@ -1173,9 +1491,12 @@
       "row": "D",
       "number": 17,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-18",
@@ -1184,9 +1505,12 @@
       "row": "D",
       "number": 18,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-19",
@@ -1195,9 +1519,12 @@
       "row": "D",
       "number": 19,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-20",
@@ -1206,9 +1533,12 @@
       "row": "D",
       "number": 20,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-21",
@@ -1216,10 +1546,13 @@
       "section": "MAIN_FLOOR",
       "row": "D",
       "number": 21,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-22",
@@ -1227,10 +1560,13 @@
       "section": "MAIN_FLOOR",
       "row": "D",
       "number": 22,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-23",
@@ -1238,10 +1574,13 @@
       "section": "MAIN_FLOOR",
       "row": "D",
       "number": 23,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-24",
@@ -1249,10 +1588,13 @@
       "section": "MAIN_FLOOR",
       "row": "D",
       "number": 24,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-25",
@@ -1260,10 +1602,13 @@
       "section": "MAIN_FLOOR",
       "row": "D",
       "number": 25,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-26",
@@ -1271,10 +1616,13 @@
       "section": "MAIN_FLOOR",
       "row": "D",
       "number": 26,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-27",
@@ -1282,10 +1630,13 @@
       "section": "MAIN_FLOOR",
       "row": "D",
       "number": 27,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-28",
@@ -1293,10 +1644,13 @@
       "section": "MAIN_FLOOR",
       "row": "D",
       "number": 28,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-29",
@@ -1304,10 +1658,13 @@
       "section": "MAIN_FLOOR",
       "row": "D",
       "number": 29,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-D-30",
@@ -1315,10 +1672,13 @@
       "section": "MAIN_FLOOR",
       "row": "D",
       "number": 30,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-1",
@@ -1326,10 +1686,13 @@
       "section": "MAIN_FLOOR",
       "row": "E",
       "number": 1,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-2",
@@ -1337,10 +1700,13 @@
       "section": "MAIN_FLOOR",
       "row": "E",
       "number": 2,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-3",
@@ -1348,10 +1714,13 @@
       "section": "MAIN_FLOOR",
       "row": "E",
       "number": 3,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-4",
@@ -1359,10 +1728,13 @@
       "section": "MAIN_FLOOR",
       "row": "E",
       "number": 4,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-5",
@@ -1370,10 +1742,13 @@
       "section": "MAIN_FLOOR",
       "row": "E",
       "number": 5,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-6",
@@ -1381,10 +1756,13 @@
       "section": "MAIN_FLOOR",
       "row": "E",
       "number": 6,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-7",
@@ -1392,10 +1770,13 @@
       "section": "MAIN_FLOOR",
       "row": "E",
       "number": 7,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-8",
@@ -1403,10 +1784,13 @@
       "section": "MAIN_FLOOR",
       "row": "E",
       "number": 8,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-9",
@@ -1414,10 +1798,13 @@
       "section": "MAIN_FLOOR",
       "row": "E",
       "number": 9,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-10",
@@ -1425,10 +1812,13 @@
       "section": "MAIN_FLOOR",
       "row": "E",
       "number": 10,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-11",
@@ -1437,9 +1827,12 @@
       "row": "E",
       "number": 11,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-12",
@@ -1448,9 +1841,12 @@
       "row": "E",
       "number": 12,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-13",
@@ -1459,9 +1855,12 @@
       "row": "E",
       "number": 13,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-14",
@@ -1470,9 +1869,12 @@
       "row": "E",
       "number": 14,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-15",
@@ -1481,9 +1883,12 @@
       "row": "E",
       "number": 15,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-16",
@@ -1492,9 +1897,12 @@
       "row": "E",
       "number": 16,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-17",
@@ -1503,9 +1911,12 @@
       "row": "E",
       "number": 17,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-18",
@@ -1514,9 +1925,12 @@
       "row": "E",
       "number": 18,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-19",
@@ -1525,9 +1939,12 @@
       "row": "E",
       "number": 19,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-20",
@@ -1536,9 +1953,12 @@
       "row": "E",
       "number": 20,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-21",
@@ -1546,10 +1966,13 @@
       "section": "MAIN_FLOOR",
       "row": "E",
       "number": 21,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-22",
@@ -1557,10 +1980,13 @@
       "section": "MAIN_FLOOR",
       "row": "E",
       "number": 22,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-23",
@@ -1568,10 +1994,13 @@
       "section": "MAIN_FLOOR",
       "row": "E",
       "number": 23,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-24",
@@ -1579,10 +2008,13 @@
       "section": "MAIN_FLOOR",
       "row": "E",
       "number": 24,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-25",
@@ -1590,10 +2022,13 @@
       "section": "MAIN_FLOOR",
       "row": "E",
       "number": 25,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-26",
@@ -1601,10 +2036,13 @@
       "section": "MAIN_FLOOR",
       "row": "E",
       "number": 26,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-27",
@@ -1612,10 +2050,13 @@
       "section": "MAIN_FLOOR",
       "row": "E",
       "number": 27,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-28",
@@ -1623,10 +2064,13 @@
       "section": "MAIN_FLOOR",
       "row": "E",
       "number": 28,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-29",
@@ -1634,10 +2078,13 @@
       "section": "MAIN_FLOOR",
       "row": "E",
       "number": 29,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-E-30",
@@ -1645,10 +2092,13 @@
       "section": "MAIN_FLOOR",
       "row": "E",
       "number": 30,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-1",
@@ -1656,10 +2106,13 @@
       "section": "MAIN_FLOOR",
       "row": "F",
       "number": 1,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-2",
@@ -1667,10 +2120,13 @@
       "section": "MAIN_FLOOR",
       "row": "F",
       "number": 2,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-3",
@@ -1678,10 +2134,13 @@
       "section": "MAIN_FLOOR",
       "row": "F",
       "number": 3,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-4",
@@ -1689,10 +2148,13 @@
       "section": "MAIN_FLOOR",
       "row": "F",
       "number": 4,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-5",
@@ -1700,10 +2162,13 @@
       "section": "MAIN_FLOOR",
       "row": "F",
       "number": 5,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-6",
@@ -1711,10 +2176,13 @@
       "section": "MAIN_FLOOR",
       "row": "F",
       "number": 6,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-7",
@@ -1722,10 +2190,13 @@
       "section": "MAIN_FLOOR",
       "row": "F",
       "number": 7,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-8",
@@ -1733,10 +2204,13 @@
       "section": "MAIN_FLOOR",
       "row": "F",
       "number": 8,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-9",
@@ -1744,10 +2218,13 @@
       "section": "MAIN_FLOOR",
       "row": "F",
       "number": 9,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-10",
@@ -1755,10 +2232,13 @@
       "section": "MAIN_FLOOR",
       "row": "F",
       "number": 10,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-11",
@@ -1767,9 +2247,12 @@
       "row": "F",
       "number": 11,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-12",
@@ -1778,9 +2261,12 @@
       "row": "F",
       "number": 12,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-13",
@@ -1789,9 +2275,12 @@
       "row": "F",
       "number": 13,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-14",
@@ -1800,9 +2289,12 @@
       "row": "F",
       "number": 14,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-15",
@@ -1811,9 +2303,12 @@
       "row": "F",
       "number": 15,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-16",
@@ -1822,9 +2317,12 @@
       "row": "F",
       "number": 16,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-17",
@@ -1833,9 +2331,12 @@
       "row": "F",
       "number": 17,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-18",
@@ -1844,9 +2345,12 @@
       "row": "F",
       "number": 18,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-19",
@@ -1855,9 +2359,12 @@
       "row": "F",
       "number": 19,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-20",
@@ -1866,9 +2373,12 @@
       "row": "F",
       "number": 20,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-21",
@@ -1876,10 +2386,13 @@
       "section": "MAIN_FLOOR",
       "row": "F",
       "number": 21,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-22",
@@ -1887,10 +2400,13 @@
       "section": "MAIN_FLOOR",
       "row": "F",
       "number": 22,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-23",
@@ -1898,10 +2414,13 @@
       "section": "MAIN_FLOOR",
       "row": "F",
       "number": 23,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-24",
@@ -1909,10 +2428,13 @@
       "section": "MAIN_FLOOR",
       "row": "F",
       "number": 24,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-25",
@@ -1920,10 +2442,13 @@
       "section": "MAIN_FLOOR",
       "row": "F",
       "number": 25,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-26",
@@ -1931,10 +2456,13 @@
       "section": "MAIN_FLOOR",
       "row": "F",
       "number": 26,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-27",
@@ -1942,10 +2470,13 @@
       "section": "MAIN_FLOOR",
       "row": "F",
       "number": 27,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-28",
@@ -1953,10 +2484,13 @@
       "section": "MAIN_FLOOR",
       "row": "F",
       "number": 28,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-29",
@@ -1964,10 +2498,13 @@
       "section": "MAIN_FLOOR",
       "row": "F",
       "number": 29,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-F-30",
@@ -1975,10 +2512,13 @@
       "section": "MAIN_FLOOR",
       "row": "F",
       "number": 30,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-1",
@@ -1986,10 +2526,13 @@
       "section": "MAIN_FLOOR",
       "row": "G",
       "number": 1,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-2",
@@ -1997,10 +2540,13 @@
       "section": "MAIN_FLOOR",
       "row": "G",
       "number": 2,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-3",
@@ -2008,10 +2554,13 @@
       "section": "MAIN_FLOOR",
       "row": "G",
       "number": 3,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-4",
@@ -2019,10 +2568,13 @@
       "section": "MAIN_FLOOR",
       "row": "G",
       "number": 4,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-5",
@@ -2030,10 +2582,13 @@
       "section": "MAIN_FLOOR",
       "row": "G",
       "number": 5,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-6",
@@ -2041,10 +2596,13 @@
       "section": "MAIN_FLOOR",
       "row": "G",
       "number": 6,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-7",
@@ -2052,10 +2610,13 @@
       "section": "MAIN_FLOOR",
       "row": "G",
       "number": 7,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-8",
@@ -2063,10 +2624,13 @@
       "section": "MAIN_FLOOR",
       "row": "G",
       "number": 8,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-9",
@@ -2074,10 +2638,13 @@
       "section": "MAIN_FLOOR",
       "row": "G",
       "number": 9,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-10",
@@ -2085,10 +2652,13 @@
       "section": "MAIN_FLOOR",
       "row": "G",
       "number": 10,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-11",
@@ -2097,9 +2667,12 @@
       "row": "G",
       "number": 11,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-12",
@@ -2108,9 +2681,12 @@
       "row": "G",
       "number": 12,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-13",
@@ -2119,9 +2695,12 @@
       "row": "G",
       "number": 13,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-14",
@@ -2130,9 +2709,12 @@
       "row": "G",
       "number": 14,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-15",
@@ -2141,9 +2723,12 @@
       "row": "G",
       "number": 15,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-16",
@@ -2152,9 +2737,12 @@
       "row": "G",
       "number": 16,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-17",
@@ -2163,9 +2751,12 @@
       "row": "G",
       "number": 17,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-18",
@@ -2174,9 +2765,12 @@
       "row": "G",
       "number": 18,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-19",
@@ -2185,9 +2779,12 @@
       "row": "G",
       "number": 19,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-20",
@@ -2196,9 +2793,12 @@
       "row": "G",
       "number": 20,
       "block": "CENTER",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-21",
@@ -2206,10 +2806,13 @@
       "section": "MAIN_FLOOR",
       "row": "G",
       "number": 21,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-22",
@@ -2217,10 +2820,13 @@
       "section": "MAIN_FLOOR",
       "row": "G",
       "number": 22,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-23",
@@ -2228,10 +2834,13 @@
       "section": "MAIN_FLOOR",
       "row": "G",
       "number": 23,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-24",
@@ -2239,10 +2848,13 @@
       "section": "MAIN_FLOOR",
       "row": "G",
       "number": 24,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-25",
@@ -2250,10 +2862,13 @@
       "section": "MAIN_FLOOR",
       "row": "G",
       "number": 25,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-26",
@@ -2261,10 +2876,13 @@
       "section": "MAIN_FLOOR",
       "row": "G",
       "number": 26,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-27",
@@ -2272,10 +2890,13 @@
       "section": "MAIN_FLOOR",
       "row": "G",
       "number": 27,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-28",
@@ -2283,10 +2904,13 @@
       "section": "MAIN_FLOOR",
       "row": "G",
       "number": 28,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-29",
@@ -2294,10 +2918,13 @@
       "section": "MAIN_FLOOR",
       "row": "G",
       "number": 29,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-G-30",
@@ -2305,10 +2932,13 @@
       "section": "MAIN_FLOOR",
       "row": "G",
       "number": 30,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-H-1",
@@ -2316,10 +2946,13 @@
       "section": "MAIN_FLOOR",
       "row": "H",
       "number": 1,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-H-2",
@@ -2327,10 +2960,13 @@
       "section": "MAIN_FLOOR",
       "row": "H",
       "number": 2,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-H-3",
@@ -2338,10 +2974,13 @@
       "section": "MAIN_FLOOR",
       "row": "H",
       "number": 3,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-H-4",
@@ -2349,10 +2988,13 @@
       "section": "MAIN_FLOOR",
       "row": "H",
       "number": 4,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-H-5",
@@ -2360,10 +3002,13 @@
       "section": "MAIN_FLOOR",
       "row": "H",
       "number": 5,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-H-6",
@@ -2371,10 +3016,13 @@
       "section": "MAIN_FLOOR",
       "row": "H",
       "number": 6,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-H-7",
@@ -2382,10 +3030,13 @@
       "section": "MAIN_FLOOR",
       "row": "H",
       "number": 7,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-H-8",
@@ -2393,10 +3044,13 @@
       "section": "MAIN_FLOOR",
       "row": "H",
       "number": 8,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-H-9",
@@ -2404,10 +3058,13 @@
       "section": "MAIN_FLOOR",
       "row": "H",
       "number": 9,
-      "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "MF-H-10",
@@ -2415,65 +3072,83 @@
       "section": "MAIN_FLOOR",
       "row": "H",
       "number": 10,
+      "block": "LEFT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
+    },
+    {
+      "id": "MF-H-21",
+      "label": "H-21",
+      "section": "MAIN_FLOOR",
+      "row": "H",
+      "number": 21,
       "block": "RIGHT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
-      "id": "MF-H-11",
-      "label": "H-11",
+      "id": "MF-H-22",
+      "label": "H-22",
       "section": "MAIN_FLOOR",
       "row": "H",
-      "number": 11,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "number": 22,
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
-      "id": "MF-H-12",
-      "label": "H-12",
+      "id": "MF-H-23",
+      "label": "H-23",
       "section": "MAIN_FLOOR",
       "row": "H",
-      "number": 12,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "number": 23,
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
-      "id": "MF-H-13",
-      "label": "H-13",
+      "id": "MF-H-24",
+      "label": "H-24",
       "section": "MAIN_FLOOR",
       "row": "H",
-      "number": 13,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "number": 24,
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
-      "id": "MF-H-14",
-      "label": "H-14",
+      "id": "MF-H-25",
+      "label": "H-25",
       "section": "MAIN_FLOOR",
       "row": "H",
-      "number": 14,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
-    },
-    {
-      "id": "MF-H-15",
-      "label": "H-15",
-      "section": "MAIN_FLOOR",
-      "row": "H",
-      "number": 15,
-      "block": "LEFT",
-      "category": "REGULAR",
-      "price": 35000,
-      "status": "available"
+      "number": 25,
+      "block": "RIGHT",
+      "category": "REGULAR_MAIN_FLOOR",
+      "price": 50000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-1",
@@ -2481,10 +3156,13 @@
       "section": "BALCONY",
       "row": "AA",
       "number": 1,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-2",
@@ -2492,10 +3170,13 @@
       "section": "BALCONY",
       "row": "AA",
       "number": 2,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-3",
@@ -2503,10 +3184,13 @@
       "section": "BALCONY",
       "row": "AA",
       "number": 3,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-4",
@@ -2514,10 +3198,13 @@
       "section": "BALCONY",
       "row": "AA",
       "number": 4,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-5",
@@ -2525,10 +3212,13 @@
       "section": "BALCONY",
       "row": "AA",
       "number": 5,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-6",
@@ -2536,10 +3226,13 @@
       "section": "BALCONY",
       "row": "AA",
       "number": 6,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-7",
@@ -2547,10 +3240,13 @@
       "section": "BALCONY",
       "row": "AA",
       "number": 7,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-8",
@@ -2558,10 +3254,13 @@
       "section": "BALCONY",
       "row": "AA",
       "number": 8,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-9",
@@ -2570,9 +3269,12 @@
       "row": "AA",
       "number": 9,
       "block": "CENTER",
-      "category": "VIP_BALCONY",
-      "price": 50000,
-      "status": "available"
+      "category": "REGULAR_BALCONY",
+      "price": 35000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-10",
@@ -2581,9 +3283,12 @@
       "row": "AA",
       "number": 10,
       "block": "CENTER",
-      "category": "VIP_BALCONY",
-      "price": 50000,
-      "status": "available"
+      "category": "REGULAR_BALCONY",
+      "price": 35000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-11",
@@ -2592,9 +3297,12 @@
       "row": "AA",
       "number": 11,
       "block": "CENTER",
-      "category": "VIP_BALCONY",
-      "price": 50000,
-      "status": "available"
+      "category": "REGULAR_BALCONY",
+      "price": 35000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-12",
@@ -2603,9 +3311,12 @@
       "row": "AA",
       "number": 12,
       "block": "CENTER",
-      "category": "VIP_BALCONY",
-      "price": 50000,
-      "status": "available"
+      "category": "REGULAR_BALCONY",
+      "price": 35000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-13",
@@ -2614,9 +3325,12 @@
       "row": "AA",
       "number": 13,
       "block": "CENTER",
-      "category": "VIP_BALCONY",
-      "price": 50000,
-      "status": "available"
+      "category": "REGULAR_BALCONY",
+      "price": 35000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-14",
@@ -2625,9 +3339,12 @@
       "row": "AA",
       "number": 14,
       "block": "CENTER",
-      "category": "VIP_BALCONY",
-      "price": 50000,
-      "status": "available"
+      "category": "REGULAR_BALCONY",
+      "price": 35000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-15",
@@ -2636,9 +3353,12 @@
       "row": "AA",
       "number": 15,
       "block": "CENTER",
-      "category": "VIP_BALCONY",
-      "price": 50000,
-      "status": "available"
+      "category": "REGULAR_BALCONY",
+      "price": 35000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-16",
@@ -2647,9 +3367,12 @@
       "row": "AA",
       "number": 16,
       "block": "CENTER",
-      "category": "VIP_BALCONY",
-      "price": 50000,
-      "status": "available"
+      "category": "REGULAR_BALCONY",
+      "price": 35000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-17",
@@ -2657,10 +3380,13 @@
       "section": "BALCONY",
       "row": "AA",
       "number": 17,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "CENTER",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-18",
@@ -2668,10 +3394,13 @@
       "section": "BALCONY",
       "row": "AA",
       "number": 18,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-19",
@@ -2679,10 +3408,13 @@
       "section": "BALCONY",
       "row": "AA",
       "number": 19,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-20",
@@ -2690,10 +3422,13 @@
       "section": "BALCONY",
       "row": "AA",
       "number": 20,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-21",
@@ -2701,10 +3436,13 @@
       "section": "BALCONY",
       "row": "AA",
       "number": 21,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-22",
@@ -2712,10 +3450,13 @@
       "section": "BALCONY",
       "row": "AA",
       "number": 22,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-23",
@@ -2723,10 +3464,13 @@
       "section": "BALCONY",
       "row": "AA",
       "number": 23,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AA-24",
@@ -2734,10 +3478,27 @@
       "section": "BALCONY",
       "row": "AA",
       "number": 24,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
+    },
+    {
+      "id": "BAL-AA-25",
+      "label": "AA-25",
+      "section": "BALCONY",
+      "row": "AA",
+      "number": 25,
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
+      "price": 35000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-1",
@@ -2745,10 +3506,13 @@
       "section": "BALCONY",
       "row": "AB",
       "number": 1,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-2",
@@ -2756,10 +3520,13 @@
       "section": "BALCONY",
       "row": "AB",
       "number": 2,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-3",
@@ -2767,10 +3534,13 @@
       "section": "BALCONY",
       "row": "AB",
       "number": 3,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-4",
@@ -2778,10 +3548,13 @@
       "section": "BALCONY",
       "row": "AB",
       "number": 4,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-5",
@@ -2789,10 +3562,13 @@
       "section": "BALCONY",
       "row": "AB",
       "number": 5,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-6",
@@ -2800,10 +3576,13 @@
       "section": "BALCONY",
       "row": "AB",
       "number": 6,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-7",
@@ -2811,10 +3590,13 @@
       "section": "BALCONY",
       "row": "AB",
       "number": 7,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-8",
@@ -2822,10 +3604,13 @@
       "section": "BALCONY",
       "row": "AB",
       "number": 8,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-9",
@@ -2834,9 +3619,12 @@
       "row": "AB",
       "number": 9,
       "block": "CENTER",
-      "category": "REGULAR",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-10",
@@ -2845,9 +3633,12 @@
       "row": "AB",
       "number": 10,
       "block": "CENTER",
-      "category": "REGULAR",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-11",
@@ -2856,9 +3647,12 @@
       "row": "AB",
       "number": 11,
       "block": "CENTER",
-      "category": "REGULAR",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-12",
@@ -2867,9 +3661,12 @@
       "row": "AB",
       "number": 12,
       "block": "CENTER",
-      "category": "REGULAR",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-13",
@@ -2878,9 +3675,12 @@
       "row": "AB",
       "number": 13,
       "block": "CENTER",
-      "category": "REGULAR",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-14",
@@ -2889,9 +3689,12 @@
       "row": "AB",
       "number": 14,
       "block": "CENTER",
-      "category": "REGULAR",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-15",
@@ -2900,9 +3703,12 @@
       "row": "AB",
       "number": 15,
       "block": "CENTER",
-      "category": "REGULAR",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-16",
@@ -2911,9 +3717,12 @@
       "row": "AB",
       "number": 16,
       "block": "CENTER",
-      "category": "REGULAR",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-17",
@@ -2921,10 +3730,13 @@
       "section": "BALCONY",
       "row": "AB",
       "number": 17,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "CENTER",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-18",
@@ -2932,10 +3744,13 @@
       "section": "BALCONY",
       "row": "AB",
       "number": 18,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-19",
@@ -2943,10 +3758,13 @@
       "section": "BALCONY",
       "row": "AB",
       "number": 19,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-20",
@@ -2954,10 +3772,13 @@
       "section": "BALCONY",
       "row": "AB",
       "number": 20,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-21",
@@ -2965,10 +3786,13 @@
       "section": "BALCONY",
       "row": "AB",
       "number": 21,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-22",
@@ -2976,10 +3800,13 @@
       "section": "BALCONY",
       "row": "AB",
       "number": 22,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-23",
@@ -2987,10 +3814,13 @@
       "section": "BALCONY",
       "row": "AB",
       "number": 23,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AB-24",
@@ -2998,10 +3828,27 @@
       "section": "BALCONY",
       "row": "AB",
       "number": 24,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
+    },
+    {
+      "id": "BAL-AB-25",
+      "label": "AB-25",
+      "section": "BALCONY",
+      "row": "AB",
+      "number": 25,
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
+      "price": 35000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-1",
@@ -3009,10 +3856,13 @@
       "section": "BALCONY",
       "row": "AC",
       "number": 1,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-2",
@@ -3020,10 +3870,13 @@
       "section": "BALCONY",
       "row": "AC",
       "number": 2,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-3",
@@ -3031,10 +3884,13 @@
       "section": "BALCONY",
       "row": "AC",
       "number": 3,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-4",
@@ -3042,10 +3898,13 @@
       "section": "BALCONY",
       "row": "AC",
       "number": 4,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-5",
@@ -3053,10 +3912,13 @@
       "section": "BALCONY",
       "row": "AC",
       "number": 5,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-6",
@@ -3064,10 +3926,13 @@
       "section": "BALCONY",
       "row": "AC",
       "number": 6,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-7",
@@ -3075,10 +3940,13 @@
       "section": "BALCONY",
       "row": "AC",
       "number": 7,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-8",
@@ -3086,10 +3954,13 @@
       "section": "BALCONY",
       "row": "AC",
       "number": 8,
-      "block": "RIGHT",
-      "category": "REGULAR",
+      "block": "LEFT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-9",
@@ -3098,9 +3969,12 @@
       "row": "AC",
       "number": 9,
       "block": "CENTER",
-      "category": "REGULAR",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-10",
@@ -3109,9 +3983,12 @@
       "row": "AC",
       "number": 10,
       "block": "CENTER",
-      "category": "REGULAR",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-11",
@@ -3120,9 +3997,12 @@
       "row": "AC",
       "number": 11,
       "block": "CENTER",
-      "category": "REGULAR",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-12",
@@ -3131,9 +4011,12 @@
       "row": "AC",
       "number": 12,
       "block": "CENTER",
-      "category": "REGULAR",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-13",
@@ -3142,9 +4025,12 @@
       "row": "AC",
       "number": 13,
       "block": "CENTER",
-      "category": "REGULAR",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-14",
@@ -3153,9 +4039,12 @@
       "row": "AC",
       "number": 14,
       "block": "CENTER",
-      "category": "REGULAR",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-15",
@@ -3164,9 +4053,12 @@
       "row": "AC",
       "number": 15,
       "block": "CENTER",
-      "category": "REGULAR",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-16",
@@ -3175,9 +4067,12 @@
       "row": "AC",
       "number": 16,
       "block": "CENTER",
-      "category": "REGULAR",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-17",
@@ -3185,10 +4080,13 @@
       "section": "BALCONY",
       "row": "AC",
       "number": 17,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "CENTER",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-18",
@@ -3196,10 +4094,13 @@
       "section": "BALCONY",
       "row": "AC",
       "number": 18,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-19",
@@ -3207,10 +4108,13 @@
       "section": "BALCONY",
       "row": "AC",
       "number": 19,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-20",
@@ -3218,10 +4122,13 @@
       "section": "BALCONY",
       "row": "AC",
       "number": 20,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-21",
@@ -3229,10 +4136,13 @@
       "section": "BALCONY",
       "row": "AC",
       "number": 21,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-22",
@@ -3240,10 +4150,13 @@
       "section": "BALCONY",
       "row": "AC",
       "number": 22,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-23",
@@ -3251,10 +4164,13 @@
       "section": "BALCONY",
       "row": "AC",
       "number": 23,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     },
     {
       "id": "BAL-AC-24",
@@ -3262,12 +4178,29 @@
       "section": "BALCONY",
       "row": "AC",
       "number": 24,
-      "block": "LEFT",
-      "category": "REGULAR",
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
       "price": 35000,
-      "status": "available"
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
+    },
+    {
+      "id": "BAL-AC-25",
+      "label": "AC-25",
+      "section": "BALCONY",
+      "row": "AC",
+      "number": 25,
+      "block": "RIGHT",
+      "category": "REGULAR_BALCONY",
+      "price": 35000,
+      "status": "available",
+      "orderId": null,
+      "heldBy": null,
+      "heldUntil": null
     }
   ],
   "orders": [],
-  "lastUpdated": "2026-11-23T01:48:12.766Z"
+  "lastUpdated": "2026-12-11T13:57:03.053Z"
 }
