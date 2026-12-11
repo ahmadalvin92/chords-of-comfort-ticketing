@@ -76,11 +76,63 @@ export default function CategoriesSection({ onSelectCategory }: CategoriesSectio
             </div>
           </div>
 
-          {/* 2. VIP Balcony – Rp50.000 */}
+          {/* 2. Regular Main Floor – Rp50.000 */}
           <div className="relative bg-white rounded-3xl border-4 border-[#0F1C30] shadow-[0_8px_0_#0F1C30] p-6 space-y-6 flex flex-col justify-between hover:-translate-y-1 transition-transform">
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bebas text-xs px-2.5 py-1 rounded bg-[#C1272D] text-white border border-[#0F1C30]">
+                  MAIN FLOOR
+                </span>
+                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full uppercase tracking-wider">
+                  AVAILABLE
+                </span>
+              </div>
+
+              <div>
+                <h3 className="font-bebas text-3xl text-[#182B49] leading-tight">
+                  REGULAR MAIN FLOOR
+                </h3>
+                <div className="flex items-baseline gap-1 mt-1">
+                  <span className="text-xs font-bold text-slate-400">Rp</span>
+                  <span className="font-bebas text-4xl text-[#C1272D]">50.000</span>
+                </div>
+              </div>
+
+              <ul className="space-y-2 text-xs text-slate-600 border-t-2 border-dashed border-slate-200 pt-4">
+                <li className="flex items-start gap-2 font-medium">
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>Located on the Main Floor area outside VIP sections.</span>
+                </li>
+                <li className="flex items-start gap-2 font-medium">
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>Closer ground-level view of the stage.</span>
+                </li>
+                <li className="flex items-start gap-2 font-medium">
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>Provides comfortable seating to enjoy the entire performance.</span>
+                </li>
+                <li className="flex items-start gap-2 font-medium">
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>Available for public purchase.</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onSelectCategory('REGULAR_MAIN_FLOOR')}
+              className="w-full cursor-pointer bg-[#C1272D] hover:bg-[#a61f25] text-white py-3 rounded-xl font-bebas text-lg tracking-wider border-2 border-[#0F1C30] shadow-[0_3px_0_#0F1C30] flex items-center justify-center gap-2 transition-all active:translate-y-0.5"
+            >
+              <span>CHOOSE REGULAR MAIN FLOOR</span>
+              <ArrowRight className="w-4 h-4 text-[#F4B32A]" />
+            </button>
+          </div>
+
+          {/* 3. Regular Balcony – Rp35.000 */}
+          <div className="relative bg-white rounded-3xl border-4 border-[#0F1C30] shadow-[0_8px_0_#0F1C30] p-6 space-y-6 flex flex-col justify-between hover:-translate-y-1 transition-transform">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-bebas text-xs px-2.5 py-1 rounded bg-[#1D63B8] text-white border border-[#0F1C30]">
                   BALCONY
                 </span>
                 <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full uppercase tracking-wider">
@@ -90,11 +142,11 @@ export default function CategoriesSection({ onSelectCategory }: CategoriesSectio
 
               <div>
                 <h3 className="font-bebas text-3xl text-[#182B49] leading-tight">
-                  VIP BALCONY
+                  REGULAR BALCONY
                 </h3>
                 <div className="flex items-baseline gap-1 mt-1">
                   <span className="text-xs font-bold text-slate-400">Rp</span>
-                  <span className="font-bebas text-4xl text-[#C1272D]">50.000</span>
+                  <span className="font-bebas text-4xl text-[#1D63B8]">35.000</span>
                 </div>
               </div>
 
@@ -109,54 +161,6 @@ export default function CategoriesSection({ onSelectCategory }: CategoriesSectio
                 </li>
                 <li className="flex items-start gap-2 font-medium">
                   <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>Provides a great perspective to enjoy the entire performance.</span>
-                </li>
-                <li className="flex items-start gap-2 font-medium">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>Available for public purchase.</span>
-                </li>
-              </ul>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => onSelectCategory('')}
-              className="w-full cursor-pointer bg-[#C1272D] hover:bg-[#a61f25] text-white py-3 rounded-xl font-bebas text-lg tracking-wider border-2 border-[#0F1C30] shadow-[0_3px_0_#0F1C30] flex items-center justify-center gap-2 transition-all active:translate-y-0.5"
-            >
-              <span>CHOOSE VIP BALCONY</span>
-              <ArrowRight className="w-4 h-4 text-[#F4B32A]" />
-            </button>
-          </div>
-
-          {/* 3. Regular – Rp35.000 */}
-          <div className="relative bg-white rounded-3xl border-4 border-[#0F1C30] shadow-[0_8px_0_#0F1C30] p-6 space-y-6 flex flex-col justify-between hover:-translate-y-1 transition-transform">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-bebas text-xs px-2.5 py-1 rounded bg-[#1D63B8] text-white border border-[#0F1C30]">
-                  MAIN FLOOR &amp; BALCONY
-                </span>
-                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full uppercase tracking-wider">
-                  AVAILABLE
-                </span>
-              </div>
-
-              <div>
-                <h3 className="font-bebas text-3xl text-[#182B49] leading-tight">
-                  REGULAR
-                </h3>
-                <div className="flex items-baseline gap-1 mt-1">
-                  <span className="text-xs font-bold text-slate-400">Rp</span>
-                  <span className="font-bebas text-4xl text-[#1D63B8]">35.000</span>
-                </div>
-              </div>
-
-              <ul className="space-y-2 text-xs text-slate-600 border-t-2 border-dashed border-slate-200 pt-4">
-                <li className="flex items-start gap-2 font-medium">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>Available in designated Main Floor and Balcony areas outside VIP sections.</span>
-                </li>
-                <li className="flex items-start gap-2 font-medium">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <span>Offers comfortable seating to enjoy the performance.</span>
                 </li>
                 <li className="flex items-start gap-2 font-medium">
@@ -168,10 +172,10 @@ export default function CategoriesSection({ onSelectCategory }: CategoriesSectio
 
             <button
               type="button"
-              onClick={() => onSelectCategory('')}
+              onClick={() => onSelectCategory('REGULAR_BALCONY')}
               className="w-full cursor-pointer bg-[#1D63B8] hover:bg-[#165096] text-white py-3 rounded-xl font-bebas text-lg tracking-wider border-2 border-[#0F1C30] shadow-[0_3px_0_#0F1C30] flex items-center justify-center gap-2 transition-all active:translate-y-0.5"
             >
-              <span>CHOOSE REGULAR</span>
+              <span>CHOOSE REGULAR BALCONY</span>
               <ArrowRight className="w-4 h-4 text-[#F4B32A]" />
             </button>
           </div>
