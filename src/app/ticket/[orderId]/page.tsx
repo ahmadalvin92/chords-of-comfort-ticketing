@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, use, Suspense } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Order } from '@/types/ticket';
 import QRCode from 'qrcode';
 import {
@@ -192,9 +193,13 @@ function TicketContent({
           <div className="bg-[#182B49] text-white p-6 border-b-4 border-[#F4B32A] relative">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
-                <div className="w-14 h-14 rounded-2xl bg-[#C1272D] border-2 border-[#F4B32A] flex items-center justify-center font-bebas text-3xl text-[#FAF6ED] shadow-md -rotate-3">
-                  6SP
-                </div>
+                <Image
+                  src="/assets/chords-logo.png"
+                  alt="Chords of Comfort Logo"
+                  width={68}
+                  height={44}
+                  className="h-12 w-auto object-contain shrink-0 drop-shadow-md"
+                />
                 <div>
                   <div className="inline-flex items-center gap-1.5 bg-[#F4B32A] text-[#0F1C30] font-bebas text-xs px-2.5 py-0.5 rounded border border-[#0F1C30] mb-1">
                     <Sparkles className="w-3 h-3" /> OFFICIAL ADMIT-ONE PASS
@@ -247,9 +252,9 @@ function TicketContent({
                     <span>Date & Showtime</span>
                   </div>
                   <div className="font-bebas text-lg text-[#182B49] leading-none">
-                    January 2027
+                    January 18, 2027
                   </div>
-                  <div className="text-xs font-bold text-slate-600">Showtime TBA (Gate TBA)</div>
+                  <div className="text-xs font-bold text-slate-600">Gate 18:30 • Showtime 19:00 WIB</div>
                 </div>
 
                 <div className="space-y-1">

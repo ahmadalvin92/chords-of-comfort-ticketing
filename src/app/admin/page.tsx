@@ -320,7 +320,7 @@ export default function AdminPage() {
     if (!cleanPhone) return null;
     const seatsStr = o.items.map((i) => i.seatLabel).join(', ');
     const catStr = o.items[0]?.category || 'REGULAR';
-    const plainMsg = `Hello ${o.customer.fullName}! ✨\n\nYour ticket payment for *Chords of Comfort* (LSPR COMM30-6SP • The 35th LSPR Theater Festival) has been *SUCCESSFULLY VERIFIED*! 🎉🎟️\n\n*OFFICIAL TICKET DETAILS:*\n• Order ID: *#${o.id}*\n• Name: ${o.customer.fullName}\n• Seats: *${seatsStr}* (${catStr})\n• Total Paid: Rp ${o.totalAmount.toLocaleString('id-ID')}\n• Status: *PAID (VERIFIED)*\n\n*YOUR OFFICIAL E-TICKET & QR PASS:*\n👉 https://chords-of-comfort-ticketing.vercel.app/ticket/${o.id}\n\n⚠️ *IMPORTANT INSTRUCTIONS:*\n1. Save your ticket link or take a screenshot of the QR Code.\n2. Present your QR Code at the registration desk upon gate opening (January 2027 • Amani Palladium Theatre, LSPR Bekasi).\n\nWe look forward to seeing you at the musical! 🎭🌟\nInstagram: @chordsofcomfort.theater\nSupport: WA 0819-1534-8866`;
+    const plainMsg = `Hello ${o.customer.fullName}! ✨\n\nYour ticket payment for *Chords of Comfort* (LSPR COMM30-6SP • The 35th LSPR Theater Festival) has been *SUCCESSFULLY VERIFIED*! 🎉🎟️\n\n*OFFICIAL TICKET DETAILS:*\n• Order ID: *#${o.id}*\n• Name: ${o.customer.fullName}\n• Seats: *${seatsStr}* (${catStr})\n• Total Paid: Rp ${o.totalAmount.toLocaleString('id-ID')}\n• Status: *PAID (VERIFIED)*\n\n*YOUR OFFICIAL E-TICKET & QR PASS:*\n👉 https://chords-of-comfort-ticketing.vercel.app/ticket/${o.id}\n\n⚠️ *IMPORTANT INSTRUCTIONS:*\n1. Save your ticket link or take a screenshot of the QR Code.\n2. Present your QR Code at the registration desk upon gate opening (January 18, 2027 • Open Gate 18:30 WIB • Showtime 19:00 WIB • Amani Palladium Theatre, LSPR Bekasi).\n\nWe look forward to seeing you at the musical! 🎭🌟\nInstagram: @chordsofcomfort.theater\nSupport: WA 0819-1534-8866`;
     return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(plainMsg)}`;
   };
 
@@ -1628,7 +1628,7 @@ export default function AdminPage() {
                       <button
                         onClick={() =>
                           copyToClipboard(
-                            `Hello [Attendee Name]! ✨\n\nYour ticket payment for *Chords of Comfort* (LSPR COMM30-6SP • The 35th LSPR Theater Festival) has been *SUCCESSFULLY VERIFIED*! 🎉🎟️\n\n*OFFICIAL TICKET DETAILS:*\n• Order ID: *#[Order ID]*\n• Name: [Attendee Name]\n• Seats: *[Seat Numbers]* ([Category])\n• Total: Rp [Total Amount]\n• Status: *PAID (VERIFIED)*\n\n*YOUR OFFICIAL E-TICKET & QR PASS:*\n👉 https://chords-of-comfort-ticketing.vercel.app/ticket/[Order ID]\n\n⚠️ *IMPORTANT INSTRUCTIONS:*\n1. Save your ticket link or take a screenshot of the QR Code.\n2. Present your QR Code at the registration desk upon gate opening (January 2027 • Amani Palladium Theatre, LSPR Bekasi).\n\nWe look forward to welcoming you to the musical! 🎭🌟\nInstagram: @chordsofcomfort.theater\nSupport: WA 0819-1534-8866`,
+                            `Hello [Attendee Name]! ✨\n\nYour ticket payment for *Chords of Comfort* (LSPR COMM30-6SP • The 35th LSPR Theater Festival) has been *SUCCESSFULLY VERIFIED*! 🎉🎟️\n\n*OFFICIAL TICKET DETAILS:*\n• Order ID: *#[Order ID]*\n• Name: [Attendee Name]\n• Seats: *[Seat Numbers]* ([Category])\n• Total: Rp [Total Amount]\n• Status: *PAID (VERIFIED)*\n\n*YOUR OFFICIAL E-TICKET & QR PASS:*\n👉 https://chords-of-comfort-ticketing.vercel.app/ticket/[Order ID]\n\n⚠️ *IMPORTANT INSTRUCTIONS:*\n1. Save your ticket link or take a screenshot of the QR Code.\n2. Present your QR Code at the registration desk upon gate opening (January 18, 2027 • Open Gate 18:30 WIB • Showtime 19:00 WIB • Amani Palladium Theatre, LSPR Bekasi).\n\nWe look forward to welcoming you to the musical! 🎭🌟\nInstagram: @chordsofcomfort.theater\nSupport: WA 0819-1534-8866`,
                             'tmpl_1'
                           )
                         }
@@ -1669,7 +1669,7 @@ Your ticket payment for *Chords of Comfort* (LSPR COMM30-6SP • The 35th LSPR T
 
 ⚠️ *IMPORTANT INSTRUCTIONS:*
 1. Save your ticket link or take a screenshot of the QR Code.
-2. Present your QR Code at the registration desk upon gate opening (January 2027 • Amani Palladium Theatre, LSPR Bekasi).
+2. Present your QR Code at the registration desk upon gate opening (January 18, 2027 • Open Gate 18:30 WIB • Showtime 19:00 WIB • Amani Palladium Theatre, LSPR Bekasi).
 
 We look forward to welcoming you to the musical! 🎭🌟
 Instagram: @chordsofcomfort.theater`}
@@ -1784,7 +1784,7 @@ If you have any questions, please contact us at 0819-1534-8866. Thank you!`}
                       <button
                         onClick={() =>
                           copyToClipboard(
-                            `Hello Chords of Comfort Attendees! 🎭✨\n\nThe musical theater production *COMM30-6SP: Chords of Comfort* (The 35th LSPR Theater Festival) is coming up!\n\n📍 *VENUE:* Amani Palladium Theatre, LSPR Bekasi, Indonesia\n⏰ *SCHEDULE:* January 2027 (Date & Showtime TBA)\n\n⚠️ *ENTRY GUIDELINES:*\n• Have your official E-Ticket ready from your confirmation link.\n• Present the QR Code on your mobile screen to gate scanners.\n• Please arrive promptly prior to auditorium doors closing.\n\nSee you at the theatre! 🌟`,
+                            `Hello Chords of Comfort Attendees! 🎭✨\n\nThe musical theater production *COMM30-6SP: Chords of Comfort* (The 35th LSPR Theater Festival) is coming up!\n\n📍 *VENUE:* Amani Palladium Theatre, LSPR Bekasi, Indonesia\n⏰ *SCHEDULE:* January 18, 2027 • Open Gate 18:30 WIB • Showtime 19:00 WIB\n\n⚠️ *ENTRY GUIDELINES:*\n• Have your official E-Ticket ready from your confirmation link.\n• Present the QR Code on your mobile screen to gate scanners.\n• Please arrive promptly prior to auditorium doors closing.\n\nSee you at the theatre! 🌟`,
                             'tmpl_4'
                           )
                         }
@@ -1815,7 +1815,7 @@ If you have any questions, please contact us at 0819-1534-8866. Thank you!`}
 The musical theater production *COMM30-6SP: Chords of Comfort* (The 35th LSPR Theater Festival) is coming up!
 
 📍 *VENUE:* Amani Palladium Theatre, LSPR Bekasi, Indonesia
-⏰ *SCHEDULE:* January 2027 (Date & Showtime TBA)
+⏰ *SCHEDULE:* January 18, 2027 • Open Gate 18:30 WIB • Showtime 19:00 WIB
 
 ⚠️ *ENTRY GUIDELINES:*
 • Have your official E-Ticket ready from your confirmation link.

@@ -23,6 +23,7 @@
 # misc
 .DS_Store
 *.pem
+/aset_new/
 
 # debug
 npm-debug.log*

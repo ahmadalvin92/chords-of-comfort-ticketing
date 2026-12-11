@@ -72,7 +72,7 @@ export async function sendTicketEmail(order: Order): Promise<{ success: boolean;
                     </tr>
                     <tr>
                       <td style="padding:4px 0; color:#6B7280; font-size:11px; text-transform:uppercase; font-weight:bold;">Schedule:</td>
-                      <td style="padding:4px 0; font-weight:bold; text-align:right;">January 2027 • Showtime TBA</td>
+                      <td style="padding:4px 0; font-weight:bold; text-align:right;">January 18, 2027 • Gate 18:30 • Showtime 19:00 WIB</td>
                     </tr>
                     <tr>
                       <td style="padding:4px 0; color:#6B7280; font-size:11px; text-transform:uppercase; font-weight:bold;">Venue:</td>

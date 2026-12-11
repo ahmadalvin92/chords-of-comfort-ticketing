@@ -12,12 +12,12 @@ const FAQ_DATA: FaqItem[] = [
   {
     question: 'When and where will Chords of Comfort be held?',
     answer:
-      'Chords of Comfort will take place in January 2027 at the Amani Palladium Theatre, LSPR Bekasi, Indonesia (Transpark Juanda, Jl. Ir. H. Juanda No. 220, Duren Jaya, East Bekasi). The exact performance day and curtain-raiser time will be officially announced soon.',
+      'Chords of Comfort will be staged on Monday, January 18, 2027 at the Amani Palladium Theatre, LSPR Bekasi, Indonesia (Transpark Juanda, Jl. Ir. H. Juanda No. 220, Duren Jaya, East Bekasi). Open Gate starts at 18:30 WIB and the show begins at 19:00 WIB.',
   },
   {
     question: 'How do I choose and secure my seats?',
     answer:
-      'You can select your preferred seats directly on our interactive 297-seat seating map (225 Main Floor seats and 72 Balcony seats). Once selected, click "Proceed to Checkout" to lock your seats for 10 minutes while you complete your details.',
+      'Tap the "Select Seats" button in the Seat Plan section to open our dedicated ticketing page with the live 297-seat auditorium map (225 Main Floor seats and 72 Balcony seats). Pick up to 6 available seats and proceed to Checkout to lock your seats for 10 minutes.',
   },
   {
     question: 'How do I complete payment without automated payment gateways?',
@@ -27,17 +27,17 @@ const FAQ_DATA: FaqItem[] = [
   {
     question: 'What ticket tiers are available and what are the prices?',
     answer:
-      'We offer two pricing categories: VIP Main Floor (Rp 50.000) located in Rows A & B (center), VIP Balcony (Rp 50.000) located in Row AA (center), and Regular Theater Passes (Rp 35.000) across the remaining Main Floor and Balcony seats. All passes include collectible admission wristbands.',
+      'We have VIP Balcony seats (Row AA center, 8 seats) at Rp 50.000 and Regular Passes (269 seats across Main Floor & Balcony) at Rp 35.000. Note that Main Floor VIP Rows A & B center (20 seats) are strictly reserved by invitation only and cannot be booked online. All passes include collectible admission wristbands.',
   },
   {
     question: 'How do I receive and use my E-Ticket on show day?',
     answer:
-      'Upon payment verification, your official E-Ticket is activated with a high-resolution scannable QR Code. You can print it or show it directly on your smartphone screen at the theatre registration desk to receive your official fabric festival wristband.',
+      'Upon payment verification, your official E-Ticket is activated with a high-resolution scannable QR Code. You can print it or show it directly on your smartphone screen at the theatre registration desk when gates open at 18:30 WIB to receive your official fabric festival wristband.',
   },
   {
     question: 'Can I cancel or refund my ticket reservation?',
     answer:
-      'In accordance with festival production policies, all ticket sales are final and non-refundable. If you are unable to attend, you may transfer your E-Ticket to a friend or contact our WhatsApp hotline at 0819-1534-8866 for attendee name updates.',
+      'In accordance with festival production policies, all ticket sales are final and non-refundable. If you are unable to attend, you may transfer your E-Ticket to a friend and contact our WhatsApp hotline at 0819-1534-8866 for attendee name updates.',
   },
 ];
 
@@ -49,7 +49,7 @@ export default function FaqSection() {
   };
 
   return (
-    <section id="faq" className="py-16 md:py-24 bg-[#FAF6ED] border-b-4 border-[#0F1C30]">
+    <section id="faq" className="py-14 md:py-20 bg-[#F8F5EE] border-b-4 border-[#0F1C30]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
 
         {/* Section Heading */}
@@ -125,4 +125,3 @@ export default function FaqSection() {
     </section>
   );
 }
-

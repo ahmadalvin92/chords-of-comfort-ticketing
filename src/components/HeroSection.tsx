@@ -2,27 +2,23 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { Calendar, Clock, MapPin, Ticket, Flame, Star, Sparkles } from 'lucide-react';
+import { Calendar, Clock, DoorOpen, Flame, Star, Sparkles } from 'lucide-react';
 
-interface HeroSectionProps {
-  onSelectSeatsClick: () => void;
-}
-
-export default function HeroSection({ onSelectSeatsClick }: HeroSectionProps) {
+export default function HeroSection() {
   return (
-    <section className="relative overflow-hidden pt-8 pb-16 md:py-20 bg-[#FAF6ED] border-b-4 border-[#0F1C30]">
-      {/* Decorative American High School Background Grids & Dots */}
+    <section className="relative overflow-hidden pt-6 pb-12 sm:pt-10 sm:pb-16 lg:py-16 bg-[#FAF6ED] border-b-4 border-[#0F1C30]">
+      {/* Decorative American High School Background Dots */}
       <div className="absolute inset-0 opacity-15 pointer-events-none bg-[radial-gradient(#182B49_1px,transparent_1px)] [background-size:16px_16px]" />
 
-      {/* Floating Varsity Mascot / Sticker Elements */}
-      <div className="absolute top-12 left-6 hidden lg:block -rotate-12 pointer-events-none opacity-85 select-none">
+      {/* Floating Varsity Stickers (Desktop) */}
+      <div className="absolute top-10 left-6 hidden xl:block -rotate-12 pointer-events-none opacity-85 select-none">
         <div className="bg-[#C1272D] text-[#FAF6ED] font-bebas text-lg px-3 py-1 rounded-md border-2 border-[#0F1C30] shadow-[0_4px_0_#0F1C30] flex items-center gap-1.5">
           <Star className="w-4 h-4 text-[#F4B32A] fill-[#F4B32A]" />
           <span>THE 35TH LSPR THEATER FESTIVAL</span>
         </div>
       </div>
 
-      <div className="absolute bottom-16 right-8 hidden lg:block rotate-6 pointer-events-none opacity-90 select-none">
+      <div className="absolute bottom-12 right-8 hidden xl:block rotate-6 pointer-events-none opacity-90 select-none">
         <div className="bg-[#182B49] text-[#FAF6ED] font-bebas text-base px-3.5 py-1.5 rounded-md border-2 border-[#F4B32A] shadow-[0_4px_0_#0F1C30] flex items-center gap-2">
           <Sparkles className="w-4 h-4 text-[#F4B32A]" />
           <span>OFFICIAL STAGE PRODUCTION</span>
@@ -30,152 +26,104 @@ export default function HeroSection({ onSelectSeatsClick }: HeroSectionProps) {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        {/* Mobile: Badge/Title -> Poster -> Description -> Schedule/Time Card. Desktop (lg+): Left = Header+Desc+Schedule, Right = Poster */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-x-12 lg:gap-y-6 items-start lg:items-center">
 
-          {/* Left Column: Headlines & Call to Actions */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-
-            {/* Top Pill / Badge */}
-            <div className="inline-flex items-center justify-center gap-2 bg-[#F4B32A] text-[#0F1C30] px-3.5 py-1.5 rounded-full border-2 border-[#0F1C30] font-bebas text-xs sm:text-base tracking-wider shadow-[0_2px_0_#0F1C30] text-center leading-snug">
-              <Flame className="w-4 h-4 fill-[#0F1C30] text-[#0F1C30] shrink-0" />
+          {/* Block 1: Top Badge & Main Title */}
+          <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:self-end space-y-3 text-center lg:text-left">
+            <div className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-[#F4B32A] text-[#0F1C30] px-3 sm:px-3.5 py-1.5 rounded-full border-2 border-[#0F1C30] font-bebas text-[11px] sm:text-base tracking-wider shadow-[0_2px_0_#0F1C30] text-center leading-snug">
+              <Flame className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-[#0F1C30] text-[#0F1C30] shrink-0" />
               <span>COMM30-6SP PRESENTS • THE 35TH LSPR THEATER FESTIVAL</span>
             </div>
 
-            {/* Main Title Banner with Retro Cutout Styling */}
-            <div className="space-y-2">
-              <h1 className="font-bebas text-5xl sm:text-7xl lg:text-8xl tracking-wider text-[#182B49] leading-[0.9] drop-shadow-[0_2px_0_#FAF6ED]">
+            <div className="space-y-1">
+              <h1 className="font-bebas text-5xl sm:text-6xl lg:text-7xl xl:text-8xl tracking-wider text-[#182B49] leading-[0.92] drop-shadow-[0_2px_0_#FAF6ED]">
                 CHORDS OF <span className="text-[#C1272D] italic underline decoration-[#F4B32A] decoration-4">COMFORT</span>
               </h1>
-
-              <div className="font-bebas text-xl sm:text-2xl text-[#C1272D] tracking-widest uppercase">
+              <div className="font-bebas text-lg sm:text-2xl text-[#C1272D] tracking-widest uppercase">
                 A MUSICAL THEATER PRODUCTION
               </div>
             </div>
-
-            {/* Tagline & Official Hero Synopsis */}
-            <div className="space-y-3">
-              <p className="font-bebas text-2xl sm:text-3xl text-[#182B49] leading-tight tracking-wide">
-                “Where Love, Friendship, and Dreams Find Their Way Home.”
-              </p>
-
-              <p className="text-slate-700 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0 font-medium">
-                A heartwarming musical theater production about love, friendship, unexpected connections, and finding comfort through life’s greatest challenges.
-              </p>
-            </div>
-
-            {/* Production Schedule & Venue Card */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 max-w-lg mx-auto lg:mx-0">
-              <div className="bg-white p-3.5 rounded-2xl border-2 border-[#0F1C30] shadow-[0_4px_0_#0F1C30] flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#FAF6ED] border border-[#0F1C30] flex items-center justify-center shrink-0">
-                  <Calendar className="w-5 h-5 text-[#C1272D]" />
-                </div>
-                <div className="text-left">
-                  <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">SCHEDULE</div>
-                  <div className="font-bebas text-lg text-[#182B49] leading-tight">January 2027</div>
-                  <div className="text-[11px] font-semibold text-slate-600">Showtime TBA (Gate TBA)</div>
-                </div>
-              </div>
-
-              <div className="bg-white p-3.5 rounded-2xl border-2 border-[#0F1C30] shadow-[0_4px_0_#0F1C30] flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#FAF6ED] border border-[#0F1C30] flex items-center justify-center shrink-0">
-                  <MapPin className="w-5 h-5 text-blue-600" />
-                </div>
-                <div className="text-left">
-                  <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">LOCATION</div>
-                  <div className="font-bebas text-lg text-[#182B49] leading-tight">LSPR BEKASI</div>
-                  <div className="text-[11px] font-semibold text-slate-600">Amani Palladium Theatre, Indonesia</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Official Date Notice / Milestone Badge */}
-            <div className="bg-[#182B49] text-white p-4 rounded-2xl border-3 border-[#0F1C30] shadow-[0_4px_0_#0F1C30] max-w-lg mx-auto lg:mx-0 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#C1272D] border-2 border-[#F4B32A] flex items-center justify-center shrink-0">
-                  <Clock className="w-5 h-5 text-[#F4B32A]" />
-                </div>
-                <div className="text-left">
-                  <div className="font-bebas text-base text-[#F4B32A] leading-tight">
-                    COMING JANUARY 2027
-                  </div>
-                  <div className="text-xs text-slate-300 font-medium">
-                    Official Date & Showtime Announcements Coming Soon • Booking Open
-                  </div>
-                </div>
-              </div>
-              <span className="font-bebas text-xs bg-[#F4B32A] text-[#0F1C30] px-2.5 py-1 rounded-md shrink-0">
-                LSPR BEKASI
-              </span>
-            </div>
-
-            {/* Primary Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-              <button
-                onClick={onSelectSeatsClick}
-                className="w-full sm:w-auto cursor-pointer inline-flex items-center justify-center gap-2.5 bg-[#C1272D] hover:bg-[#a61f25] text-white px-8 py-4 rounded-2xl font-bebas text-xl sm:text-2xl tracking-wider border-3 border-[#0F1C30] shadow-[0_6px_0_#0F1C30] hover:translate-y-0.5 active:translate-y-1 transition-all"
-              >
-                <Ticket className="w-6 h-6 text-[#F4B32A]" />
-                <span>SELECT YOUR SEATS</span>
-              </button>
-
-              <a
-                href="#about"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-[#FAF6ED] text-[#182B49] px-6 py-4 rounded-2xl font-bebas text-xl sm:text-2xl tracking-wider border-3 border-[#0F1C30] shadow-[0_6px_0_#0F1C30] hover:translate-y-0.5 active:translate-y-1 transition-all"
-              >
-                <span>VIEW STORY & CAST</span>
-              </a>
-            </div>
-
           </div>
 
-          {/* Right Column: High School Varsity Poster Mockup */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-sm sm:max-w-md">
+          {/* Block 2: Official Production Poster */}
+          <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 flex justify-center w-full">
+            <div className="relative w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[420px]">
+              {/* Varsity Backing Drop */}
+              <div className="absolute inset-0 bg-[#F4B32A] rounded-3xl rotate-2 border-4 border-[#0F1C30] shadow-[0_8px_0_#0F1C30]" />
 
-              {/* Retro Paper Drop Background */}
-              <div className="absolute inset-0 bg-[#F4B32A] rounded-3xl rotate-3 border-4 border-[#0F1C30] shadow-[0_8px_0_#0F1C30]" />
-
-              {/* Main Card Frame */}
-              <div className="relative bg-white p-4 rounded-3xl -rotate-2 border-4 border-[#0F1C30] shadow-[0_8px_0_#0F1C30] space-y-4">
-
-                {/* Poster Photo with Pin Effect */}
-                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#0F1C30] bg-slate-900">
+              {/* Main Poster Frame */}
+              <div className="relative bg-white p-2.5 sm:p-3.5 rounded-3xl -rotate-1 border-4 border-[#0F1C30] shadow-[0_8px_0_#0F1C30]">
+                <div className="relative aspect-[2480/3508] rounded-2xl overflow-hidden border-2 border-[#0F1C30] bg-[#182B49]">
                   <Image
-                    src="/assets/cast-photo.jpeg"
-                    alt="Chords of Comfort Cast"
+                    src="/assets/poster-official.jpg"
+                    alt="Chords of Comfort Official Poster - January 18, 2027 at The Amani Palladium Theatre, LSPR Bekasi"
                     fill
-                    sizes="(max-width: 768px) 100vw, 450px"
-                    className="object-cover object-top hover:scale-105 transition-transform duration-500"
+                    sizes="(max-width: 640px) 320px, (max-width: 1024px) 380px, 420px"
+                    className="object-contain"
                     priority
                   />
+                </div>
+              </div>
+            </div>
+          </div>
 
-                  {/* Corner Ribbon / Stamp */}
-                  <div className="absolute top-3 right-3 bg-[#C1272D] text-[#FAF6ED] border-2 border-[#0F1C30] px-3 py-1 rounded-lg font-bebas text-sm shadow-md rotate-6">
-                    ★ LSPR BEKASI
+          {/* Block 3: Concise Hero Description + Schedule & Time Card */}
+          <div className="lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:self-start space-y-5 text-center lg:text-left">
+            <p className="text-slate-800 text-sm sm:text-base lg:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 font-semibold">
+              A heartwarming musical theater production about two people from different worlds, whose unexpected connection teaches them about love, friendship, humility, forgiveness, and the true meaning of comfort.
+            </p>
+
+            {/* Schedule & Time Card */}
+            <div className="bg-white rounded-3xl border-4 border-[#0F1C30] shadow-[0_6px_0_#0F1C30] p-4 sm:p-5 max-w-lg mx-auto lg:mx-0 space-y-3">
+              <div className="flex items-center justify-between gap-3 border-b-2 border-dashed border-slate-200 pb-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-2xl bg-[#C1272D] border-2 border-[#0F1C30] flex items-center justify-center shrink-0 shadow-[0_2px_0_#0F1C30]">
+                    <Calendar className="w-5 h-5 text-[#F4B32A]" />
                   </div>
-
-                  <div className="absolute bottom-3 left-3 bg-[#182B49]/90 backdrop-blur-xs text-[#FAF6ED] border border-white/20 px-3 py-1.5 rounded-xl text-xs font-semibold">
-                    The 35th LSPR Theater Festival
+                  <div className="text-left">
+                    <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+                      SHOW DATE
+                    </div>
+                    <div className="font-bebas text-2xl sm:text-3xl text-[#182B49] leading-none">
+                      MONDAY, JANUARY 18, 2027
+                    </div>
                   </div>
                 </div>
-
-                {/* Bottom Ticket Pass Snippet */}
-                <div className="bg-[#FAF6ED] p-3 rounded-xl border-2 border-dashed border-[#0F1C30] flex items-center justify-between">
-                  <div>
-                    <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-                      ADMISSION PASS
-                    </div>
-                    <div className="font-bebas text-lg text-[#182B49] leading-tight">
-                      297 SEATS TOTAL CAPACITY
-                    </div>
-                  </div>
-                  <div className="font-bebas text-xl text-[#C1272D]">
-                    FROM RP 35.000
-                  </div>
-                </div>
-
+                <span className="hidden sm:inline-block bg-[#F4B32A] text-[#0F1C30] border-2 border-[#0F1C30] font-bebas text-xs px-2.5 py-1 rounded-lg tracking-wider shrink-0">
+                  ONE NIGHT ONLY
+                </span>
               </div>
 
+              <div className="grid grid-cols-2 gap-3">
+                <div className="bg-[#FAF6ED] p-3 rounded-2xl border-2 border-[#0F1C30] flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-white border-2 border-[#0F1C30] flex items-center justify-center shrink-0">
+                    <DoorOpen className="w-4 h-4 text-[#182B49]" />
+                  </div>
+                  <div className="text-left min-w-0">
+                    <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider leading-tight">
+                      OPEN GATE
+                    </div>
+                    <div className="font-bebas text-2xl text-[#182B49] leading-none mt-0.5">
+                      18:30 WIB
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-[#182B49] p-3 rounded-2xl border-2 border-[#0F1C30] flex items-center gap-2.5 text-white">
+                  <div className="w-9 h-9 rounded-xl bg-[#C1272D] border-2 border-[#F4B32A] flex items-center justify-center shrink-0">
+                    <Clock className="w-4 h-4 text-[#F4B32A]" />
+                  </div>
+                  <div className="text-left min-w-0">
+                    <div className="text-[10px] font-bold text-[#F4B32A] uppercase tracking-wider leading-tight">
+                      SHOWTIME
+                    </div>
+                    <div className="font-bebas text-2xl text-white leading-none mt-0.5">
+                      19:00 WIB
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
