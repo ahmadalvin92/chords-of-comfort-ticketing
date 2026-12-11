@@ -18,6 +18,7 @@ import {
   atomicHoldSeatsInSupabase,
   atomicLockOrderSeatsInSupabase,
   atomicReleaseSessionSeatsInSupabase,
+  releaseOrderSeatsInSupabase,
   resetAllInSupabase,
 } from './supabase';
 
@@ -423,13 +424,18 @@ export async function confirmPayment(
     return { success: true, order };
   }
 
-  // Verify none of the seats were already sold to a different order
+  // Verify none of the seats were already sold or claimed by a different order
   for (const item of order.items) {
     const seat = db.seats.find((s) => s.id === item.seatId);
-    if (seat && seat.status === 'sold' && seat.orderId && seat.orderId !== orderId) {
+    if (
+      seat &&
+      (seat.status === 'sold' || seat.status === 'held') &&
+      seat.orderId &&
+      seat.orderId !== orderId
+    ) {
       return {
         success: false,
-        error: `Seat ${seat.label} has already been sold to another order (#${seat.orderId}).`,
+        error: `Seat ${seat.label} has already been claimed by another order (#${seat.orderId}).`,
       };
     }
   }
@@ -639,7 +645,7 @@ export async function deleteOrder(orderId: string): Promise<{ success: boolean; 
 
   await Promise.all([
     deleteOrderFromSupabase(orderId),
-    updateSeatsStatusInSupabase(seatIds, 'available', null, null, null),
+    releaseOrderSeatsInSupabase(seatIds, orderId),
   ]);
 
   order.items.forEach((item) => {

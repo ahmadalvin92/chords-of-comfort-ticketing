@@ -518,6 +518,36 @@ export async function atomicReleaseSessionSeatsInSupabase(
   }
 }
 
+/** Release only seats explicitly owned by the given orderId (used when deleting an order). */
+export async function releaseOrderSeatsInSupabase(
+  seatIds: string[],
+  orderId: string
+): Promise<boolean> {
+  if (seatIds.length === 0) return true;
+  try {
+    const { error } = await supabase
+      .from('seats')
+      .update({
+        status: 'available',
+        held_by: null,
+        held_until: null,
+        order_id: null,
+        updated_at: new Date().toISOString(),
+      })
+      .in('id', seatIds)
+      .eq('order_id', orderId);
+
+    if (error) {
+      console.warn('[Supabase] releaseOrderSeats error:', error.message);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.warn('[Supabase] releaseOrderSeats exception:', (err as Error).message);
+    return false;
+  }
+}
+
 /** Reset all orders and restore all seats in Supabase (Admin only). */
 export async function resetAllInSupabase(seats: Seat[]): Promise<boolean> {
   try {

@@ -42,23 +42,38 @@ export default function CheckoutModal({
     notes: '',
   });
 
-  const [paymentMethod] = useState<string>('MANDIRI_TRANSFER');
+  const [paymentMethod] = useState<string>('TRANSFER_MANDIRI');
   const [agreeTerms, setAgreeTerms] = useState(false);
   const [validationErrors, setValidationErrors] = useState<{ [key: string]: string }>({});
   const [secondsRemaining, setSecondsRemaining] = useState(1800); // 30 mins
 
   const onCloseRef = useRef(onClose);
   const onHoldExpiredRef = useRef(onHoldExpired);
+  const loadingRef = useRef(loading);
+  const expiredHandledRef = useRef(false);
   useEffect(() => {
     onCloseRef.current = onClose;
     onHoldExpiredRef.current = onHoldExpired;
-  }, [onClose, onHoldExpired]);
+    loadingRef.current = loading;
+  }, [onClose, onHoldExpired, loading]);
 
   useEffect(() => {
     if (!isOpen) return;
 
-    setSecondsRemaining(1800);
+    expiredHandledRef.current = false;
     setValidationErrors({});
+
+    // Sync countdown directly to earliest heldUntil timestamp from seats (fallback 30 minutes)
+    const heldExpiries = selectedSeats
+      .map((s) => s.heldUntil)
+      .filter((t): t is number => typeof t === 'number' && t > Date.now());
+    const targetExpiryMs =
+      heldExpiries.length > 0 ? Math.min(...heldExpiries) : Date.now() + 1800 * 1000;
+
+    const computeRemaining = () =>
+      Math.max(0, Math.ceil((targetExpiryMs - Date.now()) / 1000));
+
+    setSecondsRemaining(computeRemaining());
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -68,26 +83,25 @@ export default function CheckoutModal({
     window.addEventListener('keydown', handleKeyDown);
 
     const interval = setInterval(() => {
-      setSecondsRemaining((prev) => {
-        if (prev <= 1) {
-          clearInterval(interval);
-          alert('Your reservation hold window has expired. Selected seats have been returned to available.');
-          if (onHoldExpiredRef.current) {
-            onHoldExpiredRef.current();
-          } else {
-            onCloseRef.current();
-          }
-          return 0;
+      const rem = computeRemaining();
+      setSecondsRemaining(rem);
+      if (rem <= 0 && !expiredHandledRef.current && !loadingRef.current) {
+        expiredHandledRef.current = true;
+        clearInterval(interval);
+        alert('Your reservation hold window has expired. Selected seats have been returned to available.');
+        if (onHoldExpiredRef.current) {
+          onHoldExpiredRef.current();
+        } else {
+          onCloseRef.current();
         }
-        return prev - 1;
-      });
+      }
     }, 1000);
 
     return () => {
       clearInterval(interval);
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, selectedSeats]);
 
   if (!isOpen) return null;
 
