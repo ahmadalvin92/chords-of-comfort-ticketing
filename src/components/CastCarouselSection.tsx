@@ -7,7 +7,6 @@ import { ChevronLeft, ChevronRight, Users } from 'lucide-react';
 interface CastSlide {
   id: string;
   name: string;
-  role: string;
   subtitle: string;
   src: string;
   isLandscape?: boolean;
@@ -17,93 +16,80 @@ const CAST_SLIDES: CastSlide[] = [
   {
     id: 'all-cast',
     name: 'All Cast',
-    role: 'All Cast',
     subtitle: 'Chords of Comfort • COMM30-6SP',
     src: '/assets/cast/all-cast-cover.jpg',
     isLandscape: true,
   },
   {
     id: 'victoria',
-    name: 'Aimy',
-    role: 'Victoria',
-    subtitle: 'as Victoria',
+    name: 'Victoria',
+    subtitle: 'The main character',
     src: '/assets/cast/victoria.jpg',
   },
   {
     id: 'oliver',
-    name: 'Zain',
-    role: 'Oliver',
-    subtitle: 'as Oliver',
+    name: 'Oliver',
+    subtitle: 'Victoria’s boyfriend',
     src: '/assets/cast/oliver.jpg',
   },
   {
     id: 'margaret',
-    name: 'Callista',
-    role: 'Margaret',
-    subtitle: 'as Margaret',
+    name: 'Margaret',
+    subtitle: 'Victoria’s mother',
     src: '/assets/cast/margaret.jpg',
   },
   {
     id: 'victor',
-    name: 'Keanu',
-    role: 'Victor',
-    subtitle: 'as Victor',
+    name: 'Victor',
+    subtitle: 'Victoria’s father',
     src: '/assets/cast/victor.jpg',
   },
   {
     id: 'lily',
-    name: 'Aprilia',
-    role: 'Lily',
-    subtitle: 'as Lily',
+    name: 'Lily',
+    subtitle: 'Victoria’s older sister',
     src: '/assets/cast/lily.jpg',
   },
   {
     id: 'selena',
-    name: 'Ratu Aurel',
-    role: 'Selena',
-    subtitle: 'as Selena',
+    name: 'Selena',
+    subtitle: 'Victoria’s best friend',
     src: '/assets/cast/selena.jpg',
   },
   {
     id: 'isabella',
-    name: 'Asa',
-    role: 'Isabella',
-    subtitle: 'as Isabella',
+    name: 'Isabella',
+    subtitle: 'Victoria’s best friend',
     src: '/assets/cast/isabella.jpg',
   },
   {
     id: 'friend-zee',
     name: 'Zee',
-    role: 'Friend 1',
-    subtitle: 'as Friend 1',
+    subtitle: 'Victoria’s classmate',
     src: '/assets/cast/friend-zee.jpg',
   },
   {
     id: 'henry',
-    name: 'Benji',
-    role: 'Henry',
-    subtitle: 'as Henry',
+    name: 'Henry',
+    subtitle: 'Bossman',
     src: '/assets/cast/henry.jpg',
   },
   {
     id: 'georgina',
-    name: 'Anara',
-    role: 'Georgina',
-    subtitle: 'as Georgina',
+    name: 'Georgina',
+    subtitle: 'Henry’s wife',
     src: '/assets/cast/georgina.jpg',
   },
   {
     id: 'mrs-norris',
-    name: 'Ama',
-    role: 'Mrs. Norris',
-    subtitle: 'as Mrs. Norris',
+    name: 'Mrs. Norris',
+    subtitle: 'School teacher',
     src: '/assets/cast/mrs-norris.jpg',
   },
   {
     id: 'mrs-smith',
-    name: 'Jennifer',
-    role: 'Mrs. Smith',
-    subtitle: 'as Mrs. Smith',
+    name: 'Mrs. Smith',
+    subtitle: 'School teacher',
     src: '/assets/cast/mrs-smith.jpg',
   },
 ];
@@ -155,7 +141,7 @@ export default function CastCarouselSection() {
         <div className="text-center space-y-2.5">
           <div className="inline-flex items-center gap-2 bg-[#F4B32A] text-[#0F1C30] font-bebas text-sm px-3.5 py-1 rounded-md border-2 border-[#0F1C30] tracking-wider shadow-[0_2px_0_#0F1C30]">
             <Users className="w-4 h-4" />
-            <span>ALL CAST GALLERY</span>
+            <span>CAST &amp; CHARACTERS</span>
           </div>
           <h2 className="font-bebas text-4xl sm:text-5xl text-[#FAF6ED] tracking-wider leading-tight">
             MEET THE <span className="text-[#F4B32A]">CAST</span>
@@ -194,7 +180,7 @@ export default function CastCarouselSection() {
               {activeIndex + 1} / {total}
             </div>
 
-            {/* Swipe Hint Badge on First Slide */}
+            {/* Swipe Hint Badge on Mobile */}
             <div className="absolute top-3 right-3 bg-[#C1272D] text-white font-bebas text-xs px-2.5 py-1 rounded-lg border border-[#0F1C30] tracking-wider shadow sm:hidden">
               SWIPE →
             </div>
@@ -204,7 +190,7 @@ export default function CastCarouselSection() {
               type="button"
               onClick={handlePrev}
               className="absolute left-2.5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/95 hover:bg-[#F4B32A] text-[#0F1C30] border-2 border-[#0F1C30] shadow-[0_3px_0_#0F1C30] flex items-center justify-center cursor-pointer transition-colors"
-              aria-label="Previous cast member"
+              aria-label="Previous character"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -213,13 +199,13 @@ export default function CastCarouselSection() {
               type="button"
               onClick={handleNext}
               className="absolute right-2.5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/95 hover:bg-[#F4B32A] text-[#0F1C30] border-2 border-[#0F1C30] shadow-[0_3px_0_#0F1C30] flex items-center justify-center cursor-pointer transition-colors"
-              aria-label="Next cast member"
+              aria-label="Next character"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>
 
-          {/* Caption Bar */}
+          {/* Caption Bar: Role description on top, Character name below */}
           <div className="bg-[#FAF6ED] px-4 py-3 rounded-2xl border-2 border-[#0F1C30] flex items-center justify-between gap-3">
             <div>
               <div className="text-[10px] font-bold uppercase tracking-widest text-[#C1272D]">
@@ -242,7 +228,7 @@ export default function CastCarouselSection() {
                       ? 'w-6 bg-[#C1272D]'
                       : 'w-2.5 bg-slate-300 hover:bg-slate-400'
                   }`}
-                  aria-label={`View ${slide.name} (${slide.role})`}
+                  aria-label={`View ${slide.name}`}
                 />
               ))}
             </div>
@@ -261,9 +247,7 @@ export default function CastCarouselSection() {
                     : 'bg-white text-[#182B49] hover:bg-[#FAF6ED]'
                 }`}
               >
-                {idx === 0
-                  ? 'ALL CAST'
-                  : `${slide.name.toUpperCase()} • ${slide.role.toUpperCase()}`}
+                {idx === 0 ? 'ALL CAST' : slide.name.toUpperCase()}
               </button>
             ))}
           </div>
