@@ -36,9 +36,9 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!seatIds || !Array.isArray(seatIds) || seatIds.length === 0 || seatIds.length > 6) {
+    if (!seatIds || !Array.isArray(seatIds) || seatIds.length === 0) {
       return NextResponse.json(
-        { success: false, error: 'Please select between 1 and 6 seats.' },
+        { success: false, error: 'Please select at least 1 seat.' },
         { status: 400 }
       );
     }

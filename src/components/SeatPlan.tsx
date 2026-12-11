@@ -18,7 +18,6 @@ interface SeatPlanProps {
   selectedSeatIds: string[];
   onToggleSeat: (seatId: string) => void;
   onProceedToCheckout: () => void;
-  maxSeats?: number;
   highlightCategory?: string | null;
   onClearHighlight?: () => void;
 }
@@ -28,7 +27,6 @@ export default function SeatPlan({
   selectedSeatIds,
   onToggleSeat,
   onProceedToCheckout,
-  maxSeats = 6,
   highlightCategory,
   onClearHighlight,
 }: SeatPlanProps) {
@@ -190,7 +188,7 @@ export default function SeatPlan({
               CHOOSE YOUR <span className="text-[#F4B32A]">SEATS</span>
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 max-w-xl mt-1">
-              Main Floor (225 Seats: Red Regular Rp 50.000, Yellow VIP Reserved) &amp; Balcony (75 Seats: Blue Regular Rp 35.000). Max {maxSeats} seats per order.
+              Main Floor (225 Seats: Red Regular Rp 50.000, Yellow VIP Reserved) &amp; Balcony (75 Seats: Blue Regular Rp 35.000). Select as many available seats as you need.
             </p>
           </div>
 
@@ -630,9 +628,6 @@ export default function SeatPlan({
               <div className="flex items-center justify-center sm:justify-start gap-2">
                 <span className="font-bebas text-xl sm:text-2xl text-[#C1272D] leading-none">
                   {selectedSeatIds.length} SEAT{selectedSeatIds.length > 1 ? 'S' : ''} SELECTED
-                </span>
-                <span className="text-xs bg-[#182B49] text-white px-2 py-0.5 rounded font-mono font-bold">
-                  MAX {maxSeats}
                 </span>
               </div>
               <div className="text-xs text-slate-600 font-semibold flex flex-wrap gap-1 justify-center sm:justify-start">

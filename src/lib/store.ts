@@ -222,8 +222,8 @@ export async function holdSeats(
   holdMinutes: number = 30
 ): Promise<{ success: boolean; error?: string; heldSeats?: Seat[] }> {
   const seatIds = Array.from(new Set(rawSeatIds));
-  if (seatIds.length === 0 || seatIds.length > 6) {
-    return { success: false, error: 'You can hold between 1 and 6 seats per transaction.' };
+  if (seatIds.length === 0) {
+    return { success: false, error: 'At least one seat must be selected.' };
   }
 
   const db = await syncFromSupabase(false);
@@ -310,8 +310,8 @@ export async function createOrder(
   paymentMethod: string = 'TRANSFER_MANDIRI'
 ): Promise<{ success: boolean; order?: Order; error?: string }> {
   const seatIds = Array.from(new Set(rawSeatIds));
-  if (seatIds.length === 0 || seatIds.length > 6) {
-    return { success: false, error: 'You must select between 1 and 6 seats per order.' };
+  if (seatIds.length === 0) {
+    return { success: false, error: 'Please select at least 1 seat.' };
   }
 
   const db = await syncFromSupabase(true);

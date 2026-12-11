@@ -100,11 +100,6 @@ export default function TicketsPage() {
         pendingSeatIdsRef.current.delete(seatId);
       }
     } else {
-      if (selectedSeatIds.length >= 6) {
-        alert('Maximum booking limit is 6 seats per transaction.');
-        return;
-      }
-
       pendingSeatIdsRef.current.add(seatId);
       setSelectedSeatIds((prev) => [...prev, seatId]);
 
@@ -240,7 +235,6 @@ export default function TicketsPage() {
           setCheckoutError(null);
           setIsCheckoutOpen(true);
         }}
-        maxSeats={6}
         highlightCategory={highlightCategory}
         onClearHighlight={() => setHighlightCategory(null)}
       />
