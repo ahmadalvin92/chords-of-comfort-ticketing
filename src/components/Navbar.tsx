@@ -77,11 +77,8 @@ export default function Navbar({ variant = 'home', onBookTicketsClick }: NavbarP
             <Link href="/#story" className="hover:text-[#C1272D] transition-colors">
               Story
             </Link>
-            <Link href="/#terms" className="hover:text-[#C1272D] transition-colors">
-              Terms
-            </Link>
             <Link href="/#faq" className="hover:text-[#C1272D] transition-colors">
-              FAQ
+              FAQ &amp; Terms
             </Link>
           </div>
 

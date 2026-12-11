@@ -10,66 +10,135 @@ interface FaqItem {
 
 const FAQ_DATA: FaqItem[] = [
   {
-    question: 'When and where will Chords of Comfort be held?',
+    question: '1. When does the gate open?',
     answer:
-      'Chords of Comfort will be staged on Monday, January 18, 2027 at the Amani Palladium Theatre, LSPR Bekasi, Indonesia (Transpark Juanda, Jl. Ir. H. Juanda No. 220, Duren Jaya, East Bekasi). Open Gate starts at 18:30 WIB and the show begins at 19:00 WIB.',
+      'The gate opens at 18:30 WIB, 30 minutes before the performance starts at 19:00 WIB. Please arrive early to allow sufficient time for ticket verification and wristband exchange before entering the theater.',
   },
   {
-    question: 'How do I choose and secure my seats?',
+    question: '2. What if I arrive late?',
     answer:
-      'Tap the "Select Seats" button in the Seat Plan section to open our dedicated ticketing page with the live 300-seat auditorium map (225 Main Floor seats and 75 Balcony seats). Pick any available seats you prefer and proceed to Checkout to lock your seats for 30 minutes.',
+      'Late arrivals are still permitted to enter the theater. However, please be aware that you may miss part of the performance and will not be able to watch the show in its entirety. We strongly encourage all guests to arrive on time.',
   },
   {
-    question: 'How do I complete payment without automated payment gateways?',
+    question: '3. Is there a dress code?',
     answer:
-      'Payments are handled via direct bank transfer to Bank Mandiri (Account: 1330037267812 a.n. Viona Oktaviana). Once you submit your order, click the WhatsApp confirmation button to send your transfer receipt directly to our ticketing team at 0819-1534-8866. Our committee will verify and activate your official ticket.',
+      'There is no specific dress code. Guests are welcome to wear comfortable and appropriate attire.',
   },
   {
-    question: 'What ticket tiers are available and what are the prices?',
+    question: '4. Is there an age restriction?',
     answer:
-      'We offer Regular Main Floor passes (205 seats across Rows A–H) at Rp 50.000 per seat and Regular Balcony passes (75 seats across Rows AA–AC) at Rp 35.000 per seat. Main Floor VIP Rows A & B center (seats 11–20, 20 seats) are strictly reserved by invitation only and not for sale. All passes include collectible admission wristbands.',
+      'There is no specific age restriction. However, children aged 12 and under must be accompanied by an adult.',
   },
   {
-    question: 'How do I receive and use my E-Ticket on show day?',
+    question: '5. Can I choose my own seat?',
     answer:
-      'Upon payment verification, your official E-Ticket is activated with a high-resolution scannable QR Code. You can print it or show it directly on your smartphone screen at the theatre registration desk when gates open at 18:30 WIB to receive your official fabric festival wristband.',
+      'Yes. You can select your preferred available seat directly through the interactive seating plan when purchasing your ticket.',
   },
   {
-    question: 'Can I cancel or refund my ticket reservation?',
+    question: '6. How long do I have to complete the payment?',
     answer:
-      'In accordance with festival production policies, all ticket sales are final and non-refundable. If you are unable to attend, you may transfer your E-Ticket to a friend and contact our WhatsApp hotline at 0819-1534-8866 for attendee name updates.',
+      'You have 30 minutes to complete your payment after selecting your seats. If payment is not completed within the time limit, your selected seats will automatically be released and made available for other customers.',
+  },
+  {
+    question: '7. Can I cancel or refund my ticket?',
+    answer:
+      'All ticket purchases are final. Tickets cannot be cancelled or refunded.',
+  },
+  {
+    question: '8. Can I transfer my ticket to someone else?',
+    answer:
+      'Yes. Tickets are transferable to another person. However, the original ticket holder must notify the official Chords of Comfort admin via WhatsApp at +62 819-1534-8866 to confirm the ticket transfer before the event.',
+  },
+  {
+    question: '9. How do I enter the theater?',
+    answer:
+      'Present your e-ticket at the registration counter to exchange it for an official wristband. The wristband must be worn throughout the event.',
+  },
+  {
+    question: '10. What if I lose my wristband?',
+    answer:
+      'A replacement fee of Rp5,000 will apply. Guests must present their original e-ticket for verification before receiving a replacement wristband.',
+  },
+  {
+    question: '11. Can I bring food and drinks into the theater?',
+    answer:
+      'No. Outside food and beverages are not permitted inside the theater.',
+  },
+  {
+    question: '12. Can I take photos or record the performance?',
+    answer:
+      'Photography without flash is permitted. Video recording of the performance is not allowed. Please avoid using equipment that may disturb other audience members or obstruct their view.',
+  },
+  {
+    question: '13. Can I leave and re-enter the theater?',
+    answer:
+      'Guests are allowed to leave their seats to use the restroom. However, leaving the theater area and re-entering is not permitted, except in emergency situations with organizer assistance.',
+  },
+  {
+    question: '14. What if I have a disability or special accessibility needs?',
+    answer:
+      'Guests with disabilities or special accessibility requirements are encouraged to contact the event organizer in advance for assistance.',
+  },
+  {
+    question: '15. Who can I contact for further information?',
+    answer:
+      'For further information or assistance, please contact the official Chords of Comfort admin via WhatsApp at +62 819-1534-8866.',
   },
 ];
 
 export default function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndices, setOpenIndices] = useState<number[]>([0]);
+
+  const allExpanded = openIndices.length === FAQ_DATA.length;
 
   const toggleFaq = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
+    setOpenIndices((prev) =>
+      prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]
+    );
+  };
+
+  const toggleAll = () => {
+    if (allExpanded) {
+      setOpenIndices([]);
+    } else {
+      setOpenIndices(FAQ_DATA.map((_, idx) => idx));
+    }
   };
 
   return (
-    <section id="faq" className="py-14 md:py-20 bg-[#F8F5EE] border-b-4 border-[#0F1C30]">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <section id="faq" className="py-14 md:py-20 bg-[#FAF6ED] border-b-4 border-[#0F1C30]">
+      <div id="terms" className="scroll-mt-24" />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
         {/* Section Heading */}
         <div className="text-center space-y-3">
           <div className="inline-flex items-center gap-2 bg-[#F4B32A] text-[#0F1C30] font-bebas text-sm px-3.5 py-1 rounded-md border-2 border-[#0F1C30] tracking-wider shadow-[0_2px_0_#0F1C30]">
             <HelpCircle className="w-4 h-4" />
-            FREQUENTLY ASKED QUESTIONS
+            <span>FREQUENTLY ASKED QUESTIONS</span>
           </div>
           <h2 className="font-bebas text-4xl sm:text-5xl text-[#182B49] tracking-wider leading-tight">
-            EVERYTHING YOU NEED TO KNOW
+            FAQ &amp; <span className="text-[#C1272D]">TERMS AND CONDITIONS</span>
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 font-medium">
-            Find quick answers about scheduling, seat booking, payment transfers, and gate admission.
+          <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-xl mx-auto">
+            Frequently Asked Questions — Review our event policies, entry guidelines, and common questions below.
           </p>
+        </div>
+
+        {/* Expand / Collapse All Control */}
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={toggleAll}
+            className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border-2 border-[#0F1C30] text-[#182B49] font-bebas text-xs sm:text-sm tracking-wider shadow-[0_2px_0_#0F1C30] cursor-pointer transition-colors"
+          >
+            {allExpanded ? 'COLLAPSE ALL' : 'EXPAND ALL (15)'}
+          </button>
         </div>
 
         {/* Collapsible Accordion */}
         <div className="space-y-3">
           {FAQ_DATA.map((item, idx) => {
-            const isOpen = openIndex === idx;
+            const isOpen = openIndices.includes(idx);
             return (
               <div
                 key={idx}
@@ -107,7 +176,7 @@ export default function FaqSection() {
           <div>
             <div className="font-bebas text-xl text-[#F4B32A]">STILL HAVE QUESTIONS?</div>
             <p className="text-xs text-slate-300">
-              Our ticketing committee is ready to assist you on WhatsApp anytime.
+              Contact the official Chords of Comfort admin via WhatsApp for further assistance.
             </p>
           </div>
           <a
@@ -117,7 +186,7 @@ export default function FaqSection() {
             className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white px-5 py-2.5 rounded-xl font-bebas text-base tracking-wider border border-slate-900 shadow-sm shrink-0"
           >
             <MessageCircle className="w-4 h-4 fill-current" />
-            <span>CHAT ON WHATSAPP (0819-1534-8866)</span>
+            <span>CHAT ON WHATSAPP (+62 819-1534-8866)</span>
           </a>
         </div>
 

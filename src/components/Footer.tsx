@@ -130,13 +130,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#terms" className="hover:text-[#F4B32A] transition-colors">
-                  Terms &amp; Conditions
-                </Link>
-              </li>
-              <li>
                 <Link href="/#faq" className="hover:text-[#F4B32A] transition-colors">
-                  FAQ
+                  FAQ &amp; Terms
                 </Link>
               </li>
             </ul>

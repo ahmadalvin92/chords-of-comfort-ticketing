@@ -5,7 +5,6 @@ import LocationSection from '@/components/LocationSection';
 import SeatPlanPreviewSection from '@/components/SeatPlanPreviewSection';
 import CastCarouselSection from '@/components/CastCarouselSection';
 import AboutSection from '@/components/AboutSection';
-import TermsSection from '@/components/TermsSection';
 import FaqSection from '@/components/FaqSection';
 import Footer from '@/components/Footer';
 
@@ -30,13 +29,10 @@ export default function Home() {
       {/* 5. About / Concise 2-Paragraph Synopsis */}
       <AboutSection />
 
-      {/* 6. Terms & Conditions */}
-      <TermsSection />
-
-      {/* 7. Frequently Asked Questions */}
+      {/* 6. FAQ & Terms and Conditions */}
       <FaqSection />
 
-      {/* 8. Contact Info & Footer */}
+      {/* 7. Contact Info & Footer */}
       <Footer />
     </main>
   );
